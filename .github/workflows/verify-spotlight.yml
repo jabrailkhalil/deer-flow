@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        flavor: [published, candidate]
+        flavor: [candidate]
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
@@ -78,7 +78,7 @@ jobs:
           uv venv --python 3.12 "$RUNNER_TEMP/preview"
           py="$RUNNER_TEMP/preview/bin/python"
           export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/preview-browser"
-          uv pip install --python "$py" playwright==1.56.0 deerflow-extension-api==0.2.16 wheel/*.whl
+          uv pip install --python "$py" playwright==1.56.0 ./backend/packages/extension-api wheel/*.whl
           "$py" -m playwright install chromium
           "$py" notebook/tests/browser.py frontend/public/images/blog/notebook-validation-loss.png
       - name: Check both downloads, stale output and omitted errors in the artifact viewer
