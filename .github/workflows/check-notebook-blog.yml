@@ -72,7 +72,9 @@ jobs:
             assert.equal(await byline.count(),1);
             assert.equal((await byline.innerText()).trim(),"Jabrail Khalilov");
           }
-          const card=page.locator("article").filter({has:page.locator('a[href*="'+process.env.SLUG+'"]')});
+          const titleLink=page.locator('article > div > a[href="'+new URL(link).pathname+'"]');
+          assert.equal(await titleLink.count(),1);
+          const card=titleLink.locator("xpath=ancestor::article[1]");
           assert.equal(await card.count(),1);
           await checkByline(card);
           await card.screenshot({path:"../evidence/card.png"});
