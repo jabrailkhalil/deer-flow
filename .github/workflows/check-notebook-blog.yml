@@ -1,0 +1,102 @@
+name: Notebook walkthrough
+on:
+  push:
+    branches: [verify/notebook-blog-dec24]
+permissions:
+  contents: read
+jobs:
+  article:
+    if: github.repository == 'jabrailkhalil/deer-flow'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 32
+    env:
+      SKIP_ENV_VALIDATION: '1'
+      NEXT_TELEMETRY_DISABLED: '1'
+      SLUG: opening-jupyter-notebooks-without-a-kernel
+      CI: 'true'
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.x'
+      - name: Compare files and run the inspection example
+        run: |
+          mkdir ../evidence
+          git rm ../.github/workflows/check-notebook-blog.yml
+          test "$(git write-tree)" = b791c237daf86312f1f50a4e91006d2646652287
+          python - <<'PY'
+          import json, os, re, subprocess, sys
+          from pathlib import Path
+          for lang in ('en','zh'):
+              article = Path(f"src/content/{lang}/posts/{os.environ['SLUG']}.mdx").read_text()
+              snippet = re.findall(r"```python\n(.*?)\n```", article, re.S)[1]
+              p = subprocess.run([sys.executable,'-I','-c',snippet],text=True,cwd="public/examples/notebook-preview",capture_output=True,check=True)
+              assert p.stdout.splitlines()==["['stream', 'display_data']", "[]"]
+              print(lang,p.stdout)
+          PY
+      - name: Install locked dependencies
+        run: |
+          corepack enable
+          corepack prepare pnpm@10.26.2 --activate
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install chromium
+      - name: Exercise both article routes and downloads
+        run: |
+          export AUTH_JWT_SECRET="$(openssl rand -hex 32)" BETTER_AUTH_SECRET="$(openssl rand -hex 32)"
+          pnpm exec next dev --hostname 127.0.0.1 --port 3000 >../next.log 2>&1 &
+          server=$!
+          trap 'kill "$server" || true; tail -35 ../next.log' EXIT
+          for i in {1..100}; do if curl --silent --output /dev/null "http://localhost:3000/blog/$SLUG?lang=en"; then break; fi; sleep 2; done
+          node --input-type=module - <<'NODE'
+          import { chromium } from "@playwright/test";
+          import assert from "node:assert/strict";
+          import fs from "node:fs";
+          const browser = await chromium.launch();
+          const page = await browser.newPage({viewport:{width:1250,height:1000}});
+          for (const lang of ["en","zh"]) {
+            const url = "http://localhost:3000/blog/"+process.env.SLUG+"?lang="+lang;
+            const r = await page.goto(url,{waitUntil:"domcontentloaded",timeout:120000});
+            await page.screenshot({path:"../evidence/"+lang+"-load.png"});
+            assert(r.ok(),r.status()+" "+url);
+            const title = lang==="zh" ? "在 DeerFlow 里预览" : "Opening Jupyter notebooks";
+            await page.getByRole("heading",{name:new RegExp(title)}).first().waitFor();
+            const author=page.locator('a[href="https://github.com/jabrailkhalil"]');
+            assert.equal(await author.count(),1);
+            for (const key of ["loss","cleared"]) {
+              const path="/examples/notebook-preview/"+key+".ipynb";
+              const file=page.locator('a[href="'+path+'"]').first();
+              await file.waitFor({state:"attached"});
+              const download=await page.request.get(new URL(path,url).href);
+              assert(download.ok() && (await download.body()).equals(fs.readFileSync("public"+path)));
+            }
+            const shots=page.locator('img[alt*="epoch"],img[alt*="cell"],img[alt*="单元格"]');
+            assert.equal(await shots.count(),2);
+            for(const el of await shots.all()){
+              await el.scrollIntoViewIfNeeded();
+              assert(await el.evaluate(async img=>{await img.decode();return img.naturalWidth>0}));
+            }
+            await page.evaluate(()=>window.scrollTo(0,0));
+            await page.screenshot({path:"../evidence/"+lang+".png",fullPage:true});
+            console.log("Verified",lang,title,"byline, two notebooks, two figures");
+          }
+          await browser.close();
+          NODE
+      - name: Check formatting and types
+        if: "!cancelled()"
+        run: |
+          pnpm format
+          pnpm check
+      - name: Blog layout test
+        if: "!cancelled()"
+        run: pnpm rstest run tests/unit/app/blog-layout.dom.test.tsx
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: article
+          path: evidence/
+          retention-days: 7
