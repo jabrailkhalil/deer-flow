@@ -28,7 +28,7 @@ jobs:
         run: |
           mkdir ../evidence
           git rm ../.github/workflows/check-notebook-blog.yml
-          test "$(git write-tree)" = f0d4445922446e44141f0d0a51b54d727bd97d58
+          test "$(git write-tree)" = 1a261b4660f2ecd6a7f42d270e4b38e3ff5fd00d
           python - <<'PY'
           import json, os, re, subprocess, sys
           from pathlib import Path
@@ -70,7 +70,7 @@ jobs:
             const byline=scope.locator('address a[rel~="author"][href="https://github.com/jabrailkhalil"]');
             await byline.first().waitFor({state:"visible"});
             assert.equal(await byline.count(),1);
-            assert.equal((await byline.innerText()).trim(),"Jabrail Khalilov");
+            assert.equal((await byline.innerText()).trim(),"Jabrail (Dzhabrail) Khalilov");
           }
           const titleLink=page.locator('article > div > a[href="'+new URL(link).pathname+'"]');
           assert.equal(await titleLink.count(),1);
