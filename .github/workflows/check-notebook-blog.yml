@@ -81,8 +81,12 @@ jobs:
               assert(download.ok() && (await download.body()).equals(fs.readFileSync("public"+path)));
             }
             const shots=page.locator('img[alt*="epoch"],img[alt*="cell"],img[alt*="单元格"]');
-            assert.equal(await shots.count(),2);
-            for(const el of await shots.all()){
+            console.log("Figure nodes",await shots.evaluateAll(list=>list.map(x=>[x.getAttribute('src'),x.alt, x.getBoundingClientRect().width])));
+            for (const id of ["validation-loss","cleared"]) {
+              const figure = shots.and(page.locator('img[src*="notebook-'+id+'.png"]:visible'));
+              await figure.first().waitFor({state:"visible"});
+              assert.equal(await figure.count(),1,"One visible "+id+" figure");
+              const el=figure.first();
               await el.scrollIntoViewIfNeeded();
               assert(await el.evaluate(async img=>{await img.decode();return img.naturalWidth>0}));
             }
