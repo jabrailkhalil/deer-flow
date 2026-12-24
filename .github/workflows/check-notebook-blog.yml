@@ -83,7 +83,7 @@ jobs:
             const shots=page.locator('img[alt*="epoch"],img[alt*="cell"],img[alt*="单元格"]');
             console.log("Figure nodes",await shots.evaluateAll(list=>list.map(x=>[x.getAttribute('src'),x.alt, x.getBoundingClientRect().width])));
             for (const id of ["validation-loss","cleared"]) {
-              const figure = shots.and(page.locator('img[src*="notebook-'+id+'.png"]:visible'));
+              const figure = shots.and(page.locator('img[src*="notebook-'+id+'."][src*=".png"]:visible'));
               await figure.first().waitFor({state:"visible"});
               assert.equal(await figure.count(),1,"One visible "+id+" figure");
               const el=figure.first();
