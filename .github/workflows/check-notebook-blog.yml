@@ -28,7 +28,7 @@ jobs:
         run: |
           mkdir ../evidence
           git rm ../.github/workflows/check-notebook-blog.yml
-          test "$(git write-tree)" = b791c237daf86312f1f50a4e91006d2646652287
+          test "$(git write-tree)" = f0d4445922446e44141f0d0a51b54d727bd97d58
           python - <<'PY'
           import json, os, re, subprocess, sys
           from pathlib import Path
@@ -66,6 +66,16 @@ jobs:
           console.log("Published routes",links.slice(0,20));
           const link=links.find(url=>url.includes(process.env.SLUG));
           assert(link,"Walkthrough missing from the blog index");
+          async function checkByline(scope) {
+            const byline=scope.locator('address a[rel~="author"][href="https://github.com/jabrailkhalil"]');
+            await byline.first().waitFor({state:"visible"});
+            assert.equal(await byline.count(),1);
+            assert.equal((await byline.innerText()).trim(),"Jabrail Khalilov");
+          }
+          const card=page.locator("article").filter({has:page.locator('a[href*="'+process.env.SLUG+'"]')});
+          assert.equal(await card.count(),1);
+          await checkByline(card);
+          await card.screenshot({path:"../evidence/card.png"});
           for (const lang of ["en","zh"]) {
             const url = new URL(link).origin+new URL(link).pathname+"?lang="+lang;
             const r = await page.goto(url,{waitUntil:"domcontentloaded",timeout:120000});
@@ -76,6 +86,7 @@ jobs:
             const author=page.locator('a[href="https://github.com/jabrailkhalil"]');
             await author.first().waitFor({state:'attached'});
             assert.equal(await author.count(),1);
+            await checkByline(page);
             for (const key of ["loss","cleared"]) {
               const path="/examples/notebook-preview/"+key+".ipynb";
               const file=page.locator('a[href="'+path+'"]').first();
@@ -106,6 +117,7 @@ jobs:
               console.log("Chinese typeface",fonts);
               assert(fonts.some(f=>f.familyName.includes("CJK") && f.glyphCount>0));
             }
+            await page.screenshot({path:"../evidence/"+lang+"-top.png"});
             await page.screenshot({path:"../evidence/"+lang+".png",fullPage:true});
             console.log("Verified",lang,title,"byline, two notebooks, two figures");
           }
