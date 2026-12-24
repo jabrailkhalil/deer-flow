@@ -1,4 +1,4 @@
-name: Check extension examples on pinned DeerFlow hosts
+name: Check Notebook Preview in Chromium on DeerFlow
 on:
   push:
     branches: [verify/deerflow-extension-checks-24]
@@ -7,66 +7,6 @@ permissions:
   contents: read
 
 jobs:
-  report-sections:
-    if: github.repository == 'jabrailkhalil/deer-flow'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 18
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          persist-credentials: false
-          sparse-checkout: .github/spotlight
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: deer-flow/deer-flow-devops
-          ref: faac98164a24f971ff49cef301cb53e0ccfc4d72
-          path: candidate
-          persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: bytedance/deer-flow
-          ref: 58fc5bd5b8e6ea46538e9481ba06ca2a46e14e2a
-          path: stable
-          persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
-        with:
-          python-version: '3.12'
-      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
-        with:
-          version: '0.11.1'
-      - name: Run the version workflow suite against draft 59 plus the fix
-        working-directory: candidate
-        run: |
-          git apply --index ../.github/spotlight/report-sections.patch
-          test "$(git write-tree)" = 9e5d49b83407aea9bdb966a7e71a71e6a8090c51
-          python -B -m unittest discover -s tests -p test_version_workflow.py -v
-          bash -n scripts/seed_extension.sh
-      - name: Reproduce and verify with the published 0.1.1 wheel on 2.2.0
-        working-directory: stable/backend
-        run: |
-          uv sync --locked --group dev
-          uv pip install --python .venv/bin/python --only-binary=:all: --no-deps deerflow-extension-report-sections==0.1.1
-          .venv/bin/python - <<'PY'
-          from importlib.metadata import version
-          import subprocess, sys, textwrap
-          from pathlib import Path
-          print("Report Sections", version("deerflow-extension-report-sections"), "API", version("deerflow-extension-api"))
-          assert version("deerflow-extension-api")=="0.2.9"
-          root=Path("../../candidate")
-          path=".github/workflows/extension-reusable-candidate-check.yml"
-          before=subprocess.check_output(["git","show","HEAD:"+path],cwd=root,text=True)
-          after=(root/path).read_text()
-          def step(data):
-              smoke=data.split('- name: Smoke test installed report-sections wheel through host loader',1)[1]
-              return textwrap.dedent(smoke.split("<<'PY'\n",1)[1].split('          PY\n',1)[0])
-          assert step(before).replace("'base_path'","'storage_path'")==step(after)
-          failed=subprocess.run([sys.executable,"-c",step(before)],capture_output=True,text=True)
-          print("Original check:", failed.returncode, failed.stderr[-1400:])
-          assert failed.returncode!=0 and 'storage_path' in failed.stderr, failed.stderr
-          subprocess.run([sys.executable,"-c",step(after)],check=True)
-          print("Fixed check: loaded, no diagnostics, registered save_section")
-          PY
-
   viewer:
     if: github.repository == 'jabrailkhalil/deer-flow'
     strategy:
@@ -89,7 +29,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: deer-flow/deerflow-extension-notebook-preview
-          ref: 9250251aa30db9b4d1f72e6ed0464737201845dd
+          ref: da4f595e1439ba46fd22af2db5583365f9e44b6d
           path: notebook
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
@@ -132,6 +72,15 @@ jobs:
           corepack prepare pnpm@10.26.2 --activate
           pnpm install --frozen-lockfile
           pnpm exec playwright install chromium
+      - name: Exercise the installed wheel in English and Chinese
+        if: matrix.flavor == 'candidate'
+        run: |
+          uv venv --python 3.12 "$RUNNER_TEMP/preview"
+          py="$RUNNER_TEMP/preview/bin/python"
+          export PLAYWRIGHT_BROWSERS_PATH="$RUNNER_TEMP/preview-browser"
+          uv pip install --python "$py" playwright==1.56.0 deerflow-extension-api==0.2.16 wheel/*.whl
+          "$py" -m playwright install chromium
+          "$py" notebook/tests/browser.py frontend/public/images/blog/notebook-validation-loss.png
       - name: Check both downloads, stale output and omitted errors in the artifact viewer
         run: |
           export AUTH_JWT_SECRET="$(openssl rand -hex 32)" BETTER_AUTH_SECRET="$(openssl rand -hex 32)"
