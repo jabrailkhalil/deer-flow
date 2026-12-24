@@ -51,21 +51,27 @@ jobs:
           pnpm exec next dev --hostname 127.0.0.1 --port 3000 >../next.log 2>&1 &
           server=$!
           trap 'kill "$server" || true; tail -35 ../next.log' EXIT
-          for i in {1..100}; do if curl --silent --output /dev/null "http://localhost:3000/blog/$SLUG?lang=en"; then break; fi; sleep 2; done
+          for i in {1..100}; do if curl --silent --output /dev/null "http://localhost:3000/blog/posts"; then break; fi; sleep 2; done
           node --input-type=module - <<'NODE'
           import { chromium } from "@playwright/test";
           import assert from "node:assert/strict";
           import fs from "node:fs";
           const browser = await chromium.launch();
           const page = await browser.newPage({viewport:{width:1250,height:1000}});
+          await page.goto("http://localhost:3000/blog/posts",{waitUntil:"domcontentloaded",timeout:120000});
+          const links=await page.locator("a[href*='/blog/']").evaluateAll(nodes=>nodes.map(el=>el.href));
+          console.log("Published routes",links.slice(0,20));
+          const link=links.find(url=>url.includes(process.env.SLUG));
+          assert(link,"Walkthrough missing from the blog index");
           for (const lang of ["en","zh"]) {
-            const url = "http://localhost:3000/blog/"+process.env.SLUG+"?lang="+lang;
+            const url = new URL(link).origin+new URL(link).pathname+"?lang="+lang;
             const r = await page.goto(url,{waitUntil:"domcontentloaded",timeout:120000});
             await page.screenshot({path:"../evidence/"+lang+"-load.png"});
             assert(r.ok(),r.status()+" "+url);
             const title = lang==="zh" ? "在 DeerFlow 里预览" : "Opening Jupyter notebooks";
             await page.getByRole("heading",{name:new RegExp(title)}).first().waitFor();
             const author=page.locator('a[href="https://github.com/jabrailkhalil"]');
+            await author.first().waitFor({state:'attached'});
             assert.equal(await author.count(),1);
             for (const key of ["loss","cleared"]) {
               const path="/examples/notebook-preview/"+key+".ipynb";
