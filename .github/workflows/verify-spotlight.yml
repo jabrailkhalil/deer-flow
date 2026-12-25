@@ -1,7 +1,7 @@
 name: Check Notebook Preview in Chromium on DeerFlow
 on:
   push:
-    branches: [verify/deerflow-extension-checks-24]
+    branches: [verify/notebook-review-25]
     paths: [.github/workflows/verify-spotlight.yml, .github/spotlight/**]
 permissions:
   contents: read
@@ -15,6 +15,9 @@ jobs:
         flavor: [candidate]
     runs-on: ubuntu-24.04
     timeout-minutes: 35
+    defaults:
+      run:
+        shell: bash
     env:
       FLAVOR: ${{ matrix.flavor }}
       DEER_FLOW_AUTH_DISABLED: '1'
@@ -25,12 +28,6 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          persist-credentials: false
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
-        with:
-          repository: deer-flow/deerflow-extension-notebook-preview
-          ref: da4f595e1439ba46fd22af2db5583365f9e44b6d
-          path: notebook
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
@@ -43,26 +40,39 @@ jobs:
           node-version: '24.x'
       - name: Install a single identified wheel into the pinned host
         run: |
-          mkdir evidence
+          mkdir evidence notebook
           git rev-parse HEAD | tee evidence/revisions.txt
-          git -C notebook rev-parse HEAD | tee -a evidence/revisions.txt
           test "$(git rev-parse HEAD:frontend)" = 66cd7eb72b7caff4aae181372c10390c8a201d75
           test "$(git rev-parse HEAD:backend)" = 607d5f7325c577a27398efcf30a78ed0e8cfee44
-          if [[ "$FLAVOR" == candidate ]]; then
-            uv build --wheel --out-dir "$PWD/wheel" notebook
-            node --test notebook/tests/parse.test.mjs
-          else
-            python -m pip download --only-binary=:all: --no-deps --dest wheel deerflow-extension-notebook-preview==0.1.0
-          fi
+          read -r version revision < .github/spotlight/notebook.txt
+          [[ "$version" == 0.1.1 || "$version" == 0.2.0 ]]
+          test "$(git get-tar-commit-id < .github/spotlight/notebook.tar)" = "$revision"
+          cat .github/spotlight/notebook.txt | tee -a evidence/revisions.txt
+          export EXPECTED_VERSION="$version"
+          tar -xf .github/spotlight/notebook.tar -C notebook
+          uv build --wheel --out-dir "$PWD/wheel" notebook
+          node --test notebook/tests/*.test.mjs
           sha256sum wheel/*.whl | tee -a evidence/revisions.txt
           cd backend
           uv sync --locked --group dev
           uv pip install --python .venv/bin/python --no-deps ../wheel/*.whl
           .venv/bin/python - <<'PY' | tee -a ../evidence/revisions.txt
-          from importlib.metadata import version
+          from importlib.metadata import distribution, version
+          from pathlib import Path
+          import json, os
           for name in ['deerflow-extension-api','deerflow-extension-notebook-preview']:
               print(name,version(name))
           assert version('deerflow-extension-api')=='0.2.16'
+          package = distribution('deerflow-extension-notebook-preview')
+          assert package.version == os.environ['EXPECTED_VERSION']
+          module = 'deerflow_extension_notebook_preview'
+          installed = package.locate_file(module)
+          source = Path('../notebook') / module
+          assets = set(json.loads((installed / 'ui_manifest.json').read_bytes())['files'])
+          for asset in (source / 'static/dist').glob('*.mjs'):
+              key = asset.relative_to(source).as_posix()
+              assert key in assets and (installed / key).read_bytes() == asset.read_bytes(), key
+              print('Verified installed asset', key)
           PY
           .venv/bin/python ../notebook/tests/test_registration.py -v
       - name: Install locked frontend and Chromium
