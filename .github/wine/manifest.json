@@ -1,0 +1,14 @@
+{
+  "dataset": "wine",
+  "base": "wine-base.ipynb",
+  "pairs": [
+    {"left":"wine-base.ipynb", "right":"wine-repeat.ipynb",  "expected":"match"},
+    {"left":"wine-base.ipynb", "right":"wine-dpi.ipynb",     "expected":"presentation"},
+    {"left":"wine-base.ipynb", "right":"wine-font.ipynb",    "expected":"presentation"},
+    {"left":"wine-base.ipynb", "right":"wine-shift.ipynb",   "expected":"stable"},
+    {"left":"wine-base.ipynb", "right":"wine-flip.ipynb",    "expected":"changed"},
+    {"left":"wine-base.ipynb", "right":"wine-axis.ipynb",    "expected":"review"},
+    {"left":"wine-base.ipynb", "right":"wine-missing.ipynb", "expected":"unknown"},
+    {"left":"wine-base.ipynb", "right":"wine-copied.ipynb",  "expected":"unknown"}
+  ]
+}

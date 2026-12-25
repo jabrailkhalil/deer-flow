@@ -1,0 +1,53 @@
+name: Wine validation replay
+on:
+  push:
+    branches: [verify/replay-wine-25]
+    paths: [.github/wine/**, .github/workflows/check-wine-replay.yml]
+permissions:
+  contents: read
+jobs:
+  wine:
+    if: github.repository == 'jabrailkhalil/deer-flow'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/wine
+            .github/workflows
+      - name: Build Python environment without repository data
+        run: |
+          docker build --tag wine-study - <<'DOCKER'
+          FROM python:3.12-slim-bookworm
+          RUN python -m pip install --no-cache-dir --only-binary=:all: \
+            nbclient==0.10.2 nbformat==5.10.4 ipykernel==6.29.5 matplotlib==3.10.3 \
+            numpy==2.2.6 scipy==1.15.3 scikit-learn==1.6.1
+          RUN python -m ipykernel install --sys-prefix --name python3
+          ENV HOME=/tmp OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONNOUSERSITE=1 MPLBACKEND=Agg
+          DOCKER
+      - name: Record environment and fixed study inputs
+        run: |
+          mkdir evidence
+          cp .github/wine/{run.py,README.md,manifest.json} .github/workflows/check-wine-replay.yml evidence/
+          docker run --rm --network none wine-study python -m pip freeze > evidence/packages.txt
+          docker run --rm --network none wine-study python -V > evidence/python.txt
+          {
+            echo "commit $GITHUB_SHA"
+            echo "run $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            docker image inspect wine-study --format 'image {{.Id}} {{.Os}}/{{.Architecture}}'
+          } > evidence/provenance.txt
+      - name: Run seven fresh Jupyter kernels without network or credentials
+        run: |
+          docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+            --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,mode=1777,size=256m --memory 2g --cpus 2 \
+            -v "$PWD/.github/wine:/study:ro" -v "$PWD/evidence:/output:rw" \
+            wine-study python -B /study/run.py
+          cd evidence
+          sha256sum *.ipynb *.json *.md *.txt *.py *.yml > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: wine-study
+          path: evidence/
+          if-no-files-found: error
