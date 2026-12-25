@@ -1,9 +1,15 @@
 import { chromium } from "@playwright/test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { isDeepStrictEqual } from "node:util";
 const gateway="http://127.0.0.1:8001";
 const sampleDir="frontend/public/examples/notebook-preview";
 const flavor=process.env.FLAVOR;
+const version=process.env.EXPECTED_VERSION;
+const impactTitles={
+  unknown:"Not enough evidence", presentation:"Presentation only", stable:"Same decision",
+  changed:"Decision changed", review:"Review required", match:"Figure matched",
+};
 assert(["published","candidate"].includes(flavor));
 const browser=await chromium.launch();
 const page=await browser.newPage({viewport:{width:850,height:1110},deviceScaleFactor:1});
@@ -110,12 +116,12 @@ async function openArtifact(kind,bytes) {
   return {thread,filename,path};
 }
 
-async function compareLocal(artifact,buffer,state,shot,inspect) {
+async function compareLocal(artifact,buffer,state,shot,inspect,localName) {
   const endpoint=gateway+"/api/threads/"+artifact.thread;
   const replay=page.locator("button[data-action=replay]");
   await replay.waitFor({timeout:45000});
   const network=[];
-  const file=({
+  const file=localName ?? ({
     "replay-different":"fresh", "replay-same":"copy", "replay-incompatible":"edited",
     "replay-error":"failed-run", "replay-incomplete":"cleared-run",
     "trapezoid-control":"trapezoid-copy", "trapezoid-rerun":"trapezoid-fresh",
@@ -140,9 +146,20 @@ async function compareLocal(artifact,buffer,state,shot,inspect) {
     await page.evaluate(()=>document.fonts.ready);
     await result.locator("img").evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
     if (inspect) await inspect(result);
+    if (version==="0.4.0" && !localName && state==="different") {
+      const plots=result.locator(".compare-cell").filter({has:page.locator("img")});
+      const count=await plots.count();
+      assert.equal(count,shot==="iris-rerun" ? 2 : 1);
+      for (let i=0;i<count;i++) await verifyImpact(plots.nth(i),"unknown");
+      console.log("Verified",shot,count,"legacy figures without evidence");
+    }
     await page.mouse.move(0,0);
     await page.screenshot({path:"evidence/"+shot+".png",fullPage:true});
     await result.screenshot({path:"evidence/"+shot+"-panel.png"});
+    if (/^impact-.*-(dpi|flip|axis)$/.test(shot)) {
+      const card=result.locator(".compare-cell").filter({has:page.locator("[data-impact]")}).first();
+      await card.screenshot({path:"evidence/"+shot+"-figure.png"});
+    }
     await page.locator("button[data-action=back]").click();
     await replay.waitFor();
     assert.equal(await page.locator("[data-replay-state]").count(),0);
@@ -161,11 +178,29 @@ function pngOf(book,index) {
   return (Array.isArray(data)?data.join(""):data).replace(/\s/g,"");
 }
 
+async function verifyImpact(card,expected) {
+  const badge=card.locator("[data-impact]");
+  assert.equal(await badge.count(),1);
+  assert.equal(await badge.getAttribute("data-impact"),expected);
+  assert(await badge.isVisible());
+  assert((await badge.innerText()).includes(impactTitles[expected]),
+    "Expected visible label: "+impactTitles[expected]);
+  return badge.getAttribute("data-impact");
+}
+
+function code(book) {
+  return book.cells.filter(c=>c.cell_type==="code").map(c=>[].concat(c.source).join(""));
+}
+
 async function checkPair(panel,left,right,...indices) {
+  for (const index of indices) assert.notEqual(pngOf(left,index),pngOf(right,index));
+  await checkImages(panel,left,right,indices);
+}
+
+async function checkImages(panel,left,right,indices) {
   const images=panel.locator("img");
   assert.equal(await images.count(),indices.length*2);
   for (const [pair,index] of indices.entries()) {
-    assert.notEqual(pngOf(left,index),pngOf(right,index));
     for (const [i,book] of [left,right].entries()) {
       const img=images.nth(pair*2+i);
       assert(await img.isVisible());
@@ -226,7 +261,6 @@ async function replayChecks() {
   const reviewed=name=>fs.readFileSync("evidence-inputs/reviewed/"+name+".ipynb");
   const rerun=reviewed("trapezoid-fresh");
   const reference=JSON.parse(control), candidate=JSON.parse(rerun);
-  const code=book=>book.cells.filter(c=>c.cell_type==="code").map(c=>[].concat(c.source).join(""));
   assert.deepEqual(code(reference),code(candidate));
   assert.deepEqual(reference.cells[9].outputs,candidate.cells[9].outputs);
   await compareLocal(example,rerun,"different","trapezoid-rerun",panel=>checkPair(panel,reference,candidate,7));
@@ -244,6 +278,73 @@ async function replayChecks() {
     await compareLocal(baseline,reviewed(name+"-repeat"),"same",name+"-repeat");
   }
 }
+
+// Compare the controlled fixtures' original output payloads independent of
+// execution counts and metadata. A tiny change may preserve the rendered PNG.
+function rawOutputs(book) {
+  return book.cells.filter(c=>c.cell_type==="code").map(c=>
+    c.outputs.map(({metadata,execution_count,...payload})=>payload));
+}
+
+async function annotatedChecks() {
+  const expected=JSON.parse(fs.readFileSync("evidence-inputs/plot-study/expected.json"));
+  const observed=[];
+  const modes={
+    repeat:"match", dpi:"presentation", font:"presentation",
+    shift:"stable", flip:"changed", axis:"review",
+    untagged:"unknown", rule:"review", tiny:"stable",
+  };
+  for (const [name,indices] of [["trapezoid",[7]],["iris",[8,11]]]) {
+    const read=variant=>fs.readFileSync("evidence-inputs/plot-study/"+name+"-"+variant+".ipynb");
+    const base=read("base"), original=JSON.parse(base);
+    const artifact=await openArtifact(name+"-base",base);
+    for (const [mode,impact] of Object.entries(modes)) {
+      const other=read(mode), candidate=JSON.parse(other);
+      assert.deepEqual(code(candidate),code(original));
+      const same=isDeepStrictEqual(rawOutputs(original),rawOutputs(candidate));
+      const changed=indices.filter(i=>pngOf(original,i)!==pngOf(candidate,i));
+      if (mode!=="tiny") {
+        assert.equal(same,mode==="repeat" || mode==="rule",name+" "+mode);
+        assert.deepEqual(changed,same ? [] : indices);
+      }
+      const shot="impact-"+name+"-"+mode;
+      const left=name+"-base.ipynb", right=name+"-"+mode+".ipynb";
+      const cells=indices.map(i=>i+1);
+      assert.deepEqual(expected.find(pair=>pair.right===right),{left,right,cells,expected:impact});
+      await page.setViewportSize({width:1280,height:name==="iris" ? 2380 : 1450});
+      await compareLocal(artifact,other,same?"same":"different",shot,async panel=>{
+        for (const index of indices) {
+          const jump=page.locator("button[data-action=jump]",{hasText:new RegExp("^Cell "+(index+1)+"\\b")});
+          const closed=panel.locator("details:not([open])").filter({has:jump});
+          if (await closed.count()) await closed.locator("summary").click();
+          const card=panel.locator(".compare-cell").filter({has:jump});
+          assert.equal(await card.count(),1);
+          const actual=await verifyImpact(card,impact);
+          observed.push({left,right,cell:index+1,expected:impact,actual,
+            savedOutputs:await panel.getAttribute("data-replay-state"),
+            pngChanged:changed.includes(index),screenshot:shot+".png"});
+        }
+        await checkImages(panel,original,candidate,indices);
+        await panel.evaluate(el=>{el.scrollTop=0});
+        const height=await panel.evaluate(el=>{
+          const end=el.querySelector(".compare-inner").getBoundingClientRect().bottom;
+          return Math.max(680,Math.ceil(window.innerHeight+end-el.getBoundingClientRect().bottom+2));
+        });
+        await page.setViewportSize({width:1280,height});
+        for (const badge of await panel.locator("[data-impact]").all()) {
+          assert(await badge.evaluate(el=>{
+            const rect=el.getBoundingClientRect();
+            return rect.top>=0 && rect.bottom<=window.innerHeight;
+          }),"Figure finding outside the captured viewport");
+        }
+        console.log("Verified",shot,"cells",indices.map(i=>i+1).join(", "),"impact",impact);
+      },right);
+    }
+  }
+  assert.equal(expected.length,18);
+  assert.equal(observed.length,27);
+  fs.writeFileSync("evidence/plot-study/observed.json",JSON.stringify(observed,null,2)+"\n");
+}
 try{
   assert(JSON.stringify(await checked(await page.request.get(gateway+"/api/plugins"))).includes("notebook-preview"));
   await run("loss");
@@ -253,7 +354,8 @@ try{
   await run("stream");
   await run("late-error");
   await run("late-stream");
-  if (process.env.EXPECTED_VERSION==="0.3.0") await replayChecks();
+  if (["0.3.0","0.4.0"].includes(version)) await replayChecks();
+  if (version==="0.4.0") await annotatedChecks();
   assert.deepEqual(errors,[],"Unexpected browser errors");
 } catch(e) {
   await page.screenshot({path:"evidence/problem.png"});

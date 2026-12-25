@@ -30,8 +30,19 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Identify the archive and confirm both host trees
+        run: |
+          mkdir evidence notebook
+          git rev-parse HEAD | tee evidence/revisions.txt
+          test "$(git rev-parse HEAD:frontend)" = 66cd7eb72b7caff4aae181372c10390c8a201d75
+          test "$(git rev-parse HEAD:backend)" = 607d5f7325c577a27398efcf30a78ed0e8cfee44
+          read -r version revision < .github/spotlight/notebook.txt
+          [[ "$version" == 0.1.1 || "$version" == 0.2.0 || "$version" == 0.3.0 || "$version" == 0.4.0 ]]
+          test "$(git get-tar-commit-id < .github/spotlight/notebook.tar)" = "$revision"
+          cat .github/spotlight/notebook.txt | tee -a evidence/revisions.txt
+          echo "EXPECTED_VERSION=$version" >> "$GITHUB_ENV"
       - name: Fetch the licensed original and read a pinned comparison from the fork
-        if: hashFiles('.github/spotlight/submitted.ipynb') != ''
+        if: env.EXPECTED_VERSION == '0.3.0' || env.EXPECTED_VERSION == '0.4.0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -51,6 +62,28 @@ jobs:
           test "$(git hash-object --no-filters reviewed/trapezoid-repeat.ipynb)" = 513f531dd77cb6796813c03d570cb704415a37ac
           test "$(git hash-object --no-filters reviewed/iris-repeat.ipynb)" = 5f1049836bbc6e7a3b3da4e02801ae760a41acc2
           printf 'Original: https://github.com/ipython/ipython-in-depth/blob/%s/%s\nComparison: https://github.com/%s/actions/runs/%s\n' "$ip" "$file" "$repo" "$run" > sources.txt
+      - name: Verify the reviewed plot study and notebook checksums
+        if: env.EXPECTED_VERSION == '0.4.0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          repo=jabrailkhalil/deer-flow
+          run=51844380216
+          head=1665aa862b5f5ee457e7fdf1e89b46bc2a22c5b8
+          digest=f43aa291acfc0e5f4e6bd3afd34bf0e9eba5d0dd94588b42d95f1883446d468a
+          test "$(gh run view "$run" -R "$repo" --json headSha,conclusion --jq '.headSha + ":" + .conclusion')" = "$head:success"
+          gh run download "$run" -R "$repo" -n plot-study -D evidence-inputs/plot-study
+          (
+            cd evidence-inputs/plot-study
+            echo "$digest  notebooks.sha256" | sha256sum --check
+            sha256sum --check --strict notebooks.sha256
+            for file in {trapezoid,iris}-{base,repeat,dpi,font,shift,flip,axis,untagged,rule,tiny}.ipynb; do
+              grep -Fxq "$(sha256sum "$file")" notebooks.sha256
+            done
+          )
+          mkdir evidence/plot-study
+          cp evidence-inputs/plot-study/{LICENSE-*.txt,CREDITS.md,notebooks.sha256,expected.json} evidence/plot-study/
+          printf 'Plot study: https://github.com/%s/actions/runs/%s\n%s  notebooks.sha256\n' "$repo" "$run" "$digest" >> evidence/revisions.txt
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
@@ -62,16 +95,6 @@ jobs:
           node-version: '24.x'
       - name: Install a single identified wheel into the pinned host
         run: |
-          mkdir evidence notebook
-          git rev-parse HEAD | tee evidence/revisions.txt
-          test "$(git rev-parse HEAD:frontend)" = 66cd7eb72b7caff4aae181372c10390c8a201d75
-          test "$(git rev-parse HEAD:backend)" = 607d5f7325c577a27398efcf30a78ed0e8cfee44
-          read -r version revision < .github/spotlight/notebook.txt
-          [[ "$version" == 0.1.1 || "$version" == 0.2.0 || "$version" == 0.3.0 ]]
-          test "$(git get-tar-commit-id < .github/spotlight/notebook.tar)" = "$revision"
-          cat .github/spotlight/notebook.txt | tee -a evidence/revisions.txt
-          export EXPECTED_VERSION="$version"
-          echo "EXPECTED_VERSION=$version" >> "$GITHUB_ENV"
           tar -xf .github/spotlight/notebook.tar -C notebook
           uv build --wheel --out-dir "$PWD/wheel" notebook
           node --test notebook/tests/*.test.mjs
@@ -92,8 +115,12 @@ jobs:
           installed = package.locate_file(module)
           source = Path('../notebook') / module
           assets = set(json.loads((installed / 'ui_manifest.json').read_bytes())['files'])
-          if package.version == '0.3.0':
-              assert assets == {f'static/dist/{name}.mjs' for name in ['index', 'parse', 'theme', 'replay', 'audit']}
+          if package.version in ('0.3.0', '0.4.0'):
+              names = ['index', 'parse', 'theme', 'replay', 'audit']
+              if package.version == '0.4.0':
+                  names.append('findings')
+              assert assets == {f'static/dist/{name}.mjs' for name in names}
+              assert assets == {p.relative_to(source).as_posix() for p in (source / 'static/dist').glob('*.mjs')}
           for asset in (source / 'static/dist').glob('*.mjs'):
               key = asset.relative_to(source).as_posix()
               assert key in assets and (installed / key).read_bytes() == asset.read_bytes(), key
@@ -118,7 +145,7 @@ jobs:
           "$py" notebook/tests/browser.py frontend/public/images/blog/notebook-validation-loss.png
       - name: Check downloads, stale output, omitted errors and local replay in the artifact viewer
         run: |
-          if [[ "$EXPECTED_VERSION" == 0.3.0 ]]; then
+          if [[ "$EXPECTED_VERSION" == 0.3.0 || "$EXPECTED_VERSION" == 0.4.0 ]]; then
             cp evidence-inputs/reviewed/{LICENSE-*.txt,CREDITS.md} evidence/
             cat evidence-inputs/sources.txt >> evidence/revisions.txt
             sha256sum evidence-inputs/trapezoid.ipynb evidence-inputs/reviewed/*.ipynb .github/spotlight/*.ipynb >> evidence/revisions.txt
