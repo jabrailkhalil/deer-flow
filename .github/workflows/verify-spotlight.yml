@@ -5,6 +5,7 @@ on:
     paths: [.github/workflows/verify-spotlight.yml, .github/spotlight/**]
 permissions:
   contents: read
+  actions: read
 
 jobs:
   viewer:
@@ -29,6 +30,27 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
+      - name: Fetch the licensed original and read a pinned comparison from the fork
+        if: hashFiles('.github/spotlight/submitted.ipynb') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir evidence-inputs
+          cd evidence-inputs
+          ip=b2f9442aa52118dec44ccb0ee749ea63ac578bba
+          file=examples/IPython%20Kernel/Trapezoid%20Rule.ipynb
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/ipython/ipython-in-depth/contents/$file?ref=$ip" > trapezoid.ipynb
+          echo 'cdb6691ef1b72257132fceb06af679d960185ee030443b575b5046aab58a3f66  trapezoid.ipynb' | sha256sum --check
+          run=51822310659
+          repo=jabrailkhalil/deer-flow
+          test "$(gh run view "$run" -R "$repo" --json headSha,conclusion --jq '.headSha + ":" + .conclusion')" = "641a64e4180893303e68368be6ccd7e94424cc58:success"
+          gh run download "$run" -R "$repo" -n reviewed-replays -D reviewed
+          echo '3042a1f2ff8825ec649507b78cdb1f3ef7cdd67380aa7eab5417bd7d93806bec  reviewed/trapezoid-fresh.ipynb' | sha256sum --check
+          echo 'cf50535217209bb9f79f8ad8c07495248214b81f56038c0b8d4f81da73c87532  reviewed/iris-saved.ipynb' | sha256sum --check
+          echo '5c1129fa3a2b02c2caff1077ed0d2ca5e650813e31edc827e4d45da6e603143f  reviewed/iris-fresh.ipynb' | sha256sum --check
+          test "$(git hash-object --no-filters reviewed/trapezoid-repeat.ipynb)" = 513f531dd77cb6796813c03d570cb704415a37ac
+          test "$(git hash-object --no-filters reviewed/iris-repeat.ipynb)" = 5f1049836bbc6e7a3b3da4e02801ae760a41acc2
+          printf 'Original: https://github.com/ipython/ipython-in-depth/blob/%s/%s\nComparison: https://github.com/%s/actions/runs/%s\n' "$ip" "$file" "$repo" "$run" > sources.txt
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
@@ -45,10 +67,11 @@ jobs:
           test "$(git rev-parse HEAD:frontend)" = 66cd7eb72b7caff4aae181372c10390c8a201d75
           test "$(git rev-parse HEAD:backend)" = 607d5f7325c577a27398efcf30a78ed0e8cfee44
           read -r version revision < .github/spotlight/notebook.txt
-          [[ "$version" == 0.1.1 || "$version" == 0.2.0 ]]
+          [[ "$version" == 0.1.1 || "$version" == 0.2.0 || "$version" == 0.3.0 ]]
           test "$(git get-tar-commit-id < .github/spotlight/notebook.tar)" = "$revision"
           cat .github/spotlight/notebook.txt | tee -a evidence/revisions.txt
           export EXPECTED_VERSION="$version"
+          echo "EXPECTED_VERSION=$version" >> "$GITHUB_ENV"
           tar -xf .github/spotlight/notebook.tar -C notebook
           uv build --wheel --out-dir "$PWD/wheel" notebook
           node --test notebook/tests/*.test.mjs
@@ -69,6 +92,8 @@ jobs:
           installed = package.locate_file(module)
           source = Path('../notebook') / module
           assets = set(json.loads((installed / 'ui_manifest.json').read_bytes())['files'])
+          if package.version == '0.3.0':
+              assert assets == {f'static/dist/{name}.mjs' for name in ['index', 'parse', 'theme', 'replay', 'audit']}
           for asset in (source / 'static/dist').glob('*.mjs'):
               key = asset.relative_to(source).as_posix()
               assert key in assets and (installed / key).read_bytes() == asset.read_bytes(), key
@@ -91,8 +116,13 @@ jobs:
           uv pip install --python "$py" playwright==1.56.0 ./backend/packages/extension-api wheel/*.whl
           "$py" -m playwright install chromium
           "$py" notebook/tests/browser.py frontend/public/images/blog/notebook-validation-loss.png
-      - name: Check both downloads, stale output and omitted errors in the artifact viewer
+      - name: Check downloads, stale output, omitted errors and local replay in the artifact viewer
         run: |
+          if [[ "$EXPECTED_VERSION" == 0.3.0 ]]; then
+            cp evidence-inputs/reviewed/{LICENSE-*.txt,CREDITS.md} evidence/
+            cat evidence-inputs/sources.txt >> evidence/revisions.txt
+            sha256sum evidence-inputs/trapezoid.ipynb evidence-inputs/reviewed/*.ipynb .github/spotlight/*.ipynb >> evidence/revisions.txt
+          fi
           export AUTH_JWT_SECRET="$(openssl rand -hex 32)" BETTER_AUTH_SECRET="$(openssl rand -hex 32)"
           cp .github/spotlight/check.mjs frontend/check-notebook.mjs
           (cd backend && .venv/bin/python ../.github/spotlight/gateway.py) >gateway.log 2>&1 &
