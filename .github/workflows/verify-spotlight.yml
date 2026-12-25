@@ -84,6 +84,23 @@ jobs:
           mkdir evidence/plot-study
           cp evidence-inputs/plot-study/{LICENSE-*.txt,CREDITS.md,notebooks.sha256,expected.json} evidence/plot-study/
           printf 'Plot study: https://github.com/%s/actions/runs/%s\n%s  notebooks.sha256\n' "$repo" "$run" "$digest" >> evidence/revisions.txt
+      - name: Fetch and verify the controlled Wine boundary experiment
+        if: env.EXPECTED_VERSION == '0.4.0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          repo=jabrailkhalil/deer-flow
+          run=51844932123
+          test "$(gh run view "$run" -R "$repo" --json headSha,conclusion --jq '.headSha + ":" + .conclusion')" = "16add52db1a0187abecf0ca04ceb0354eafadede:success"
+          gh run download "$run" -R "$repo" -n boundary-study -D evidence-inputs/boundary
+          (
+            cd evidence-inputs/boundary
+            test "$(git hash-object --no-filters SHA256SUMS)" = 0f6a20a58d3526d8d7f6bdd4d07952ed1a3ec689
+            sha256sum --check --strict SHA256SUMS
+          )
+          mkdir evidence/boundary
+          cp evidence-inputs/boundary/{README.md,provenance.txt,SHA256SUMS,manifest.json} evidence/boundary/
+          printf 'Boundary: https://github.com/%s/actions/runs/%s\n' "$repo" "$run" >> evidence/revisions.txt
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'

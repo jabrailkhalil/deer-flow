@@ -181,7 +181,7 @@ function pngOf(book,index) {
 async function verifyImpact(card,expected) {
   const badge=card.locator("[data-impact]");
   assert.equal(await badge.count(),1);
-  assert.equal(await badge.getAttribute("data-impact"),expected);
+  assert.equal(await badge.getAttribute("data-impact"),expected,await badge.innerText());
   assert(await badge.isVisible());
   assert((await badge.innerText()).includes(impactTitles[expected]),
     "Expected visible label: "+impactTitles[expected]);
@@ -345,6 +345,51 @@ async function annotatedChecks() {
   assert.equal(observed.length,27);
   fs.writeFileSync("evidence/plot-study/observed.json",JSON.stringify(observed,null,2)+"\n");
 }
+async function boundaryChecks() {
+  const dir="evidence-inputs/boundary/";
+  const {base,pairs}=JSON.parse(fs.readFileSync(dir+"manifest.json"));
+  const input=fs.readFileSync(dir+base), original=JSON.parse(input);
+  const artifact=await openArtifact("boundary-base",input);
+  const observed=[];
+  assert.equal(pairs.length,4);
+  const expected={flip:"changed",shift:"stable",repeat:"match",dpi:"presentation"};
+  await page.setViewportSize({width:1280,height:1350});
+  for (const [mode,impact] of Object.entries(expected)) {
+    const right="boundary-"+mode+".ipynb";
+    assert.deepEqual(pairs.find(p=>p.right===right),{left:base,right,expected:impact});
+    const other=fs.readFileSync(dir+right), candidate=JSON.parse(other);
+    const same=mode!=="dpi";
+    assert.deepEqual(code(original),code(candidate));
+    assert.equal(isDeepStrictEqual(rawOutputs(original),rawOutputs(candidate)),same);
+    assert.equal(pngOf(original,3)===pngOf(candidate,3),same);
+    const shot="impact-boundary-"+mode;
+    await compareLocal(artifact,other,same?"same":"different",shot,async panel=>{
+      const card=panel.locator(".compare-cell").filter({has:page.locator("button[data-action=jump]",{hasText:/^Cell 4\b/})});
+      const actual=await verifyImpact(card,impact);
+      await checkImages(card,original,candidate,[3]);
+      const outcomes=await card.locator(".readings span").allTextContents();
+      assert.deepEqual(outcomes,mode==="flip"?["Yes","No"]:["Yes","Yes"]);
+      if (mode==="flip") {
+        const lab=card.locator(".sensitivity");
+        await lab.locator("summary").click();
+        const trial=lab.locator("input");
+        assert.equal(await lab.locator("output").innerText(),"Yes → No");
+        await trial.fill("0.09");
+        assert.equal(await lab.locator("output").innerText(),"Yes → Yes");
+        assert.deepEqual(await card.locator(".readings span").allTextContents(),["Yes","No"]);
+        await trial.fill("0.1");
+        await trial.blur();
+        assert.equal(await lab.locator("output").innerText(),"Yes → No");
+        await panel.evaluate(el=>{el.scrollTop=0});
+      }
+      observed.push({left:base,right,cell:4,expected:impact,actual,outcomes,
+        savedOutputs:await panel.getAttribute("data-replay-state"),
+        pngChanged:!same,screenshot:shot+".png"});
+      console.log("Verified",shot,"cell 4 impact",actual,"outcomes",outcomes.join(" to "));
+    },right);
+  }
+  fs.writeFileSync("evidence/boundary/observed.json",JSON.stringify(observed,null,2)+"\n");
+}
 try{
   assert(JSON.stringify(await checked(await page.request.get(gateway+"/api/plugins"))).includes("notebook-preview"));
   await run("loss");
@@ -356,6 +401,7 @@ try{
   await run("late-stream");
   if (["0.3.0","0.4.0"].includes(version)) await replayChecks();
   if (version==="0.4.0") await annotatedChecks();
+  if (version==="0.4.0") await boundaryChecks();
   assert.deepEqual(errors,[],"Unexpected browser errors");
 } catch(e) {
   await page.screenshot({path:"evidence/problem.png"});
