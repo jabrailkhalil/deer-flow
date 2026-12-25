@@ -101,6 +101,23 @@ jobs:
           mkdir evidence/boundary
           cp evidence-inputs/boundary/{README.md,provenance.txt,SHA256SUMS,manifest.json} evidence/boundary/
           printf 'Boundary: https://github.com/%s/actions/runs/%s\n' "$repo" "$run" >> evidence/revisions.txt
+      - name: Fetch and verify the eight Wine model comparisons
+        if: env.EXPECTED_VERSION == '0.4.0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          repo=jabrailkhalil/deer-flow
+          run=51844407770
+          test "$(gh run view "$run" -R "$repo" --json headSha,conclusion --jq '.headSha + ":" + .conclusion')" = "469310d26f6377b110e53681c186e2787b41ecde:success"
+          gh run download "$run" -R "$repo" -n wine-study -D evidence-inputs/wine
+          (
+            cd evidence-inputs/wine
+            test "$(git hash-object --no-filters SHA256SUMS)" = 61f4bfc5ecfbfddee48504f492212eaf3064aebc
+            sha256sum --check --strict SHA256SUMS
+          )
+          mkdir evidence/wine
+          cp evidence-inputs/wine/{README.md,provenance.txt,SHA256SUMS,manifest.json} evidence/wine/
+          printf 'Wine: https://github.com/%s/actions/runs/%s\n' "$repo" "$run" >> evidence/revisions.txt
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'

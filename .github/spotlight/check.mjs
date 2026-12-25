@@ -6,6 +6,7 @@ const gateway="http://127.0.0.1:8001";
 const sampleDir="frontend/public/examples/notebook-preview";
 const flavor=process.env.FLAVOR;
 const version=process.env.EXPECTED_VERSION;
+const benchmark=[];
 const impactTitles={
   unknown:"Not enough evidence", presentation:"Presentation only", stable:"Same decision",
   changed:"Decision changed", review:"Review required", match:"Figure matched",
@@ -153,6 +154,10 @@ async function compareLocal(artifact,buffer,state,shot,inspect,localName) {
       for (let i=0;i<count;i++) await verifyImpact(plots.nth(i),"unknown");
       console.log("Verified",shot,count,"legacy figures without evidence");
     }
+    if (version==="0.4.0" && /^(impact-|(?:trapezoid|iris)-rerun$)/.test(shot)) {
+      const figures=await result.locator("[data-impact]").evaluateAll(nodes=>nodes.map(el=>el.dataset.impact));
+      benchmark.push({saved:artifact.filename,local:file,savedOutputs:state,figures,screenshot:shot+".png"});
+    }
     await page.mouse.move(0,0);
     await page.screenshot({path:"evidence/"+shot+".png",fullPage:true});
     await result.screenshot({path:"evidence/"+shot+"-panel.png"});
@@ -200,6 +205,14 @@ async function checkPair(panel,left,right,...indices) {
 async function checkImages(panel,left,right,indices) {
   const images=panel.locator("img");
   assert.equal(await images.count(),indices.length*2);
+  if (version==="0.4.0") {
+    const buttons=panel.locator("button[data-action=overlay]");
+    assert.equal(await buttons.count(),indices.length);
+    for (const button of await buttons.all()) {
+      assert(await button.isVisible());
+      assert.equal((await button.innerText()).trim(),"Compare overlay");
+    }
+  }
   for (const [pair,index] of indices.entries()) {
     for (const [i,book] of [left,right].entries()) {
       const img=images.nth(pair*2+i);
@@ -367,6 +380,16 @@ async function boundaryChecks() {
       const card=panel.locator(".compare-cell").filter({has:page.locator("button[data-action=jump]",{hasText:/^Cell 4\b/})});
       const actual=await verifyImpact(card,impact);
       await checkImages(card,original,candidate,[3]);
+      const displayed=await card.locator("img").evaluateAll(images=>images.map(img=>{
+        const {width,height}=img.getBoundingClientRect();
+        return {width,height};
+      }));
+      if (same) {
+        for (const axis of ["width","height"]) {
+          assert(Math.abs(displayed[0][axis]-displayed[1][axis])<=1,"Identical PNGs rendered at different "+axis);
+        }
+        console.log("Verified equal display size",mode,JSON.stringify(displayed));
+      }
       const outcomes=await card.locator(".readings span").allTextContents();
       assert.deepEqual(outcomes,mode==="flip"?["Yes","No"]:["Yes","Yes"]);
       if (mode==="flip") {
@@ -382,13 +405,75 @@ async function boundaryChecks() {
         assert.equal(await lab.locator("output").innerText(),"Yes → No");
         await panel.evaluate(el=>{el.scrollTop=0});
       }
-      observed.push({left:base,right,cell:4,expected:impact,actual,outcomes,
+      observed.push({left:base,right,cell:4,expected:impact,actual,outcomes,displayed,
         savedOutputs:await panel.getAttribute("data-replay-state"),
         pngChanged:!same,screenshot:shot+".png"});
       console.log("Verified",shot,"cell 4 impact",actual,"outcomes",outcomes.join(" to "));
     },right);
   }
   fs.writeFileSync("evidence/boundary/observed.json",JSON.stringify(observed,null,2)+"\n");
+}
+
+async function overlayCheck(card,original,candidate) {
+  const toggle=card.locator("button[data-action=overlay]");
+  assert.equal(await card.getByRole("button",{name:"Compare overlay",exact:true}).count(),1);
+  await toggle.click();
+  assert.equal((await toggle.innerText()).trim(),"Side by side");
+  const slider=card.locator('input[type=range][aria-label="Overlay position"]');
+  assert(await slider.isVisible());
+  assert.equal(await slider.inputValue(),"50");
+  assert.equal(await card.locator(".layers img").count(),2);
+  await slider.press("ArrowRight");
+  assert(Number(await slider.inputValue())>50);
+  await slider.fill("65");
+  assert.equal(await slider.inputValue(),"65");
+  assert.equal(await card.locator(".layers").evaluate(el=>el.style.getPropertyValue("--split")),"65%");
+  await page.mouse.move(0,0);
+  await card.screenshot({path:"evidence/impact-wine-flip-overlay.png"});
+  await toggle.click();
+  assert(await slider.isHidden());
+  await checkImages(card,original,candidate,[3]);
+  console.log("Verified native overlay, keyboard, slider and return to side by side");
+}
+
+async function wineChecks() {
+  const dir="evidence-inputs/wine/";
+  const {base,pairs}=JSON.parse(fs.readFileSync(dir+"manifest.json"));
+  const input=fs.readFileSync(dir+base), original=JSON.parse(input);
+  const artifact=await openArtifact("wine-base",input);
+  const observed=[];
+  assert.equal(pairs.length,8);
+  const expected={flip:"changed",shift:"stable",repeat:"match",dpi:"presentation",
+    font:"presentation",axis:"review",missing:"unknown",copied:"unknown"};
+  await page.setViewportSize({width:1280,height:1350});
+  for (const [mode,impact] of Object.entries(expected)) {
+    const right="wine-"+mode+".ipynb";
+    assert.deepEqual(pairs.find(p=>p.right===right),{left:base,right,expected:impact});
+    const other=fs.readFileSync(dir+right), candidate=JSON.parse(other);
+    const same=mode==="repeat";
+    assert.deepEqual(code(original),code(candidate));
+    assert.equal(isDeepStrictEqual(rawOutputs(original),rawOutputs(candidate)),same);
+    assert.equal(pngOf(original,3)===pngOf(candidate,3),same);
+    const shot="impact-wine-"+mode;
+    await compareLocal(artifact,other,same?"same":"different",shot,async panel=>{
+      const card=panel.locator(".compare-cell").filter({has:page.locator("button[data-action=jump]",{hasText:/^Cell 4\b/})});
+      const actual=await verifyImpact(card,impact);
+      await checkImages(card,original,candidate,[3]);
+      const message=await card.locator("[data-impact] p").first().innerText();
+      if (mode==="missing") assert.match(message,/Missing plot records/);
+      if (mode==="copied") assert.match(message,/digest does not match the saved PNG/);
+      const outcomes=await card.locator(".readings span").allTextContents();
+      if (impact==="review" || impact==="unknown") assert.deepEqual(outcomes,[]);
+      else assert.deepEqual(outcomes,mode==="flip"?["Yes","No"]:["Yes","Yes"]);
+      if (mode==="flip") await overlayCheck(card,original,candidate);
+      await panel.evaluate(el=>{el.scrollTop=0});
+      observed.push({left:base,right,cell:4,expected:impact,actual,message,outcomes,
+        savedOutputs:await panel.getAttribute("data-replay-state"),
+        pngChanged:!same,screenshot:shot+".png"});
+      console.log("Verified",shot,"cell 4 impact",actual,message);
+    },right);
+  }
+  fs.writeFileSync("evidence/wine/observed.json",JSON.stringify(observed,null,2)+"\n");
 }
 try{
   assert(JSON.stringify(await checked(await page.request.get(gateway+"/api/plugins"))).includes("notebook-preview"));
@@ -402,6 +487,12 @@ try{
   if (["0.3.0","0.4.0"].includes(version)) await replayChecks();
   if (version==="0.4.0") await annotatedChecks();
   if (version==="0.4.0") await boundaryChecks();
+  if (version==="0.4.0") {
+    await wineChecks();
+    assert.equal(benchmark.length,32);
+    assert.equal(benchmark.flatMap(row=>row.figures).length,42);
+    fs.writeFileSync("evidence/benchmark.json",JSON.stringify(benchmark,null,2)+"\n");
+  }
   assert.deepEqual(errors,[],"Unexpected browser errors");
 } catch(e) {
   await page.screenshot({path:"evidence/problem.png"});
