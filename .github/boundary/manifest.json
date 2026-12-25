@@ -1,0 +1,10 @@
+{
+  "dataset": "boundary",
+  "base": "boundary-base.ipynb",
+  "pairs": [
+    {"left":"boundary-base.ipynb", "right":"boundary-flip.ipynb",   "expected":"changed"},
+    {"left":"boundary-base.ipynb", "right":"boundary-shift.ipynb",  "expected":"stable"},
+    {"left":"boundary-base.ipynb", "right":"boundary-repeat.ipynb", "expected":"match"},
+    {"left":"boundary-base.ipynb", "right":"boundary-dpi.ipynb",    "expected":"presentation"}
+  ]
+}
