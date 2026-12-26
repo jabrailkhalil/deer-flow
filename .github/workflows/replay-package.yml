@@ -1,0 +1,60 @@
+name: Installed Replay viewer and page lifecycle (no publish)
+
+on:
+  push:
+    branches: [validation/replay-lifecycle-220]
+
+permissions:
+  actions: read
+  contents: read
+
+env:
+  SOURCE_REF: 7ffa612d19113c44cbddaf307cfbcd4df34cc397
+
+jobs:
+  packaged:
+    if: github.repository == 'jabrailkhalil/deer-flow'
+    name: Installed browser tests with interruptible reads in English and Chinese
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: bytedance/deer-flow
+          ref: f8fa22e2e23adef1ad27a17b9a006b7f39b56f8f
+          sparse-checkout: backend/packages/extension-api
+          path: host
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: jabrailkhalil/deerflow-extension-notebook-preview
+          ref: ${{ env.SOURCE_REF }}
+          path: extension
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51933790949
+          name: replay-test-input
+          path: dist
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
+        with:
+          version: '0.11.1'
+          enable-cache: false
+      - name: Run existing viewer tests and check disposal, file handling and cancellation
+        run: |
+          (cd dist && sha256sum --check wheel.sha256)
+          uv venv --python 3.12
+          uv pip install ./host/backend/packages/extension-api dist/*.whl playwright==1.56.0
+          .venv/bin/python -m playwright install chromium
+          python - <<'PY'
+          import base64, json, pathlib
+          raw = json.loads(pathlib.Path("extension/.github/scripts/plotlylab/zoo-old.ipynb").read_bytes())
+          png = raw["cells"][5]["outputs"][0]["data"]["image/png"]
+          pathlib.Path("zoo.png").write_bytes(base64.b64decode("".join(png)))
+          PY
+          .venv/bin/python -I extension/tests/browser.py zoo.png
