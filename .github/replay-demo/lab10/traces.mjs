@@ -120,7 +120,7 @@ function render(ex,row,book,span,broken){
  tag(left,"small",num(verdict.correct)+" из "+num(verdict.total)+" верно");
  const center=tag(body,"div",null,"tr-logic");
  const a=tag(center,"div",null,"tr-pass");
- tag(a,"b",valid?(m<r?m+" → "+r:r+" → "+m):m+" × "+r);
+ tag(a,"b",valid?(m<r?m+" → "+r:m+" ← "+r):m+" × "+r);
  const secondary=main?(broken?"y_val_pred = y_train_pred":span>24?"25 переходов":
     "y_val  ·  y_val_pred"):valid?valid.link.actual+"  ·  "+valid.link.predicted:"Без автосвязи";
  tag(a,"code",secondary);
