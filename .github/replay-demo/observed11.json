@@ -1,0 +1,106 @@
+{
+ "rows": [
+  {
+   "blob": "a93fb898cc8c40174710c683254a05a33f1b17ee",
+   "group": "set10",
+   "index": 56,
+   "sha256": "6a943e39924ea314db9f125a5c1ca38dd6f91524a537470c60f7039e57f4a591",
+   "repo": "minhdai2410/machine-learning-data-analysis-yandex-mipt-coursera",
+   "checked": [
+    {
+     "m": 29,
+     "r": 45,
+     "total": 30,
+     "correct": 29,
+     "reportAccuracy": null,
+     "conflict": false
+    }
+   ]
+  },
+  {
+   "blob": "b8cda587e5459566d7fe90218ae4148abe70c3d6",
+   "group": "set07",
+   "index": 32,
+   "sha256": "3aace3e42c6bb72dd7d80d6880983eb386c511887f26813f35b18ee2e6c21c54",
+   "repo": "Kimura-881014/ML",
+   "checked": [
+    {
+     "m": 99,
+     "r": 111,
+     "total": 171,
+     "correct": 165,
+     "reportAccuracy": "0.96",
+     "conflict": false
+    }
+   ]
+  },
+  {
+   "blob": "9402d68d45ff9b0b1583a02c06bb4a8c30fbb34e",
+   "group": "set02",
+   "index": 2,
+   "sha256": "ce8577e9796b47ee67c40a3de6b03142593a5c849eca81073ee5adf27098c5fd",
+   "repo": "shahjamanbadhon/machine-learning-practice",
+   "checked": [
+    {
+     "m": 16,
+     "r": 25,
+     "total": 300,
+     "correct": 259,
+     "reportAccuracy": "0.86",
+     "conflict": false
+    }
+   ]
+  },
+  {
+   "blob": "491897035b436368d5863f8c1593a4f5f47003f5",
+   "group": "set02",
+   "index": 31,
+   "sha256": "b8b1aba52a8f424cf3161afb590c0eff56329c7354c3351666447928ed9318a1",
+   "repo": "jpadantas/effective-missile-launch",
+   "checked": [
+    {
+     "m": 28,
+     "r": 44,
+     "total": 23041,
+     "correct": 20218,
+     "reportAccuracy": "0.88",
+     "conflict": false
+    }
+   ]
+  },
+  {
+   "blob": "ed9f89a9bbfe3749f798dc2abcf1d4916a51d268",
+   "group": "set02",
+   "index": 11,
+   "sha256": "d17e27478f285be8684f7bd46d9e1b8eae7a7fac4f004524addaca6ec0dc972f",
+   "repo": "rashakil-ds/Machine-Learning-with-Python",
+   "checked": [
+    {
+     "m": 17,
+     "r": 26,
+     "total": 300,
+     "correct": 259,
+     "reportAccuracy": "0.86",
+     "conflict": false
+    }
+   ]
+  },
+  {
+   "blob": "22d2c2d7ad533a43c25298ef7fc015b214550f75",
+   "group": "set21",
+   "index": 3,
+   "sha256": "c1b1a01dba64b231553a2609adef90db5f078b3ee031184259b5d29bec54476b",
+   "repo": "hukenovs/coursera_ml_da_specialization",
+   "checked": [
+    {
+     "m": 29,
+     "r": 42,
+     "total": 30,
+     "correct": 29,
+     "reportAccuracy": null,
+     "conflict": false
+    }
+   ]
+  }
+ ]
+}

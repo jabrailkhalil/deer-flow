@@ -5,7 +5,6 @@ on:
     paths: ['.github/workflows/replay-demo.yml', '.github/replay-demo/**']
 permissions:
   contents: read
-  actions: read
 jobs:
   verify:
     if: github.repository == 'jabrailkhalil/deer-flow'
@@ -16,7 +15,6 @@ jobs:
         with:
           sparse-checkout: |
             .github/replay-demo
-            .github/replay-trace
           persist-credentials: false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -26,11 +24,8 @@ jobs:
           persist-credentials: false
       - name: Verify the original bytes and recompute the six saved traces
         working-directory: .github/replay-demo
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           test "$(git -C preview-11 rev-parse HEAD)" = "e7b3e2e51a2c2d801d54e4db524e1304e323a237"
-          gh run download 51973562714 --repo jabrailkhalil/deer-flow -D evidence-v11/final
           python3 -B hydrate11.py
           python3 -B corpus11/verify_observed.py
       - name: Exercise the same viewer on desktop and mobile

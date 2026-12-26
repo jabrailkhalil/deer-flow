@@ -83,6 +83,9 @@ function chain(p,e,book,hit){
  const complete=runs.every(n=>n!=null);
  right.textContent=complete?"In ["+runs[0]+"] → ["+runs.at(-1)+"]":"Номера запусков отсутствуют";
  const bars=tag(p,"div",null,"bars");
+ for(const [key,n] of Object.entries({wide:21,medium:17,small:12,tiny:8})){
+  bars.style.setProperty("--"+key,Math.ceil(cells.length/Math.ceil(cells.length/n)));
+ }
  cells.forEach((c,j)=>{
   const i=start+j,role=i===e.m?"matrix":i===e.r?"report":c.cell_type;
   const but=tag(bars,"button",i);but.dataset.type=role;
