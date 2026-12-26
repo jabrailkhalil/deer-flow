@@ -248,12 +248,19 @@ jobs:
             cp .github/spotlight/native5.mjs frontend/native5.mjs
           fi
           (cd backend && .venv/bin/python ../.github/spotlight/gateway.py) >gateway.log 2>&1 &
+          gateway=$!
           (cd frontend && pnpm exec next dev --hostname 127.0.0.1 --port 3000) >frontend.log 2>&1 &
+          frontend=$!
+          trap 'kill "$frontend" "$gateway" 2>/dev/null || true' EXIT
+          ready=0
           for i in {1..100}; do
-            if curl -sf http://127.0.0.1:8001/health && curl -s -o /dev/null http://127.0.0.1:3000/api/plugins; then break; fi
+            kill -0 "$frontend" "$gateway"
+            if curl --max-time 4 -sf http://127.0.0.1:8001/health && curl --max-time 30 -s -o /dev/null http://127.0.0.1:3000/api/plugins; then ready=1; break; fi
+            if [ "$SECONDS" -gt 200 ]; then break; fi
             sleep 2
           done
-          node frontend/check-notebook.mjs | tee evidence/view.txt
+          test "$ready" = 1
+          timeout --kill-after=10s 7m node frontend/check-notebook.mjs | tee evidence/view.txt
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:

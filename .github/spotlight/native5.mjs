@@ -103,7 +103,6 @@ async function chart(card,row) {
       assert.equal(await inspect.locator("table tr").count(),2);
     }
     await summary.click();
-    await canvas.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>resolve())));
     const pixels=await canvas.evaluate(node=>{
       const context=node.getContext("2d");
       const data=context.getImageData(0,0,node.width,node.height).data;
@@ -124,18 +123,15 @@ function unmarked(path) {
   return Buffer.from(JSON.stringify(book));
 }
 
-export async function checkNative({page,openArtifact,compareLocal,code,rawOutputs}) {
+export async function checkNative({page,openArtifact,compareLocal,code,rawOutputs,progress}) {
   const unexpected=[];
   const blockExternal=route=>{
-    const url=new URL(route.request().url());
-    if (["http:","https:"].includes(url.protocol) &&
-        !["http://localhost:3000","http://127.0.0.1:8001","http://127.0.0.1:3000"].includes(url.origin)) {
-      unexpected.push(url.origin);
-      return route.abort();
-    }
-    return route.continue();
+    unexpected.push(new URL(route.request().url()).origin);
+    return route.abort();
   };
-  await page.route("**/*",blockExternal);
+  const external=url=>["http:","https:"].includes(url.protocol) &&
+    !["http://localhost:3000","http://127.0.0.1:8001","http://127.0.0.1:3000"].includes(url.origin);
+  await page.route(external,blockExternal);
   await page.setViewportSize({width:1280,height:1250});
   const records=[];
   const controls=[];
@@ -160,6 +156,7 @@ export async function checkNative({page,openArtifact,compareLocal,code,rawOutput
       const card=panel.locator(".compare-cell").filter({has:jump});
       assert.equal(await card.count(),1);
       assert(await card.isVisible());
+      progress(shot,row.source==="text"?"threshold trial":"series table and canvas");
       const result=row.source==="text"?await trial(card,row,books):await chart(card,row);
       // A printed rule cannot turn an adjacent unmarked PNG into proof.
       const badges=await panel.locator("[data-impact]").evaluateAll(list=>list.map(b=>b.dataset.impact));
@@ -176,6 +173,7 @@ export async function checkNative({page,openArtifact,compareLocal,code,rawOutput
       const feature=card.locator("[data-source="+row.source+"]").first();
       const extra={};
       if (row.expected==="changed") {
+        progress(shot,"narrow panel");
         await page.setViewportSize({width:390,height:1100});
         await feature.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
         assert(await feature.evaluate(el=>el.scrollWidth<=el.clientWidth+1),"Controls outside narrow pane");
@@ -190,6 +188,7 @@ export async function checkNative({page,openArtifact,compareLocal,code,rawOutput
           await toggle.click();
         }
       }
+      progress(shot,"save card");
       await card.evaluate(el=>el.scrollIntoView({block:"center",behavior:"instant"}));
       await card.screenshot({path:"evidence/"+shot+"-card.png"});
       await panel.evaluate(el=>{el.scrollTop=0});
@@ -215,7 +214,7 @@ export async function checkNative({page,openArtifact,compareLocal,code,rawOutput
   await check({...metric,left:"trapezoid-base.ipynb",right:"trapezoid-flip.ipynb",expected:"changed",
     note:"Earlier study after removing its plot records"},unmarked("trapezoid-base.ipynb"),unmarked("trapezoid-flip.ipynb"),controls);
   save("trapezoid-text",controls);
-  await page.unroute("**/*",blockExternal);
+  await page.unroute(external,blockExternal);
   assert.deepEqual(unexpected,[]);
   console.log("Verified",records.length,"unannotated pairs and",controls.length,"trapezoid controls. No external fetches.");
 }

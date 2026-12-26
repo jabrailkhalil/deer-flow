@@ -15,6 +15,24 @@ const impactTitles={
 assert(["published","candidate"].includes(flavor));
 const browser=await chromium.launch();
 const page=await browser.newPage({viewport:{width:850,height:1110},deviceScaleFactor:1});
+page.setDefaultTimeout(15000);
+let stall;
+// Keep a compact trace of the public case labels only. Raw network traces
+// would contain ephemeral auth headers, file buffers and thread identifiers.
+function progress(...label) {
+  const marker=label.join(" ");
+  const trace=new Date().toISOString()+" "+marker;
+  console.log("Step",trace);
+  fs.appendFileSync("evidence/steps.txt",trace+"\n");
+  clearTimeout(stall);
+  stall=setTimeout(async ()=>{
+    console.error("Stalled during",marker);
+    setTimeout(()=>process.exit(1),10000);
+    await page.screenshot({path:"evidence/stalled.png",timeout:5000}).catch(()=>{});
+    process.exit(1);
+  },marker.includes("initial build")?185000:60000).unref();
+}
+let firstPage=true;
 async function checked(response) {
   assert(response.ok(), (await response.text()).slice(0,320));
   return response.json();
@@ -96,6 +114,7 @@ async function run(kind) {
   console.log("Verified",kind,bytes.length,"bytes, 2 cells, PNGs",await img.count());
 }
 async function openArtifact(kind,bytes) {
+  progress(kind,"pinned upload");
   const thread="notebook-"+kind+"-"+Date.now(), api=page.request;
   await checked(await api.post(gateway+"/api/threads",{data:{thread_id:thread}}));
   const filename=kind+".ipynb";
@@ -108,9 +127,13 @@ async function openArtifact(kind,bytes) {
   assert(stored.ok());
   assert((await stored.body()).equals(bytes));
   const target=new URLSearchParams({thread_id:thread,path});
-  const artifact=page.waitForEvent("requestfinished",{predicate:r=>r.url().includes("/artifacts/mnt/") && r.method()==="GET",timeout:180000});
-  await page.goto("http://localhost:3000/artifacts/view?"+target,{waitUntil:"domcontentloaded",timeout:180000});
+  progress(kind,firstPage?"initial build":"page load");
+  const timeout=firstPage?180000:45000;
+  const artifact=page.waitForEvent("requestfinished",{predicate:r=>r.url().includes("/artifacts/mnt/") && r.method()==="GET",timeout});
+  await page.goto("http://localhost:3000/artifacts/view?"+target,{waitUntil:"domcontentloaded",timeout});
   const response=await (await artifact).response();
+  firstPage=false;
+  progress(kind,"read response");
   assert(response.ok());
   assert.equal(await response.finished(),null);
   const loaded=await response.body();
@@ -119,6 +142,7 @@ async function openArtifact(kind,bytes) {
 }
 
 async function compareLocal(artifact,buffer,state,shot,inspect,localName) {
+  progress(shot,"open comparison");
   const endpoint=gateway+"/api/threads/"+artifact.thread;
   const replay=page.locator("button[data-action=replay]");
   await replay.waitFor({timeout:45000});
@@ -142,11 +166,29 @@ async function compareLocal(artifact,buffer,state,shot,inspect,localName) {
     await chooser.setFiles({
       name:file,mimeType:"application/x-ipynb+json",buffer
     });
+    progress(shot,"await",state);
     await page.locator('[data-replay-state="'+state+'"]').waitFor({timeout:15000});
     const result=page.locator(".nb .comparison");
     await result.waitFor();
     await page.evaluate(()=>document.fonts.ready);
-    await result.locator("img").evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+    // Trigger lazy loading as a reader would. Several outputs in the long
+    // regression notebook are multiple screens below the opening viewport.
+    const pictures=await result.locator("img").all();
+    for (const [index,picture] of pictures.entries()) {
+      progress(shot,"decode",index+1,"of",pictures.length);
+      if (await picture.isVisible()) await picture.scrollIntoViewIfNeeded();
+      await picture.evaluate(async img=>{
+        let timer;
+        try {
+          await Promise.race([img.decode(),new Promise((_,reject)=>{
+            timer=setTimeout(()=>reject(new Error("Image did not decode: "+img.alt)),8000);
+          })]);
+          if (!img.complete || !img.naturalWidth || !img.naturalHeight) throw Error("Empty plot");
+        } finally { clearTimeout(timer); }
+      });
+    }
+    await result.evaluate(el=>{el.scrollTop=0});
+    progress(shot,"inspect");
     if (inspect) await inspect(result);
     if (withImpact && !localName && state==="different") {
       const plots=result.locator(".compare-cell").filter({has:page.locator("img")});
@@ -160,12 +202,14 @@ async function compareLocal(artifact,buffer,state,shot,inspect,localName) {
       benchmark.push({saved:artifact.filename,local:file,savedOutputs:state,figures,screenshot:shot+".png"});
     }
     await page.mouse.move(0,0);
+    progress(shot,"capture");
     await page.screenshot({path:"evidence/"+shot+".png",fullPage:true});
     await result.screenshot({path:"evidence/"+shot+"-panel.png"});
     if (/^impact-.*-(dpi|flip|axis)$/.test(shot)) {
       const card=result.locator(".compare-cell").filter({has:page.locator("[data-impact]")}).first();
       await card.screenshot({path:"evidence/"+shot+"-figure.png"});
     }
+    progress(shot,"return to viewer");
     await page.locator("button[data-action=back]").click();
     await replay.waitFor();
     assert.equal(await page.locator("[data-replay-state]").count(),0);
@@ -477,6 +521,7 @@ async function wineChecks() {
   fs.writeFileSync("evidence/wine/observed.json",JSON.stringify(observed,null,2)+"\n");
 }
 try{
+  progress("check gateway registry");
   assert(JSON.stringify(await checked(await page.request.get(gateway+"/api/plugins"))).includes("notebook-preview"));
   await run("loss");
   await run("cleared");
@@ -496,11 +541,15 @@ try{
   }
   if (version==="0.5.0") {
     const {checkNative}=await import("./native5.mjs");
-    await checkNative({page,openArtifact,compareLocal,code,rawOutputs});
+    await checkNative({page,openArtifact,compareLocal,code,rawOutputs,progress});
   }
   assert.deepEqual(errors,[],"Unexpected browser errors");
 } catch(e) {
-  await page.screenshot({path:"evidence/problem.png"});
-  console.log((await page.locator("body").innerText()).slice(0,330));
+  console.error("Browser check failed",e.name,e.message.slice(0,400));
+  await page.screenshot({path:"evidence/problem.png",timeout:5000}).catch(()=>{});
   throw e;
-} finally {await browser.close()}
+} finally {
+  clearTimeout(stall);
+  setTimeout(()=>{console.error("Browser process did not close"); process.exit(1)},15000).unref();
+  await browser.close();
+}
