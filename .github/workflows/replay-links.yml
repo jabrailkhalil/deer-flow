@@ -1,0 +1,55 @@
+name: Notebook Replay cross-cell validation (read only)
+on:
+  push:
+    branches: [validation/replay-link-9]
+    paths: ['.github/workflows/replay-links.yml', '.github/replay-links/**']
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    if: github.repository == 'jabrailkhalil/deer-flow'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [baseline, direct, wide, named, splits]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          sparse-checkout: .github/replay-links
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: jabrailkhalil/deerflow-extension-notebook-preview
+          ref: caff3c8df7d2a8b71fe0d9b1abff14401011bb72
+          path: before
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: jabrailkhalil/deerflow-extension-notebook-preview
+          ref: fd08408a863b003bc74986b834a43146bc933c4d
+          path: viewer
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.x'
+      - run: |
+          cd .github/replay-links
+          python3 -B -m unittest corpus9.test_reference
+      - name: Read pinned blobs and verify arithmetic with exact fractions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git -C viewer rev-parse HEAD)" = "fd08408a863b003bc74986b834a43146bc933c4d"
+          test "$(git -C before rev-parse HEAD)" = "caff3c8df7d2a8b71fe0d9b1abff14401011bb72"
+          python3 -B .github/replay-links/corpus9/evaluate.py before/deerflow_extension_notebook_preview/static/dist/single.mjs viewer/deerflow_extension_notebook_preview/static/dist/single.mjs "${{ matrix.group }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: result-${{ matrix.group }}
+          path: .github/replay-links/evidence-v9/${{ matrix.group }}-results.json
+          include-hidden-files: true
+          if-no-files-found: error
