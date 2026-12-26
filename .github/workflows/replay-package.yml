@@ -15,7 +15,6 @@ jobs:
   packaged:
     if: github.repository == 'jabrailkhalil/deer-flow'
     name: Installed browser tests with interruptible reads in English and Chinese
-    needs: build
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
