@@ -13,21 +13,26 @@ def fetch(r):
     assert re.fullmatch(r"[0-9a-f]{40}",r["commit"]) and re.fullmatch(r"[0-9a-f]{40}",r["blob"])
     assert r["path"].lower().endswith(".ipynb") and ".." not in r["path"].split("/")
     url="https://raw.githubusercontent.com/"+r["repo"]+"/"+r["commit"]+"/"+quote(r["path"])
-    for attempt in range(2):
+    for attempt in range(5):
         try:
             with urlopen(Request(url,headers={"User-Agent":"NotebookReplay-file-validation"}),timeout=15) as stream:
                 assert stream.url.startswith("https://raw.githubusercontent.com/")
                 b=stream.read(360001)
             break
         except OSError as exc:
-            if attempt or (isinstance(exc,HTTPError) and exc.code<500):
+            if isinstance(exc,HTTPError) and exc.code==404 and not attempt and "/" in r["path"]:
+                # Some old commits also store the same blob at the repository root.
+                # This remains subject to byte-for-byte Git object verification.
+                url="https://raw.githubusercontent.com/"+r["repo"]+"/"+r["commit"]+"/"+quote(r["path"].split("/")[-1])
+                continue
+            if attempt==4 or (isinstance(exc,HTTPError) and exc.code<500):
                 req=subprocess.run(["gh","api","repos/"+r["repo"]+"/git/blobs/"+r["blob"],
                                     "-H","Accept: application/vnd.github.raw+json"],
                                    stdout=subprocess.PIPE,timeout=40)
                 if req.returncode:raise
                 b=req.stdout
                 break
-            time.sleep(1)
+            time.sleep(2**attempt)
     if len(b)>360000 or hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest()!=r["blob"]:
         raise ValueError("blob verification failed")
     if "sha256" in r and digest(b)!=r["sha256"]:raise ValueError("SHA-256 differs")

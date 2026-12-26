@@ -2,14 +2,14 @@ name: Notebook Replay workspace and panel (no publish)
 
 on:
   push:
-    branches: [validation/replay-originals-11]
+    branches: [validation/replay-distinct-12]
     paths: ['.github/workflows/notebook-replay-workspace.yml', '.github/replay-study/**']
 
 permissions:
   contents: read
 
 env:
-  SOURCE_REF: 706b0d8788611183008bc9375364f8ea4da3a83d
+  SOURCE_REF: 56d35dbe6c987a330d85e7836e28d3b3dd7734b3
   DEVOPS_REF: ab1db7c5ea67a45e8415c4b5b08208ba137cfa3e
 
 jobs:
