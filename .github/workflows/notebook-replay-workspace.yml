@@ -2,14 +2,14 @@ name: Notebook Replay workspace and panel (no publish)
 
 on:
   push:
-    branches: [validation/replay-trace-10]
+    branches: [validation/replay-originals-11]
     paths: ['.github/workflows/notebook-replay-workspace.yml', '.github/replay-study/**']
 
 permissions:
   contents: read
 
 env:
-  SOURCE_REF: b3965b18516a80272d4a55f766fa686e24d0ae42
+  SOURCE_REF: 7977941a19bbaeb5a35f58799d925fb6bb716427
   DEVOPS_REF: ab1db7c5ea67a45e8415c4b5b08208ba137cfa3e
 
 jobs:
@@ -64,7 +64,7 @@ jobs:
           - label: required-page-and-panel
             sha: 14d1fb83fb27d34f9afd253c0b1518f0229fd528
           - label: main-page-and-panel
-            sha: 3a38f85015e094ac3a674385208929d5f0a97c30
+            sha: 288f311ed710fc68ca91f5f7945a3ed4d93c4895
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -124,8 +124,9 @@ jobs:
           grep -F 'Single notebook conflicts, explicit pairing, missing evidence and reset passed.' "$RUNNER_TEMP/replay.log"
           grep -F 'Cross-cell link and rebind controls passed.' "$RUNNER_TEMP/replay.log"
           grep -F 'Delayed matrix source and reassignment controls passed.' "$RUNNER_TEMP/replay.log"
+          grep -F 'Missing execution numbers require an explicit comparison.' "$RUNNER_TEMP/replay.log"
           grep -F 'Independent interleaved model links passed.' "$RUNNER_TEMP/replay.log"
-          for file in start comparison mobile recall recall-mobile single-conflict single-mobile bridge bridge-mobile interleaved delayed-matrix; do test -s "$REPLAY_EVIDENCE/$file.png"; done
+          for file in start comparison mobile recall recall-mobile single-conflict single-mobile bridge bridge-mobile interleaved delayed-matrix missing-order; do test -s "$REPLAY_EVIDENCE/$file.png"; done
           if [[ "${{ matrix.sha }}" == "58fc5bd5b8e6ea46538e9481ba06ca2a46e14e2a" ]]; then
             test "$status" = 1
             grep -Fx 'UNSUPPORTED_PANEL: DeerFlow 2.2.0 has no artifactPreviews API. Local Replay passed.' "$RUNNER_TEMP/replay.log"
