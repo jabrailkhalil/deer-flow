@@ -6,6 +6,7 @@ const gateway="http://127.0.0.1:8001";
 const sampleDir="frontend/public/examples/notebook-preview";
 const flavor=process.env.FLAVOR;
 const version=process.env.EXPECTED_VERSION;
+const withImpact=["0.4.0","0.5.0"].includes(version);
 const benchmark=[];
 const impactTitles={
   unknown:"Not enough evidence", presentation:"Presentation only", stable:"Same decision",
@@ -147,14 +148,14 @@ async function compareLocal(artifact,buffer,state,shot,inspect,localName) {
     await page.evaluate(()=>document.fonts.ready);
     await result.locator("img").evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
     if (inspect) await inspect(result);
-    if (version==="0.4.0" && !localName && state==="different") {
+    if (withImpact && !localName && state==="different") {
       const plots=result.locator(".compare-cell").filter({has:page.locator("img")});
       const count=await plots.count();
       assert.equal(count,shot==="iris-rerun" ? 2 : 1);
       for (let i=0;i<count;i++) await verifyImpact(plots.nth(i),"unknown");
       console.log("Verified",shot,count,"legacy figures without evidence");
     }
-    if (version==="0.4.0" && /^(impact-|(?:trapezoid|iris)-rerun$)/.test(shot)) {
+    if (withImpact && /^(impact-|(?:trapezoid|iris)-rerun$)/.test(shot)) {
       const figures=await result.locator("[data-impact]").evaluateAll(nodes=>nodes.map(el=>el.dataset.impact));
       benchmark.push({saved:artifact.filename,local:file,savedOutputs:state,figures,screenshot:shot+".png"});
     }
@@ -205,7 +206,7 @@ async function checkPair(panel,left,right,...indices) {
 async function checkImages(panel,left,right,indices) {
   const images=panel.locator("img");
   assert.equal(await images.count(),indices.length*2);
-  if (version==="0.4.0") {
+  if (withImpact) {
     const buttons=panel.locator("button[data-action=overlay]");
     assert.equal(await buttons.count(),indices.length);
     for (const button of await buttons.all()) {
@@ -484,14 +485,18 @@ try{
   await run("stream");
   await run("late-error");
   await run("late-stream");
-  if (["0.3.0","0.4.0"].includes(version)) await replayChecks();
-  if (version==="0.4.0") await annotatedChecks();
-  if (version==="0.4.0") await boundaryChecks();
-  if (version==="0.4.0") {
+  if (version==="0.3.0" || withImpact) await replayChecks();
+  if (withImpact) {
+    await annotatedChecks();
+    await boundaryChecks();
     await wineChecks();
     assert.equal(benchmark.length,32);
     assert.equal(benchmark.flatMap(row=>row.figures).length,42);
     fs.writeFileSync("evidence/benchmark.json",JSON.stringify(benchmark,null,2)+"\n");
+  }
+  if (version==="0.5.0") {
+    const {checkNative}=await import("./native5.mjs");
+    await checkNative({page,openArtifact,compareLocal,code,rawOutputs});
   }
   assert.deepEqual(errors,[],"Unexpected browser errors");
 } catch(e) {

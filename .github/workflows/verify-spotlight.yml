@@ -37,12 +37,12 @@ jobs:
           test "$(git rev-parse HEAD:frontend)" = 66cd7eb72b7caff4aae181372c10390c8a201d75
           test "$(git rev-parse HEAD:backend)" = 607d5f7325c577a27398efcf30a78ed0e8cfee44
           read -r version revision < .github/spotlight/notebook.txt
-          [[ "$version" == 0.1.1 || "$version" == 0.2.0 || "$version" == 0.3.0 || "$version" == 0.4.0 ]]
+          [[ "$version" == 0.1.1 || "$version" == 0.2.0 || "$version" == 0.3.0 || "$version" == 0.4.0 || "$version" == 0.5.0 ]]
           test "$(git get-tar-commit-id < .github/spotlight/notebook.tar)" = "$revision"
           cat .github/spotlight/notebook.txt | tee -a evidence/revisions.txt
           echo "EXPECTED_VERSION=$version" >> "$GITHUB_ENV"
       - name: Fetch the licensed original and read a pinned comparison from the fork
-        if: env.EXPECTED_VERSION == '0.3.0' || env.EXPECTED_VERSION == '0.4.0'
+        if: env.EXPECTED_VERSION == '0.3.0' || env.EXPECTED_VERSION == '0.4.0' || env.EXPECTED_VERSION == '0.5.0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -63,7 +63,7 @@ jobs:
           test "$(git hash-object --no-filters reviewed/iris-repeat.ipynb)" = 5f1049836bbc6e7a3b3da4e02801ae760a41acc2
           printf 'Original: https://github.com/ipython/ipython-in-depth/blob/%s/%s\nComparison: https://github.com/%s/actions/runs/%s\n' "$ip" "$file" "$repo" "$run" > sources.txt
       - name: Verify the reviewed plot study and notebook checksums
-        if: env.EXPECTED_VERSION == '0.4.0'
+        if: env.EXPECTED_VERSION == '0.4.0' || env.EXPECTED_VERSION == '0.5.0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -85,7 +85,7 @@ jobs:
           cp evidence-inputs/plot-study/{LICENSE-*.txt,CREDITS.md,notebooks.sha256,expected.json} evidence/plot-study/
           printf 'Plot study: https://github.com/%s/actions/runs/%s\n%s  notebooks.sha256\n' "$repo" "$run" "$digest" >> evidence/revisions.txt
       - name: Fetch and verify the controlled Wine boundary experiment
-        if: env.EXPECTED_VERSION == '0.4.0'
+        if: env.EXPECTED_VERSION == '0.4.0' || env.EXPECTED_VERSION == '0.5.0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -102,7 +102,7 @@ jobs:
           cp evidence-inputs/boundary/{README.md,provenance.txt,SHA256SUMS,manifest.json} evidence/boundary/
           printf 'Boundary: https://github.com/%s/actions/runs/%s\n' "$repo" "$run" >> evidence/revisions.txt
       - name: Fetch and verify the eight Wine model comparisons
-        if: env.EXPECTED_VERSION == '0.4.0'
+        if: env.EXPECTED_VERSION == '0.4.0' || env.EXPECTED_VERSION == '0.5.0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -121,6 +121,62 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
+      - name: Fetch pinned public chart notebooks as data
+        if: env.EXPECTED_VERSION == '0.5.0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir evidence-inputs/public5
+          cp .github/spotlight/public5/{sources.json,prepare.py,CREDITS.md} evidence-inputs/public5/
+          cd evidence-inputs/public5
+          python -B - <<'PY'
+          import hashlib, json, re, subprocess
+          from pathlib import Path
+          for name, spec in json.loads(Path("sources.json").read_bytes()).items():
+              assert re.fullmatch(r"[a-zA-Z0-9-]+\.(?:ipynb|txt)", name)
+              repo, commit, file = spec["repo"], spec["commit"], spec["path"]
+              assert repo in ("denosaurs/netsaur", "rgbkrk/display.js", "borglab/gtsam", "plotly/plotlylab")
+              assert re.fullmatch(r"[a-f\d]{40}", commit)
+              assert re.fullmatch(r"(?:[a-zA-Z0-9/_.-]|%20)+", file) and ".." not in file.split("/")
+              target = f"repos/{repo}/contents/{file}?ref={commit}"
+              data = subprocess.check_output(["gh", "api", "-H", "Accept: application/vnd.github.raw+json", target])
+              assert hashlib.sha256(data).hexdigest() == spec["sha256"]
+              Path(name).write_bytes(data)
+              print("Pinned", name, repo, commit, spec["sha256"])
+          PY
+      - name: Rebuild controlled JSON derivatives without running notebook code
+        if: env.EXPECTED_VERSION == '0.5.0'
+        run: |
+          (
+            cd evidence-inputs/public5
+            python -B prepare.py
+            python -B prepare.py --verify
+            test "$(sha256sum manifest.json | cut -d' ' -f1)" = 18612b767f451fccc6c186dec63ca05b41e993fcd36e72d7e9ff46cf96bff962
+            test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = 7259da41d3d78c770f434bd23fb9ffc1fe347c5fda0e6e73175c7a397be1d926
+            sha256sum --check --strict SHA256SUMS
+          )
+          mkdir evidence/public5
+          cp evidence-inputs/public5/{sources.json,manifest.json,SHA256SUMS,LICENSE-*.txt,CREDITS.md} evidence/public5/
+          sha256sum evidence-inputs/public5/*.ipynb | tee evidence/public5/inputs.sha256
+          sha256sum evidence/public5/{sources.json,manifest.json,inputs.sha256} >> evidence/revisions.txt
+      - name: Verify the two unannotated regression notebook studies
+        if: env.EXPECTED_VERSION == '0.5.0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          repo=jabrailkhalil/deer-flow
+          run=51919436156
+          test "$(gh run view "$run" -R "$repo" --json headSha,conclusion --jq '.headSha + ":" + .conclusion')" = "40ea2ff95afdc9c725313a8429587b3cbb31c18c:success"
+          gh run download "$run" -R "$repo" -n plain5 -D evidence-inputs/plain5
+          (
+            cd evidence-inputs/plain5
+            test "$(sha256sum SHA256SUMS | cut -d' ' -f1)" = 6db2233162ad59adf17b5b8ca4b860c800dbe820bf7142ec98db75e5eddcd01c
+            sha256sum --check --strict SHA256SUMS
+          )
+          mkdir evidence/plain5
+          cp evidence-inputs/plain5/{README.md,manifest.json,provenance.txt,SHA256SUMS,LICENSE-*.txt} evidence/plain5/
+          printf 'Plain notebooks: https://github.com/%s/actions/runs/%s\n' "$repo" "$run" >> evidence/revisions.txt
+          sha256sum evidence/plain5/{manifest.json,SHA256SUMS} >> evidence/revisions.txt
       - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
         with:
           version: '0.11.1'
@@ -149,10 +205,12 @@ jobs:
           installed = package.locate_file(module)
           source = Path('../notebook') / module
           assets = set(json.loads((installed / 'ui_manifest.json').read_bytes())['files'])
-          if package.version in ('0.3.0', '0.4.0'):
+          if package.version in ('0.3.0', '0.4.0', '0.5.0'):
               names = ['index', 'parse', 'theme', 'replay', 'audit']
-              if package.version == '0.4.0':
+              if package.version in ('0.4.0', '0.5.0'):
                   names.append('findings')
+              if package.version == '0.5.0':
+                  names.extend(['chart', 'signals'])
               assert assets == {f'static/dist/{name}.mjs' for name in names}
               assert assets == {p.relative_to(source).as_posix() for p in (source / 'static/dist').glob('*.mjs')}
           for asset in (source / 'static/dist').glob('*.mjs'):
@@ -179,13 +237,16 @@ jobs:
           "$py" notebook/tests/browser.py frontend/public/images/blog/notebook-validation-loss.png
       - name: Check downloads, stale output, omitted errors and local replay in the artifact viewer
         run: |
-          if [[ "$EXPECTED_VERSION" == 0.3.0 || "$EXPECTED_VERSION" == 0.4.0 ]]; then
+          if [[ "$EXPECTED_VERSION" == 0.3.0 || "$EXPECTED_VERSION" == 0.4.0 || "$EXPECTED_VERSION" == 0.5.0 ]]; then
             cp evidence-inputs/reviewed/{LICENSE-*.txt,CREDITS.md} evidence/
             cat evidence-inputs/sources.txt >> evidence/revisions.txt
             sha256sum evidence-inputs/trapezoid.ipynb evidence-inputs/reviewed/*.ipynb .github/spotlight/*.ipynb >> evidence/revisions.txt
           fi
           export AUTH_JWT_SECRET="$(openssl rand -hex 32)" BETTER_AUTH_SECRET="$(openssl rand -hex 32)"
           cp .github/spotlight/check.mjs frontend/check-notebook.mjs
+          if [[ "$EXPECTED_VERSION" == 0.5.0 ]]; then
+            cp .github/spotlight/native5.mjs frontend/native5.mjs
+          fi
           (cd backend && .venv/bin/python ../.github/spotlight/gateway.py) >gateway.log 2>&1 &
           (cd frontend && pnpm exec next dev --hostname 127.0.0.1 --port 3000) >frontend.log 2>&1 &
           for i in {1..100}; do

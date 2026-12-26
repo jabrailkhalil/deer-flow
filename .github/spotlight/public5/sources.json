@@ -1,0 +1,62 @@
+{
+  "xor-source.ipynb": {
+    "repo": "denosaurs/netsaur",
+    "commit": "b0b6fb6fad1fb770b144460a31283478ed6ae029",
+    "path": "examples/visualize.ipynb",
+    "sha256": "856dac88bfaf7579386212aa541e3b5bee6bdf342bdb92996a710756930e8061"
+  },
+  "LICENSE-xor.txt": {
+    "repo": "denosaurs/netsaur",
+    "commit": "b0b6fb6fad1fb770b144460a31283478ed6ae029",
+    "path": "LICENSE",
+    "sha256": "b82e0b161059968d65c306fc6fbd67a08a8a283ff1c86b82cba13e4462f8488c"
+  },
+  "vega-source.ipynb": {
+    "repo": "rgbkrk/display.js",
+    "commit": "c698698a5b322731f9f48ab3b58fd2505df1d749",
+    "path": "test-notebooks/vegalite.ipynb",
+    "sha256": "fedc47c98d228d5d2d1065e2496829cf6e706a8308b9333dbd367ea71921d4eb"
+  },
+  "LICENSE-vega.txt": {
+    "repo": "rgbkrk/display.js",
+    "commit": "c698698a5b322731f9f48ab3b58fd2505df1d749",
+    "path": "LICENSE",
+    "sha256": "5df57bdcb291f3b7c03829e810c4629028f51c35929bb59777c97966c41d6484"
+  },
+  "gtsamold-source.ipynb": {
+    "repo": "borglab/gtsam",
+    "commit": "0050254548453fc43d0270af6d9bcec9cd5468cf",
+    "path": "gtsam/basis/doc/Chebyshev2.ipynb",
+    "sha256": "504b54f00fc958393c5440223d41316f8ba4789056f6600e79fa6971c4927fd5"
+  },
+  "gtsam-source.ipynb": {
+    "repo": "borglab/gtsam",
+    "commit": "5cc17cbcf9420416e00c8ba5df69cd7414467899",
+    "path": "gtsam/basis/doc/Chebyshev2.ipynb",
+    "sha256": "e5a4e18f6faadb5c55ee8411f59f79d88e6e615ac9fd08702b85d58f535c4849"
+  },
+  "LICENSE-gtsam.txt": {
+    "repo": "borglab/gtsam",
+    "commit": "5cc17cbcf9420416e00c8ba5df69cd7414467899",
+    "path": "LICENSE.BSD",
+    "sha256": "ec9746ecc24d4b36c4c8412ced73a9c7351238396d1fd17b70b3ba1e6a2e5bd0"
+  },
+  "zoo-old.ipynb": {
+    "repo": "plotly/plotlylab",
+    "commit": "5afc3e2e7a5236125ed280fdcfcf36f1954b91c9",
+    "path": "notebooks/2.%20Offline%20iplot%20and%20export.ipynb",
+    "sha256": "aafd4543d4eda429119adecfb7706dfae9c4b01210cd1d35b97fce593a02aea4"
+  },
+  "zoo-new.ipynb": {
+    "repo": "plotly/plotlylab",
+    "commit": "9c42e9b26d8f263c1c56cc00b03c727d18596c54",
+    "path": "notebooks/2.%20Offline%20iplot%20and%20export.ipynb",
+    "sha256": "6d4bd70ef099f07ab59e0b5543a867e6ab91f94eaa7957853c08458a75789029"
+  },
+  "LICENSE-zoo.txt": {
+    "repo": "plotly/plotlylab",
+    "commit": "9c42e9b26d8f263c1c56cc00b03c727d18596c54",
+    "path": "LICENSE",
+    "sha256": "8be31ef43f091ec4449b1ef2e238d009672fc30555a5193331bd095a4fa836a6"
+  }
+}
