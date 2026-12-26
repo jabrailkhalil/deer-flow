@@ -2,14 +2,14 @@ name: Notebook Replay workspace and panel (no publish)
 
 on:
   push:
-    branches: [validation/replay-auditor-8]
+    branches: [validation/replay-link-9]
     paths: ['.github/workflows/notebook-replay-workspace.yml', '.github/replay-study/**']
 
 permissions:
   contents: read
 
 env:
-  SOURCE_REF: caff3c8df7d2a8b71fe0d9b1abff14401011bb72
+  SOURCE_REF: fd08408a863b003bc74986b834a43146bc933c4d
   DEVOPS_REF: ab1db7c5ea67a45e8415c4b5b08208ba137cfa3e
 
 jobs:
@@ -122,7 +122,8 @@ jobs:
           grep -F 'Workspace checks passed for 5 plot pairs, cleared outputs, 4 invalid inputs and reset.' "$RUNNER_TEMP/replay.log"
           grep -F 'Iris paired report checks passed in both directions.' "$RUNNER_TEMP/replay.log"
           grep -F 'Single notebook conflicts, explicit pairing, missing evidence and reset passed.' "$RUNNER_TEMP/replay.log"
-          for file in start comparison mobile recall recall-mobile single-conflict single-mobile; do test -s "$REPLAY_EVIDENCE/$file.png"; done
+          grep -F 'Cross-cell link and rebind controls passed.' "$RUNNER_TEMP/replay.log"
+          for file in start comparison mobile recall recall-mobile single-conflict single-mobile bridge bridge-mobile; do test -s "$REPLAY_EVIDENCE/$file.png"; done
           if [[ "${{ matrix.sha }}" == "58fc5bd5b8e6ea46538e9481ba06ca2a46e14e2a" ]]; then
             test "$status" = 1
             grep -Fx 'UNSUPPORTED_PANEL: DeerFlow 2.2.0 has no artifactPreviews API. Local Replay passed.' "$RUNNER_TEMP/replay.log"
