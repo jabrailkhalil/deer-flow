@@ -8,7 +8,7 @@ permissions:
   contents: read
 
 env:
-  SOURCE_REF: 7ffa612d19113c44cbddaf307cfbcd4df34cc397
+  SOURCE_REF: 16b7862c17b1a216127f5cddf9b09f5e9d0d4c11
   DEVOPS_REF: 87524cbf6b43db5202d092ee12838453347d8fc2
 
 jobs:
@@ -138,7 +138,7 @@ jobs:
   packaged:
     name: Installed browser tests with interruptible reads in English and Chinese
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
