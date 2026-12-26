@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  SOURCE_REF: 17a47e9f653302819dd34fe3023017d20f39590c
+  SOURCE_REF: caff3c8df7d2a8b71fe0d9b1abff14401011bb72
   DEVOPS_REF: ab1db7c5ea67a45e8415c4b5b08208ba137cfa3e
 
 jobs:
