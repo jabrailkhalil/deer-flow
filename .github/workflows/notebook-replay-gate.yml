@@ -1,0 +1,81 @@
+name: Notebook Replay 0.5.0 Chromium pilot (no publish)
+
+on:
+  push:
+    branches: [validation/notebook-replay-87524cb]
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    if: github.repository == 'jabrailkhalil/deer-flow'
+    uses: deer-flow/deer-flow-devops/.github/workflows/extension-reusable-version-ci.yml@87524cbf6b43db5202d092ee12838453347d8fc2
+    with:
+      source_repository: jabrailkhalil/deerflow-extension-notebook-preview
+      source_ref: 10d8edee76665aedd14bc8ca0d383ea4836b0b46
+      base_ref: 1cf9300ff4b25b2ff8085f91c3c5bdec4d1a65d2
+      host_ref: f8fa22e2e23adef1ad27a17b9a006b7f39b56f8f
+      devops_ref: 87524cbf6b43db5202d092ee12838453347d8fc2
+      release_check: true
+
+  inspect:
+    needs: preview
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: deer-flow/deer-flow-devops
+          ref: 87524cbf6b43db5202d092ee12838453347d8fc2
+          path: tools
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: jabrailkhalil/deerflow-extension-notebook-preview
+          ref: 10d8edee76665aedd14bc8ca0d383ea4836b0b46
+          path: extension
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: candidate-release-evidence-${{ github.run_attempt }}
+          path: evidence
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          pattern: version-candidate-*-${{ github.run_attempt }}
+          merge-multiple: true
+          path: assets
+      - name: Verify the two sealed assets and test the tree boundary
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, sys
+          from pathlib import Path
+          sys.path.insert(0, "tools")
+          from scripts.release_candidate import verify_bundle
+          def git(*args):
+              return subprocess.check_output(["git", "-C", "extension", *args], text=True).strip()
+          bundle = json.loads(Path("evidence/release-candidate.json").read_bytes())
+          expected = dict(source_repository="jabrailkhalil/deerflow-extension-notebook-preview",
+                          source_sha=git("rev-parse","HEAD"), source_tree=git("write-tree"),
+                          devops_ref="87524cbf6b43db5202d092ee12838453347d8fc2",
+                          baseline_ref="f8fa22e2e23adef1ad27a17b9a006b7f39b56f8f",
+                          release_check=True, version="0.5.0", event="push",
+                          run_id=int(os.environ["GITHUB_RUN_ID"]), run_attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]))
+          assert bundle["required_release_checks"] == {"baseline": "passed"}
+          verify_bundle(bundle, Path("assets"), expected)
+          print("Same tree accepted. Verified wheel and sdist:", bundle["wheel_sha256"], bundle["sdist_sha256"])
+          print("Required release checks:", bundle["required_release_checks"])
+          with Path("extension/README.md").open("a") as f:
+              f.write("\nThis test branch checks Notebook Replay in Chromium without publishing.\n")
+          git("add", "README.md")
+          assert git("diff", "--cached", "--name-only") == "README.md"
+          other = git("write-tree")
+          assert other != expected["source_tree"]
+          try:
+              verify_bundle(bundle, Path("assets"), dict(expected, source_tree=other))
+          except ValueError as exc:
+              assert str(exc) == "sealed candidate bundle identity mismatch", exc
+              print("README-only tree rejected. Needs a fresh gate:", other)
+          else:
+              raise AssertionError("bundle was accepted after a tree change")
+          PY
