@@ -1,0 +1,82 @@
+name: Replay negative control (required v2.2.0, expected failure, no publish)
+
+on:
+  push:
+    branches: [validation/replay-required-control-87524cb]
+
+permissions:
+  contents: read
+
+jobs:
+  original:
+    if: github.repository == 'jabrailkhalil/deer-flow'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - name: Fetch the original pilot wheel without rebuilding it
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51930465987
+          name: version-candidate-wheel-1
+          path: candidate
+      - name: Pin the exact bytes that passed baseline and failed advisory
+        working-directory: candidate
+        run: |
+          test "$(ls -A)" = deerflow_extension_notebook_preview-0.5.0-py3-none-any.whl
+          echo '5f49e646b5349871ca385d51fc6dfa38ed1d6b014e56a760638af9042e8fe106  deerflow_extension_notebook_preview-0.5.0-py3-none-any.whl' | sha256sum --check
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: replay-test-input
+          path: candidate/*.whl
+          if-no-files-found: error
+
+  required:
+    needs: original
+    uses: deer-flow/deer-flow-devops/.github/workflows/extension-reusable-candidate-check.yml@87524cbf6b43db5202d092ee12838453347d8fc2
+    with:
+      source_repository: jabrailkhalil/deerflow-extension-notebook-preview
+      source_ref: 10d8edee76665aedd14bc8ca0d383ea4836b0b46
+      candidate_version: '0.5.0'
+      artifact_name: replay-test-input
+      host_ref: 58fc5bd5b8e6ea46538e9481ba06ca2a46e14e2a
+      devops_ref: 87524cbf6b43db5202d092ee12838453347d8fc2
+      label: required-v2-2-0
+      release_check: true
+      required: true
+
+  assets-sentinel:
+    name: Would reach release-assets (must be skipped)
+    needs: required
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::Unexpected success on a host without artifactPreviews"
+          exit 1
+
+  check:
+    if: always()
+    needs: [original, required, assets-sentinel]
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+    steps:
+      - name: Confirm that the release check failed and no successful receipt was issued
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FETCHED: ${{ needs.original.result }}
+          REQUIRED: ${{ needs.required.result }}
+          SENTINEL: ${{ needs.assets-sentinel.result }}
+        run: |
+          test "$FETCHED" = success
+          test "$REQUIRED" = failure
+          test "$SENTINEL" = skipped
+          endpoint="repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          gh api --paginate "$endpoint/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" --jq '.jobs[] | select(.name | contains("Candidate wheel (required-v2-2-0)")) | .steps[] | select(.conclusion == "failure") | .name' > failed
+          test "$(cat failed)" = "Run declared release check"
+          gh api --paginate "$endpoint/artifacts?per_page=100" --jq '.artifacts[].name' > names
+          test "$(sort -u names)" = replay-test-input
+          echo 'Only the original input wheel exists. Required Chromium check failed. Asset sentinel skipped.'
