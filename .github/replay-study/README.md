@@ -1,0 +1,3 @@
+The pinned [experiment](https://github.com/jabrailkhalil/deer-flow/actions/runs/51942815045) evaluated 32 seeds on one stratified test split per dataset. The assignment of printed recall changes follows the individual counts of correct answers and the class supports. The six selected notebooks ran in fresh kernels from the literal cell in experiment.py. No external notebooks were executed.
+
+For the comparison job I saved experiment.json from the fixed-split-reports artifact. The job checks its digest, computes an independent matrix-based control set with controls.py, verifies that the old build only reported a raw difference and compares the new build against both sets. The 1,488 pairs overlap. They are descriptive comparisons within this experiment.

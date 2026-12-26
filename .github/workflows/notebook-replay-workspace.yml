@@ -2,14 +2,14 @@ name: Notebook Replay workspace and panel (no publish)
 
 on:
   push:
-    branches: [validation/notebook-replay-workspace]
+    branches: [validation/replay-report-study]
 
 permissions:
   contents: read
 
 env:
-  SOURCE_REF: 16b7862c17b1a216127f5cddf9b09f5e9d0d4c11
-  DEVOPS_REF: 87524cbf6b43db5202d092ee12838453347d8fc2
+  SOURCE_REF: 4619bef59e5da766308ebc800a52b350cf1fb6d5
+  DEVOPS_REF: ab1db7c5ea67a45e8415c4b5b08208ba137cfa3e
 
 jobs:
   build:
@@ -117,7 +117,8 @@ jobs:
             --run-release-check --host host --wheel dist/*.whl --python host/backend/.venv/bin/python \
             --host-sha "$(git -C host rev-parse HEAD)" 2>&1 | tee "$RUNNER_TEMP/replay.log" || status=$?
           grep -F 'Workspace checks passed for 5 plot pairs, cleared outputs, 4 invalid inputs and reset.' "$RUNNER_TEMP/replay.log"
-          for file in start comparison mobile; do test -s "$REPLAY_EVIDENCE/$file.png"; done
+          grep -F 'Iris paired report checks passed in both directions.' "$RUNNER_TEMP/replay.log"
+          for file in start comparison mobile recall recall-mobile; do test -s "$REPLAY_EVIDENCE/$file.png"; done
           if [[ "${{ matrix.sha }}" == "58fc5bd5b8e6ea46538e9481ba06ca2a46e14e2a" ]]; then
             test "$status" = 1
             grep -Fx 'UNSUPPORTED_PANEL: DeerFlow 2.2.0 has no artifactPreviews API. Local Replay passed.' "$RUNNER_TEMP/replay.log"
@@ -178,3 +179,37 @@ jobs:
           pathlib.Path("zoo.png").write_bytes(base64.b64decode("".join(png)))
           PY
           .venv/bin/python -I extension/tests/browser.py zoo.png
+
+  study:
+    name: 1488 model pairs and 56 controls against the previous and current builds
+    if: github.repository == 'jabrailkhalil/deer-flow'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          sparse-checkout: .github/replay-study
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: jabrailkhalil/deerflow-extension-notebook-preview
+          ref: 16b7862c17b1a216127f5cddf9b09f5e9d0d4c11
+          path: before
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: jabrailkhalil/deerflow-extension-notebook-preview
+          ref: ${{ env.SOURCE_REF }}
+          path: after
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.x'
+      - name: Verify the fixed experiment and all class decisions
+        run: |
+          cd .github/replay-study
+          sha256sum --check study.sha256
+          python3 -I controls.py > "$RUNNER_TEMP/controls.json"
+          module=deerflow_extension_notebook_preview/static/dist/audit.mjs
+          node check.mjs "../../before/$module" experiment.json "$RUNNER_TEMP/controls.json" --baseline
+          node check.mjs "../../after/$module" experiment.json "$RUNNER_TEMP/controls.json"
