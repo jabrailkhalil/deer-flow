@@ -1,0 +1,47 @@
+name: Check real projects in the Replay demo
+on:
+  push:
+    branches: [validation/replay-link-9]
+    paths: ['.github/workflows/replay-demo.yml', '.github/replay-demo/**']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  verify:
+    if: github.repository == 'jabrailkhalil/deer-flow'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          sparse-checkout: |
+            .github/replay-demo
+            .github/replay-links
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: jabrailkhalil/deerflow-extension-notebook-preview
+          ref: 2c281ec3f14358d0ecfdf29878c1c587198ffce1
+          path: .github/replay-demo/preview-9
+          persist-credentials: false
+      - name: Restore nine checked cohorts and five inert notebook examples
+        working-directory: .github/replay-demo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git -C preview-9 rev-parse HEAD)" = "2c281ec3f14358d0ecfdf29878c1c587198ffce1"
+          gh run download 51955415344 --repo jabrailkhalil/deer-flow -D remote
+          python3 -B hydrate.py
+      - name: Exercise the same viewer on desktop and mobile
+        working-directory: .github/replay-demo
+        run: |
+          python3 -m pip install playwright==1.56.0
+          python3 -m playwright install chromium
+          python3 -B test_demo.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: demo-examples
+          include-hidden-files: true
+          path: .github/replay-demo/shots/*.png
+          if-no-files-found: error

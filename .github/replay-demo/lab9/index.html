@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notebook Replay · Связи между ячейками</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/lab.css"><link rel="stylesheet" href="/coverage.css"><link rel="stylesheet" href="/equal.css">
+<link rel="stylesheet" href="/links-ui.css">
+<script type="module" src="/lab.mjs"></script>
+</head>
+<body>
+<header><div class="wrap head">
+<a href="#links" class="brand"><img src="/mark.svg" width="31" height="31" alt="">Notebook Replay</a>
+<nav aria-label="Режим"><a href="#links">Связи</a><a href="#coverage">Срез 0.8</a><a href="#case">Разбор PCA</a><a href="#equal">Iris</a><a href="#audit">Google Cloud</a><a href="#classes">Классы</a><a href="#epochs">Эпохи</a><a href="#study">Опыт</a><a href="#own">Свой файл</a></nav>
+</div></header>
+<main class="wrap">
+<p id="alert" role="status">Проверяю контрольные суммы…</p>
+<section id="links" hidden>
+<div class="lk-top"><div><div class="tag">Проверка ноутбуков &nbsp; / &nbsp; 0.9 dev</div>
+<h1>Какие ячейки связаны?</h1></div><a class="border" href="#own">Открыть свой .ipynb ↗</a></div>
+<div class="lk-kpis" id="link-totals"></div>
+<div id="lk-choices" role="group" aria-label="Разобрать пример"></div>
+<article class="plate" id="proof" aria-live="polite"></article>
+<div class="lk-after"><p id="lk-desc"></p><button id="lk-live">Открыть в Replay →</button></div>
+<details id="lk-research"><summary>Как проверяли ложные связи и пропуски</summary>
+<div id="lk-stats"></div>
+<div class="footline"><a href="/data/study9.json" download="replay-links.json">Скачать данные ↓</a><a href="https://github.com/jabrailkhalil/deer-flow/actions/runs/51955415344" rel="noreferrer" target="_blank">Проверка на GitHub ↗</a><a href="https://github.com/jabrailkhalil/deer-flow/actions/runs/51955415282" rel="noreferrer" target="_blank">Тесты сборки ↗</a></div></details>
+<details id="lk-library"><summary>Разобрать другой проект</summary><div id="lk-files"></div></details>
+</section>
+<section id="coverage" hidden>
+<div class="intro cv-head"><div class="tag">Notebook Replay &nbsp; / &nbsp; Проверка форматов &nbsp; / &nbsp; 0.8 dev</div>
+<h1>Что удалось сверить?</h1>
+<p>Один квадрат — один публичный проект. Нажми на него, чтобы увидеть исходный ноутбук и результат проверки.</p></div>
+<div class="actions"><div id="groups" role="group" aria-label="Набор проектов" class="switch"></div>
+<a href="#case" class="cv-demo">Где разошлись результаты →</a></div>
+<article class="plate cv-card">
+<div class="cv-score"><div class="mini">Матрица и отчёт</div><div id="cv-number"></div><div id="cv-vs"></div><p id="cv-sub"></p></div>
+<div class="cv-map"><div id="cv-grid" role="group" aria-label="Выбери проект"></div>
+<div id="cv-key" role="group" aria-label="Выбрать проект по типу проверки"></div></div>
+<div class="cv-record"><div id="cv-entry" aria-live="polite"></div><button id="cv-live" hidden>Открыть файл</button><div class="cv-nav"><button aria-label="Предыдущий проект" id="cv-prev">←</button><button aria-label="Следующий проект" id="cv-next">→</button></div></div>
+</article>
+<div class="cv-note" id="cv-text"></div>
+<div class="cv-actions"><button class="border" id="cv-range">Показать расчёт по отчёту</button><button class="border" id="cv-demo">Открыть Google Cloud в расширении</button><a href="#own">Проверить свой файл →</a></div>
+<details><summary>Как считали и где границы проверки</summary>
+<p>Сравнили версию 0.7 с 0.8 на одних и тех же сохранённых файлах. Одна единица — один проект с одним .ipynb. Для каждого файла учитываем лучший режим один раз. В срезе 0.8 автоматически связывали только простые соседние вызовы с одинаковыми переменными. Кнопка открытия файла запускает уже новую версию. При сомнениях оставляем выбор человеку.</p>
+<p>Для сопоставимости с прошлым опытом засчитываем ручной выбор только при одной матрице и одном отчёте одинаковой размерности в одной ячейке. Это кандидаты на проверку. Смысловую связь между ними подтверждает читатель. Общее число включает старые форматы без строки accuracy. Интервалы по одному отчёту считаем отдельно.</p>
+<p>Искали по именам функций в публичных ноутбуках на GitHub. На 108 новых файлах изучали форматы, ещё 72 отложили до завершения кода. Каждая группа содержит по 36 разных проектов. Пустые файлы и неподдержанные форматы оставили в знаменателе. Эти доли нельзя переносить на все ноутбуки.</p>
+<div id="cv-method"></div><div class="footline"><a href="/data/study8.json" download="replay-projects.json">Данные проверки ↓</a><a href="https://github.com/jabrailkhalil/deer-flow/actions/runs/51950344787" target="_blank" rel="noreferrer">Тесты сборки ↗</a></div></details>
+</section>
+<section id="case" hidden>
+<div class="intro">
+<div class="tag">PCA Mini-Project &nbsp; / &nbsp; 00derek &nbsp; / &nbsp; 322 примера</div>
+<h1>В шести классах из семи числа расходятся</h1>
+<p>Матрица и отчёт используют переменные <code>y_test</code> и <code>y_pred</code>. У каждой группы свой размер, поэтому перепутать строки при сверке нельзя.</p></div>
+<div class="case-choose"><span>Размер класса</span><div id="case-classes" role="group" aria-label="Число примеров в классе"></div></div>
+<article class="plate">
+<div class="split">
+<div><div class="mini">Матрица · ячейка 16 · In [10]</div><div class="case-n" id="case-hit"></div>
+<div class="case-track"><div id="case-left"></div></div><p id="case-m"></p></div>
+<div><div class="mini">Отчёт · ячейка 14 · In [42]</div><div class="case-n" id="case-expected"></div>
+<div class="case-track"><div id="case-right"></div></div><p id="case-r"></p></div></div>
+<div id="case-result" class="finding" aria-live="polite"></div></article>
+<p class="note">Сравнение выбрано вручную. В файле отчёт стоит раньше матрицы, а его счётчик больше. Ячейки могли выполняться в разное время. По сохранённым данным нельзя установить, какой вывод актуален.</p>
+<div class="cv-actions"><button class="border" id="case-open" hidden>Открыть файл в Replay</button><a id="case-source" rel="noreferrer" target="_blank">Исходный .ipynb ↗</a></div>
+<details><summary>Посмотреть все семь классов</summary><table class="stats"><thead><tr><th>Размер</th><th>Верно по матрице</th><th>Recall</th><th>Верно по отчёту</th></tr></thead><tbody id="case-rows"></tbody></table>
+<p>Для каждого округлённого recall перебрали допустимое целое число верных прогнозов с учётом шага 0,01. Сумма по матрице равна 267, по строкам отчёта получается 272. В старом формате нет строки accuracy.</p></details>
+<div class="footline"><a href="#coverage">← К проектам</a><a href="#equal">Что если полнота не меняется? →</a></div></section>
+<section id="equal" hidden>
+<div class="tag">Проверка по классам &nbsp; / &nbsp; Iris</div>
+<div id="equal-root"></div>
+<div class="footline"><a href="#audit">Реальный случай в Google Cloud →</a><a href="#classes">Два запуска модели →</a></div></section>
+<section id="audit" hidden>
+<div class="intro">
+<div class="tag">Google Cloud &nbsp; / &nbsp; Random Forest &nbsp; / &nbsp; Ячейки 31–32</div>
+<h1 id="audit-title">Сходятся ли числа?</h1>
+<p>Матрица ошибок и отчёт используют те же имена переменных. Сверим их арифметику.</p></div>
+<div class="actions">
+<div class="switch"><button id="old" aria-pressed="true">Ранняя версия</button><button id="new" aria-pressed="false">Поздняя версия</button></div>
+<a id="audit-src" target="_blank" rel="noreferrer">Исходный .ipynb ↗</a></div>
+<article class="plate">
+<div class="split">
+<div><div class="mini">31 &nbsp; Матрица ошибок</div>
+<div class="number" id="calc"></div>
+<table class="matrix"><caption>Строки — факт, столбцы — прогноз</caption><thead><tr><th></th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody id="matrix"></tbody></table>
+<p class="formula" id="formula"></p>
+</div>
+<div><div class="mini">32 &nbsp; Отчёт модели</div><div class="number" id="acc"></div>
+<table class="matrix right"><caption>Напечатанные значения</caption>
+<thead><tr><th scope="col">Класс</th><th scope="col">Recall</th><th scope="col">Число</th></tr></thead><tbody id="supports"></tbody></table><p class="formula" id="r-total"></p></div>
+</div>
+<div class="finding" id="conflict" aria-live="polite"></div></article>
+<p class="note">В обеих версиях нет счётчиков выполнения. Сверка показывает, согласуются ли сохранённые числа. Порядок запуска и причину расхождения определить нельзя.</p>
+<details><summary>Посмотреть код и оба вывода</summary><pre id="original"></pre></details>
+<div class="cv-actions"><button class="border" id="cv-open">Открыть эту версию в расширении</button><a href="#own">Проверить свой ноутбук →</a></div>
+<div class="footline"><span>Экспериментальная сверка в браузере</span><a href="#classes">Сравнить два запуска →</a></div>
+</section>
+<section id="classes" hidden>
+<div class="intro"><div class="tag">Replay 0.8 &nbsp; / &nbsp; Полнота по классам</div><h1 id="class-title">Сравнение двух запусков</h1>
+<p id="class-caption"></p></div>
+<div class="actions">
+<select id="dataset" aria-label="Пример">
+<option value="iris">Iris · два запуска</option><option value="wine">Wine · два запуска</option><option value="digits">Digits · два запуска</option>
+<option value="ms">Microsoft · контроль</option><option value="boundary">Microsoft · ровно на пороге</option>
+<option value="logit">Google Cloud · два коммита</option>
+</select>
+<button class="border" id="reverse">⇄ Поменять местами</button></div>
+<article class="plate">
+<div id="legend" class="legend"></div>
+<div id="rows"></div>
+<div class="floor">
+<div class="between"><label for="cut">Минимальная полнота каждого класса</label><output id="floor-value" for="cut"></output></div>
+<input type="range" min="0" max="100" step="1" value="85" id="cut"></div>
+<div class="finding" id="floor-result" aria-live="polite"></div>
+</article>
+<div class="footline"><span id="pair-source"></span><button class="link" id="open">Открыть в расширении →</button></div>
+<p class="note" id="pair-note"></p>
+<details><summary>Оба исходных отчёта</summary><pre id="report-text"></pre></details>
+</section>
+<section id="epochs" hidden>
+<div class="intro"><div class="tag">Google Cloud &nbsp; / &nbsp; MNIST &nbsp; / &nbsp; Ячейка 12</div>
+<h1>Кто впереди на этой эпохе?</h1><p>Сравниваем напечатанную val_accuracy двух моделей после одинакового числа эпох.</p></div>
+<div class="actions"><div class="selectors">
+<select aria-label="Первая модель" id="model1"></select><span>и</span><select aria-label="Вторая модель" id="model2"></select></div>
+<a id="epoch-source" target="_blank" rel="noreferrer">Исходный .ipynb ↗</a></div>
+<article class="plate">
+<div class="legend" id="epoch-legend"></div>
+<div id="chart"></div>
+<div class="floor"><div class="between"><label for="epoch">Эпоха</label><output for="epoch" id="epoch-value"></output></div>
+<input id="epoch" type="range" min="1" max="10" value="5" step="1"></div>
+<div class="finding" id="epoch-result" aria-live="polite"></div>
+</article>
+<p class="note" id="omitted"></p><p class="note">Точки — записанные метрики. Соединения показывают порядок. Одинаковое число эпох не означает равную стоимость обучения.</p>
+<details><summary>Значения по эпохам</summary><div id="epoch-data"></div></details>
+<div class="footline"><span>Экспериментальный анализ журнала</span><a href="#study">Как проверяли Replay →</a></div>
+</section>
+<section id="study" hidden>
+<div class="intro"><div class="tag">ИССЛЕДОВАНИЕ &nbsp; / &nbsp; scikit-learn 1.7.2</div>
+<h1 id="study-title">Что скрывает общая точность?</h1>
+<p id="study-intro"></p></div>
+<article class="plate">
+<div class="pad">
+<div class="mini" id="study-bar"></div>
+<div id="stack" class="stack"></div>
+<div id="breakdown"></div>
+<table class="stats"><thead><tr><th>Данные</th><th>Всего пар</th><th>Поровну верных</th><th>Из них с разной полнотой</th></tr></thead><tbody id="counts"></tbody></table>
+</div></article>
+<p class="note">По 32 дерева на каждом наборе данных. Для каждого набора тестовые примеры одни и те же. Меняли только seed дерева. Каждое дерево входит в 31 пару. Эти доли нельзя переносить на другие проекты. Полноту сравнивали с точностью до двух знаков после запятой.</p>
+<details><summary>Методика и воспроизведение</summary>
+<p>Стратифицированное разбиение 70/30 с random_state=42. Для DecisionTreeClassifier перебраны random_state от 0 до 31. Первая по порядку пара с одинаковым числом верных ответов и разной напечатанной полнотой выполнена повторно в отдельных ядрах для каждого набора. Ещё 56 пар построены из контрольных матриц и проверяются отдельно.</p>
+<div class="footline"><a href="https://github.com/jabrailkhalil/deer-flow/blob/c360e5afc6f13aec5023ccd24993845b2e8d25b2/.github/replay-study/experiment.py" target="_blank" rel="noreferrer">Код эксперимента ↗</a><a href="/data/experiment.json" download>Данные JSON ↓</a></div></details>
+<details><summary>Ранняя проверка форматов в версии 0.7</summary>
+<p>Отобрали три группы по 36 небольших публичных файлов из разных проектов по двум названиям функций. На первых 36 изучили форматы вывода. Следующие 36 отложили для проверки. Третья группа проверяет, что добавляет выбор таблиц вручную.</p>
+<p>Во второй группе Replay нашёл 4 пары в двух файлах автоматически. Ещё 7 пар в четырёх других файлах требуют проверки читателем из-за дополнительного кода. Для 30 файлов вывод не сделан. Два независимых способа разбора нашли одни и те же 11 пар. Расхождений в их числах нет.</p>
+<p>Затем в копиях каждой пары мы перенесли верные ответы с диагонали, удвоили все счётчики или поменяли порядок классов по обеим осям. В первом случае расходится точность, во втором — численность. В третьем обе проверки проходят. Все 33 результата совпали с ожиданиями.</p>
+<p>В третьей группе строгое правило сработало в 4 файлах. Ещё в 2 появились подсказки для проверки. Выбор таблиц вручную доступен ещё в 9 файлах. В сумме это 15 из 36. Совпадение размеров двух таблиц не подтверждает, что они описывают один запуск.</p>
+<p>Это проверка поддерживаемых форматов. Частоту ошибок в произвольных проектах она не измеряет.</p>
+</details>
+<div class="footline"><a href="https://github.com/jabrailkhalil/deer-flow/actions/runs/51942815045" target="_blank" rel="noreferrer">Обучение 96 моделей ↗</a><a href="https://github.com/jabrailkhalil/deer-flow/actions/runs/51943902224" target="_blank" rel="noreferrer">Проверки Replay ↗</a></div>
+</section>
+<section id="own" hidden>
+<div class="intro"><div class="tag">Тестовая сборка &nbsp; / &nbsp; 0.9.0.dev0</div><h1>Notebook Replay</h1><p id="context"></p></div>
+<div id="workspace"></div><div class="footline"><a href="#links">← К связям</a><span>Код ноутбука не запускается</span></div>
+</section>
+<footer>Локальный прототип · Файлы остаются в браузере <span><a href="/data/LICENSE-gcp.txt">Google Cloud</a> · <a href="/data/LICENSE-microsoft.txt">Microsoft</a></span></footer>
+</main></body></html>
