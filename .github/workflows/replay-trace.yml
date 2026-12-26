@@ -1,0 +1,56 @@
+name: Notebook Replay long chains and rich outputs (read only)
+on:
+  push:
+    branches: [validation/replay-trace-10]
+    paths: ['.github/workflows/replay-trace.yml', '.github/replay-trace/**']
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    if: github.repository == 'jabrailkhalil/deer-flow'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [baseline, direct, wide, named, splits, arrays, cells, holdout, multi, metrics, warn, logs, heat, scores, final, mixed, forest, defer, delayed]
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          sparse-checkout: .github/replay-trace
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: jabrailkhalil/deerflow-extension-notebook-preview
+          ref: 2c281ec3f14358d0ecfdf29878c1c587198ffce1
+          path: before
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: jabrailkhalil/deerflow-extension-notebook-preview
+          ref: 9282ec0fae3ce7e7f222d090613590f8417a45cf
+          path: viewer
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.x'
+      - run: |
+          cd .github/replay-trace
+          python3 -B -m unittest corpus9.test_reference corpus10.test_long_reference
+      - name: Read pinned blobs and verify arithmetic with exact fractions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git -C viewer rev-parse HEAD)" = "9282ec0fae3ce7e7f222d090613590f8417a45cf"
+          test "$(git -C before rev-parse HEAD)" = "2c281ec3f14358d0ecfdf29878c1c587198ffce1"
+          gh api rate_limit --jq ".resources.core | {limit, remaining, reset}"
+          python3 -B .github/replay-trace/corpus10/evaluate.py before/deerflow_extension_notebook_preview/static/dist/single.mjs viewer/deerflow_extension_notebook_preview/static/dist/single.mjs "${{ matrix.group }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: result-${{ matrix.group }}
+          path: .github/replay-trace/evidence-v10/${{ matrix.group }}-results.json
+          include-hidden-files: true
+          if-no-files-found: error
