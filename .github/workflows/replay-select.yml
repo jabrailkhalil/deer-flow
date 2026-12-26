@@ -7,46 +7,15 @@ permissions:
   contents: read
   actions: read
 jobs:
-  screen:
-    if: github.repository == 'jabrailkhalil/deer-flow'
-    strategy:
-      fail-fast: false
-      max-parallel: 8
-      matrix:
-        group: [part24, part29]
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
-        with:
-          sparse-checkout: |
-            .github/replay-distinct
-          persist-credentials: false
-      - run: python3 -B .github/replay-distinct/fingerprint.py "${{ matrix.group }}"
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        with:
-          name: signature-${{ matrix.group }}
-          path: ${{ matrix.group }}.json
-          if-no-files-found: error
   freeze:
     runs-on: ubuntu-24.04
-    needs: screen
+    if: github.repository == 'jabrailkhalil/deer-flow'
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           sparse-checkout: .github/replay-distinct
           persist-credentials: false
-      - name: Recover completed signatures from the first run
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          for i in {1..30}; do
-            n=$(gh api repos/jabrailkhalil/deer-flow/actions/runs/51976823277/artifacts --jq '.total_count')
-            if [ "$n" = 30 ]; then break; fi
-            sleep 5
-          done
-          test "$n" = 30
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           github-token: ${{ github.token }}
@@ -55,9 +24,13 @@ jobs:
           path: remote
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
+          github-token: ${{ github.token }}
+          run-id: 51977230160
           pattern: signature-*
           path: remote
       - run: python3 -B .github/replay-distinct/select_unique.py remote selection12.json
+        env:
+          GH_TOKEN: ${{ github.token }}
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: unique-manifest

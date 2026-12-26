@@ -7,6 +7,13 @@ root=Path(__file__).resolve().parent
 def select(src,target):
     allrows=[r for f in sorted((root/"candidates").glob("part*.json")) for r in read(f)]
     fp={k["blob"]:k for f in sorted(Path(src).glob("**/part*.json"))for k in read(f)}
+    # Retry only unavailable transfers. The code partition is still blind to all outputs.
+    from fingerprint import fetch,fingerprint,digest
+    for row in allrows:
+        saved=fp[row["blob"]]
+        if "HTTP" not in saved.get("error",""):continue
+        raw=fetch(row)
+        fp[row["blob"]]=dict(sha256=digest(raw),**fingerprint(raw))
     assert len(fp)==len(allrows)==len(set(r['blob']for r in allrows))
     history=[r for r in allrows if r['phase']=='history']
     candidates=sorted([r for r in allrows if r['phase']=='test'],key=lambda r:(r["part"],r["index"]))

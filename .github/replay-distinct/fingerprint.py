@@ -1,5 +1,5 @@
 """Deterministic screening based on code only. No Replay import. No notebook execution."""
-import ast, hashlib, io, json, keyword, re, sys, time, tokenize
+import subprocess, hashlib, io, json, keyword, re, sys, time, tokenize
 from pathlib import Path
 from urllib.parse import quote
 from urllib.request import Request, urlopen
@@ -13,16 +13,21 @@ def fetch(r):
     assert re.fullmatch(r"[0-9a-f]{40}",r["commit"]) and re.fullmatch(r"[0-9a-f]{40}",r["blob"])
     assert r["path"].lower().endswith(".ipynb") and ".." not in r["path"].split("/")
     url="https://raw.githubusercontent.com/"+r["repo"]+"/"+r["commit"]+"/"+quote(r["path"])
-    for attempt in range(3):
+    for attempt in range(2):
         try:
             with urlopen(Request(url,headers={"User-Agent":"NotebookReplay-file-validation"}),timeout=15) as stream:
                 assert stream.url.startswith("https://raw.githubusercontent.com/")
                 b=stream.read(360001)
             break
         except OSError as exc:
-            if isinstance(exc,HTTPError) and exc.code<500:raise
-            if attempt==2:raise
-            time.sleep(2**attempt)
+            if attempt or (isinstance(exc,HTTPError) and exc.code<500):
+                req=subprocess.run(["gh","api","repos/"+r["repo"]+"/git/blobs/"+r["blob"],
+                                    "-H","Accept: application/vnd.github.raw+json"],
+                                   stdout=subprocess.PIPE,timeout=40)
+                if req.returncode:raise
+                b=req.stdout
+                break
+            time.sleep(1)
     if len(b)>360000 or hashlib.sha1(f"blob {len(b)}\0".encode()+b).hexdigest()!=r["blob"]:
         raise ValueError("blob verification failed")
     if "sha256" in r and digest(b)!=r["sha256"]:raise ValueError("SHA-256 differs")
