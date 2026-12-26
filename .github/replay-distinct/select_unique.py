@@ -13,7 +13,9 @@ def select(src,target):
         saved=fp[row["blob"]]
         if "HTTP" not in saved.get("error",""):continue
         raw=fetch(row)
-        fp[row["blob"]]=dict(sha256=digest(raw),**fingerprint(raw))
+        try:fp[row["blob"]]=dict(sha256=digest(raw),**fingerprint(raw))
+        except (ValueError,TypeError,AttributeError,RecursionError) as e:
+            fp[row["blob"]]=dict(error=str(e)[:45] if isinstance(e,ValueError) else type(e).__name__)
     assert len(fp)==len(allrows)==len(set(r['blob']for r in allrows))
     history=[r for r in allrows if r['phase']=='history']
     candidates=sorted([r for r in allrows if r['phase']=='test'],key=lambda r:(r["part"],r["index"]))
