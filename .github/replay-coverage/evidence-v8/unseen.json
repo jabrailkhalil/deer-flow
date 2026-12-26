@@ -1,0 +1,152 @@
+{
+  "generated": "2026-12-26T12:49:08.981589+00:00",
+  "query": "\"print(confusion_matrix\" \"print(classification_report\" extension:ipynb size:<150000",
+  "page": 6,
+  "selection": "First 36 distinct public non-fork repositories and blobs on the specified 50-result page. Exclude three v7 samples, Microsoft ML for Beginners, GoogleCloudPlatform training-data-analyst and earlier groups. Include unsupported files.",
+  "entries": [
+    {
+      "repo": "ABHI180604/Machine-Learning-Lab",
+      "blob": "1800b0560957b58f913d49de5663a86c7ac7d8f2"
+    },
+    {
+      "repo": "sushil79g/Data_exploration_titanic",
+      "blob": "4e95e101e5543e59e7b8454a1f84103336afb0c2"
+    },
+    {
+      "repo": "howljenkins2003-cpu/ML-journey",
+      "blob": "7d4a835632ce63179ffc1cdc52fd132f80aeab79"
+    },
+    {
+      "repo": "CptMike/stroke-prediction",
+      "blob": "f3cbf27d602a84d82b378f6113297e2604f2689d"
+    },
+    {
+      "repo": "zhuoyueqin0-lgtm/zzu-",
+      "blob": "2c57905ade881bee12d4e3267940c60db2cf3478"
+    },
+    {
+      "repo": "mariamffatima/Machine-Learning-Tasks",
+      "blob": "581e5b0b8a4d70f812f06c07bbfcc42670d58c6f"
+    },
+    {
+      "repo": "FernanESP0/Proyecto-AA1_GCED",
+      "blob": "538d098dd4216a627079f86e19df2eed138809da"
+    },
+    {
+      "repo": "Sakthivel-coder12/machine_learning_course",
+      "blob": "d85fe0e59aaef47e3d1c5eea97d26809a87ec886"
+    },
+    {
+      "repo": "chc-tw/Adaboost.m1-Decision-Tree-for-Python",
+      "blob": "dd159f02b410413f1f31e7ae931f4d70a8d2b0fb"
+    },
+    {
+      "repo": "hashbanger/Basics_of_Data_Analysis",
+      "blob": "9403e866d2a0f32b18c81841f34f952d3d3b30a6"
+    },
+    {
+      "repo": "Konstantinosmalliaros/rldatix_",
+      "blob": "c7aaeee1054f62f65d384e7de4a843de86eecd4f"
+    },
+    {
+      "repo": "himmatyadav/Hyper-Parameter-Tuning-Fraud-detection",
+      "blob": "9d84d2dd1bfe70efb8dfab40b15651a2affb6e17"
+    },
+    {
+      "repo": "Ayuboiii/QuestML",
+      "blob": "2430e9fd5b71725cae25a4f8846ed26a43e5bb42"
+    },
+    {
+      "repo": "YogeshKumar-saini/Machine-Learning",
+      "blob": "53f772886ba94ea5aeb8446b4cd251c79360f439"
+    },
+    {
+      "repo": "Zenhar-Prodipto/Spam-Ham-Classifier-using-NLP",
+      "blob": "402a153159a1aa48c7ef91bcbbb3445f85f31244"
+    },
+    {
+      "repo": "2303A51337Srivarsha/Aiml-2025",
+      "blob": "9942e751ac4fa39205ae4963ddefe8fb59fa65ae"
+    },
+    {
+      "repo": "2303a51984/AIML_25_B15",
+      "blob": "1e971a72b13949c47628be3ab4db68285afb0217"
+    },
+    {
+      "repo": "Hemil1999/Sentiment-Analysis-Using-Twitter-API",
+      "blob": "180d296797930928e694db15ce9c9da2d3e9dcad"
+    },
+    {
+      "repo": "aalejoz25/adult_income_prediction_EDA_ML",
+      "blob": "f9ff7380b5c1081496f5d5e8671565f93762a5df"
+    },
+    {
+      "repo": "Soumo31428/KNearestNeighborImplementation",
+      "blob": "4e4480c5696fc58d5d220c51801627975670b0cf"
+    },
+    {
+      "repo": "paraenseembh/aprendizado_de_maquina",
+      "blob": "d35b83fe43f43a89b733f41388ef9312c40af90e"
+    },
+    {
+      "repo": "HaileBOT/ML",
+      "blob": "0e220dbbb6e4d4c69b200f1a9a25d668c4223011"
+    },
+    {
+      "repo": "geemethkuruppu/Titanic-ML-project",
+      "blob": "7e4bb579d05e61c14bcba6d42ba8be24abb02264"
+    },
+    {
+      "repo": "WolfenYash/cybercup-WARLOCKS",
+      "blob": "70a943546a787df30b2f2396d13b64f66487235c"
+    },
+    {
+      "repo": "idavoong/Dropout-Predictor",
+      "blob": "08156d70532f5dcc87df6a82deb034de31d0155a"
+    },
+    {
+      "repo": "wzp21142/NIDS_Reproduction",
+      "blob": "876aecf99cfb8a4730a0210eb6549bf4196de725"
+    },
+    {
+      "repo": "Dhanushthebug/database-access",
+      "blob": "f0d02626655388672536e396c34d81172a550b2e"
+    },
+    {
+      "repo": "Anii230/Malware-Research",
+      "blob": "9681b6a33ba627e7a292e9ee1d5e0fb244e1eab8"
+    },
+    {
+      "repo": "veenajavadveloper/iot-malware-detection",
+      "blob": "6cd2085fbe7d909fdf598eb05ab71593ff725b76"
+    },
+    {
+      "repo": "DRASHTANTASAXENA/CodSoft_Internship_Tasks",
+      "blob": "f04be92e1e276aeefecdddd27a14d9fe941ac135"
+    },
+    {
+      "repo": "rajksd01/ml_labs",
+      "blob": "eae01bf2a3f3a1f932cd22415dce064932b6362a"
+    },
+    {
+      "repo": "Yashovardhan-Tripathi/CODSOFT_REPO",
+      "blob": "ce931642503bc568858c2804d35615a516d1e483"
+    },
+    {
+      "repo": "mattgonz0/ML_Project_ACNH",
+      "blob": "ae86e2074794a64f9db30ff6ed6ea6b929184a74"
+    },
+    {
+      "repo": "pradytpk/ml-notes",
+      "blob": "60f85fa0a802b0dfffc70fa3c613e0909edccc56"
+    },
+    {
+      "repo": "matthieumouillon7-glitch/data-rh",
+      "blob": "e3122a1600c199300456d9cc45ca1ef1a8d553f9"
+    },
+    {
+      "repo": "bme3412/bme3412",
+      "blob": "a2484ceac675fe0e2d0a40dc7b14296611cf1879"
+    }
+  ]
+}

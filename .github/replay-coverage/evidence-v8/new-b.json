@@ -1,0 +1,152 @@
+{
+  "generated": "2026-12-26T12:35:18.855506+00:00",
+  "query": "\"print(confusion_matrix\" \"print(classification_report\" extension:ipynb size:<150000",
+  "page": 5,
+  "selection": "First 36 distinct public non-fork repositories and blobs on the specified 50-result page. Exclude three v7 samples, Microsoft ML for Beginners, GoogleCloudPlatform training-data-analyst and earlier groups. Include unsupported files.",
+  "entries": [
+    {
+      "repo": "zhao1701/extending-deep-ER",
+      "blob": "4a78e69f91987774d1578581ae691ad0c6b31a11"
+    },
+    {
+      "repo": "yashrajkakkad/song-popularity-prediction",
+      "blob": "2aaa23f9286b8482a55b5d4fe452a0b4a854a404"
+    },
+    {
+      "repo": "drolsonmi/math3480",
+      "blob": "92ddfc1c248f8d24d756ef66ba40767015d5969c"
+    },
+    {
+      "repo": "Suraj-G-Rao/Complete-Data-Science",
+      "blob": "a6b8c8f682bec7c4ebc1a76da4212ea029cdf484"
+    },
+    {
+      "repo": "sridarah/majaamatrix",
+      "blob": "9ae899bf3e80fb11cff9ffa685c4b9f3aa0c4e16"
+    },
+    {
+      "repo": "SyedAsimAli8/Sports_injury_analysis_project",
+      "blob": "3104e32c84c0e380947e57dc7b93efe9173c3e25"
+    },
+    {
+      "repo": "Surajgupta001/MACHINE-LEARNING",
+      "blob": "9ee0138a3e3e642e1eada821c06b79b04c9ca556"
+    },
+    {
+      "repo": "SheetalRajpal/cnv-marker",
+      "blob": "8f583c0c54d8ba25c472d1698f61c229d539a352"
+    },
+    {
+      "repo": "adeerkhan/Machine-Learning",
+      "blob": "9df8c41a0d7de80762d7a92931d692858f155015"
+    },
+    {
+      "repo": "Adithya4917-cmd/ML-MODEL-DEPLOYMENT-crop-production-prediction-",
+      "blob": "0a513950fb329ff17954527cd8ff5d4f02db32cb"
+    },
+    {
+      "repo": "Pratham1603/CODSOFT",
+      "blob": "7602aea3d0d37240f6c028b4498c4aadb7c55f8d"
+    },
+    {
+      "repo": "lhernandezearlyalert/RESOURCES",
+      "blob": "2a33c25ef10f56b6d6d08a97c965963c8fd93fe7"
+    },
+    {
+      "repo": "dovan2026/SKN30_playdata",
+      "blob": "1127e6f5d40890df291ae7867c70fc1f8fcc99da"
+    },
+    {
+      "repo": "charlie11e/Evans-Data-Science-Portfolio",
+      "blob": "5f243b15077fdce841726f40c97d7fcc6dc678ed"
+    },
+    {
+      "repo": "00ddya3/python_teamproject",
+      "blob": "3753313beacb5995338a1a4379b18806be92f748"
+    },
+    {
+      "repo": "jimmy-990/NLP_Labs",
+      "blob": "3e7ff4938d0979f77ff50e6b669cdd1bdbe8f780"
+    },
+    {
+      "repo": "Abhishek7Jangir/DDoSDatasetResearch",
+      "blob": "cdcb8059ca55c7a65f68ac69a8f16edcb0066648"
+    },
+    {
+      "repo": "paccco/Tratamiento-de-Informacion-Digital",
+      "blob": "207c1c014874170ea0ff546fad2b005ad7125f36"
+    },
+    {
+      "repo": "AmirDaneshmand/machine_learning_practice",
+      "blob": "a48c09a81b3abcd45122d46a824be6c7a13c5f92"
+    },
+    {
+      "repo": "uday919/Complete_ML_Practice",
+      "blob": "90aa5ba2fe369e460c4343b7688de8b76993b240"
+    },
+    {
+      "repo": "00derek/ud_ml_projects",
+      "blob": "97cfa3de2002fb7f72817ccc4f3127211f831c90"
+    },
+    {
+      "repo": "subhash-kr0/Full-Stack-Data-Science-pro",
+      "blob": "5eaa9c6fb9a32ad3a70a9b276fe258ea355cd770"
+    },
+    {
+      "repo": "yarinamomo/ML-notebook-agent",
+      "blob": "ffe7b5e7308d8d6be23d2473c645133ff0dd6cdd"
+    },
+    {
+      "repo": "kanalyzers/ad_optimization",
+      "blob": "d9b72e7825a34812e196a7595e7613920532e29c"
+    },
+    {
+      "repo": "markumreed/ds4b",
+      "blob": "5e6a2eab763edc4441bd740f04c10ddb16958aed"
+    },
+    {
+      "repo": "arnav10goel/CSE664-LLM-Project",
+      "blob": "0b6729c1edae83a42acd17d6bee691876c746af1"
+    },
+    {
+      "repo": "hyderali0889/Machine_Learning",
+      "blob": "5be2d6bbbac662200bc2050cbce8507d617a9f05"
+    },
+    {
+      "repo": "Kabilan-ML-Dev/machine-learning-AICP309",
+      "blob": "a38b9784a1ed4fcdafe0b962e6ffc91fefbb0e7e"
+    },
+    {
+      "repo": "jamal221/Machine_Learning_Project",
+      "blob": "657fd9d3049364ed6f3c6e33faaf978686ceffa1"
+    },
+    {
+      "repo": "webclinic017/WOOD",
+      "blob": "3b8c18bbf374bcc6f1d85b2cea65155ddc401915"
+    },
+    {
+      "repo": "murtlatif/FlyerImageProcessing",
+      "blob": "36d762e4a3d07bb3c28b54110eb787e30a184e60"
+    },
+    {
+      "repo": "P-uyoung/KT_AIVLE",
+      "blob": "37373f691897d9e7851f04e29f4daa650a1a4001"
+    },
+    {
+      "repo": "jatinj615/Multilingual_Detection",
+      "blob": "7158fab41fb901e7241a2f5bb306ff43396644d3"
+    },
+    {
+      "repo": "GabyAng2002/GabyEvaluacion2-TODOS-",
+      "blob": "390ae3fe6bbefea6f0d47d808c21ab7fca818060"
+    },
+    {
+      "repo": "domo7304/KT_AIVLE_SCHOOL",
+      "blob": "f7d4cc02abdb251a23bbf9ff7c16f0980c289506"
+    },
+    {
+      "repo": "andy6804tw/crazyai-dl",
+      "blob": "d24ffaef923f6931d25f21391ae66b36fb03599f"
+    }
+  ]
+}

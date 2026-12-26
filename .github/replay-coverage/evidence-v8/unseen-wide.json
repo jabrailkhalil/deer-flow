@@ -1,0 +1,152 @@
+{
+  "generated": "2026-12-26T12:49:10.398089+00:00",
+  "query": "classification_report confusion_matrix extension:ipynb size:150000..360000",
+  "page": 6,
+  "selection": "First 36 distinct public non-fork repositories and blobs on the specified 50-result page. Exclude three v7 samples, Microsoft ML for Beginners, GoogleCloudPlatform training-data-analyst and earlier groups. Include unsupported files.",
+  "entries": [
+    {
+      "repo": "fernandezmarti/TP-Integrador-RN",
+      "blob": "69c5c5c0775c87e2dfc019c0d9e6a3aa778f3e03"
+    },
+    {
+      "repo": "paulicstj/interconnect",
+      "blob": "6d406b2ee0c8f026e324feaace3ea01452772d45"
+    },
+    {
+      "repo": "aloksingh06/disaster_prediction",
+      "blob": "745ae745b04a29682add59c657d3243a82b6e78b"
+    },
+    {
+      "repo": "Edch23/examendojo",
+      "blob": "dc0810a28924a1cf7f7a2fed5da3fc9c4c301b37"
+    },
+    {
+      "repo": "Ansell-OK/ckd",
+      "blob": "d7a989fbdfb81ff1d0ceced38d157fb96a0ed4d6"
+    },
+    {
+      "repo": "darshanDhameliya/AI_ML",
+      "blob": "29269fa6556a805353565058c1143f41ae6358f4"
+    },
+    {
+      "repo": "Cipriano1902/Aula_Python5Sem",
+      "blob": "c31870accf3fd174e277c6ecad9caa0d1abfcb82"
+    },
+    {
+      "repo": "MIDHUN-4126/ML_EXPERIMENTS",
+      "blob": "acbdcac468337f8ca3d4d3b3f843efaef42b8fb1"
+    },
+    {
+      "repo": "ns-saini/Sign-Language-Classification",
+      "blob": "90a4b3b914e0d5804749b6a4a693ed36bcd69635"
+    },
+    {
+      "repo": "ExcellentDarkTea/ml-bootcamp",
+      "blob": "b50bd1acdb95a5694a1b94af283a2bb4f27843f2"
+    },
+    {
+      "repo": "Jayk5/ML_mini_project",
+      "blob": "2ec80d1817dfea1d5c9ad52314b088c8c9505e4d"
+    },
+    {
+      "repo": "knaan-moha/IKt450ChestX-ray-m-classification",
+      "blob": "0cb4037245adf03cf09e029587a4795363d98c89"
+    },
+    {
+      "repo": "Reddythedeveloper/Credit-risk-engine",
+      "blob": "0e99772d4c99fa4040661eebc9412a1445e79039"
+    },
+    {
+      "repo": "cesarmontenegrosilva/Codespace",
+      "blob": "56ba75ca4bce0673d029cde5807a166c95cad5a3"
+    },
+    {
+      "repo": "ThiaShopy/Prediksi-Kanker-Payudara",
+      "blob": "8f8746161ab0119058ca38419cef365666199cd7"
+    },
+    {
+      "repo": "iliana-marquez/trade-care",
+      "blob": "a427f25dff56e6258dcafdba11243d1cbe267669"
+    },
+    {
+      "repo": "Kavvvvya/CodSoft-Projects",
+      "blob": "bd2fdda20a814aa98818488e33e92a78ea9dbf68"
+    },
+    {
+      "repo": "Ratnprasad-Gangthade/Machine_Learning",
+      "blob": "d28dc4c1fb10fdbab9b281d535ea696a2ea8b24d"
+    },
+    {
+      "repo": "Jiaming21/mnist_classification_int305_lab",
+      "blob": "465457ad39f831d2bf40543979e1de58b1df728b"
+    },
+    {
+      "repo": "darurauf/permasalahan_institusi_pendidikan",
+      "blob": "feb99db0998f7199a2d62b277753a6fdc50e35fa"
+    },
+    {
+      "repo": "abdulmanaf36/Post-Flood-Disaster-Management",
+      "blob": "ac73debf73a793436b85240f3ff825f82a1793ce"
+    },
+    {
+      "repo": "martinaainembabazi/GROUP-D-DATA-SCIENCE-PROJECT-ON-CUSTOMER-SEGMENTATION",
+      "blob": "49ab6dfd9e6a70bd2c05c091eb2918475445e1c5"
+    },
+    {
+      "repo": "harsh6121/Harsh-COSC2669-Individual-Task-1-",
+      "blob": "659bf15a838e9dcdf1b1890fcf8374250daa3d49"
+    },
+    {
+      "repo": "ishitabansal21/Banking-Churn",
+      "blob": "f35b01f964f1dfee614a3b912879cac68d98ecbd"
+    },
+    {
+      "repo": "linfeng-wang/tb_dr_MIC3",
+      "blob": "ef276ca73dfe54a0583b390eb74f8e148f21fe4d"
+    },
+    {
+      "repo": "sidneyrchristensen/Fetal-Health-Classification-Project",
+      "blob": "2a1011608d89e702aa4fd98e9beffc844919d9b7"
+    },
+    {
+      "repo": "gkrishna247/veracity-01",
+      "blob": "7981f1f3acb4a895de692025cce901148de68e91"
+    },
+    {
+      "repo": "ayushjaiswal21/-90DayML",
+      "blob": "43d9336dd092c00b2e3c265513386428e2665f62"
+    },
+    {
+      "repo": "MarlouGielen/MasterThesis",
+      "blob": "a8b1274c0ef2013f1c4223a727baba4799cde13e"
+    },
+    {
+      "repo": "vandana2003gupta/Parkinson-Disease-EDA-and-Detection",
+      "blob": "b8f6cba4e4715eedd56edf88d31e3e21500a81f2"
+    },
+    {
+      "repo": "Shivateja-31/Fraud_Detection_System",
+      "blob": "67d36f9664fe4f53e8069d73ef2258ff648cc54f"
+    },
+    {
+      "repo": "khanboglai/CyberphysicsLab1",
+      "blob": "5868ad5dbb4b83865676974ea962f0f87f015b07"
+    },
+    {
+      "repo": "ahmed4mohamed4/machine_learning",
+      "blob": "28fa319ecefa9a47bdd9233775445655c56ecf09"
+    },
+    {
+      "repo": "mjc136/DataScience",
+      "blob": "3a7cd1e3b40c678c6d6a818700890545fb49b783"
+    },
+    {
+      "repo": "cody-mckeon/Customer_Churn_Prediction_ANN",
+      "blob": "c71f5aec29a446ca85bcfc740ab3aead5f1354e8"
+    },
+    {
+      "repo": "Gyembowangs/student-project-showcase",
+      "blob": "ffb5e0ae323296050c85a90c96fc493f0214c453"
+    }
+  ]
+}

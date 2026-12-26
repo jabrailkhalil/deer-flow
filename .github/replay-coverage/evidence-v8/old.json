@@ -1,0 +1,405 @@
+{
+  "generated": "2026-12-26T12:16:36.514422+00:00",
+  "query": "\"print(confusion_matrix\" \"print(classification_report\" extension:ipynb size:<150000",
+  "selection": "First 36 distinct public non-fork repositories and blobs on the third 50-result page. Exclude first and second samples, Microsoft ML for Beginners and GoogleCloudPlatform training-data-analyst. Freeze the list before inspecting any file. Count unsupported notebooks.",
+  "entries": [
+    {
+      "repo": "akash-231801006/Akash-231801006-FOML",
+      "blob": "99a7ad8e5da5a3ed336a2186a38b9514ab1b1f06"
+    },
+    {
+      "repo": "smukhi92/ISYE6740_CDA_FA23_Project",
+      "blob": "aabe7aa2574b237b1ec30f6dbe8d8a06f4fc6509"
+    },
+    {
+      "repo": "jatinsisodia/Coding-Ninjas-Machine-Learning",
+      "blob": "5cb1eef2d279c963c6eb760d87eb99f08aa7110a"
+    },
+    {
+      "repo": "mramly/CairoMent",
+      "blob": "f7bd563302de382a3e018d5b17028ca4fda61e05"
+    },
+    {
+      "repo": "kshitij1010/cricket",
+      "blob": "69bae72303092d683476aa0d03b8606e626300c4"
+    },
+    {
+      "repo": "PettinatoGiacomo/ML4N-reddit",
+      "blob": "5d7f7f3dba20d1f3b92e78a4ddee0006d3e6be19"
+    },
+    {
+      "repo": "Aboalarbe/Banking-Fraud-Detection",
+      "blob": "850c452f97bf98d7e40c91838af5933906da3b88"
+    },
+    {
+      "repo": "pmadruga/ml_project",
+      "blob": "5ec39360c6f4b0384cad3753d7a627709e5f7217"
+    },
+    {
+      "repo": "CodeChefVIT/teamTag",
+      "blob": "58dfa3ea7a1df84b711ced53f221b3e668d4e65e"
+    },
+    {
+      "repo": "Rohitghosh14/exoplanet-habitability-predictor",
+      "blob": "9290d2ac87f1db0358edd51e43b980a35e09f149"
+    },
+    {
+      "repo": "arunanalyst01/data-analyst-journey",
+      "blob": "4e94ee3435d6a2048f0a42d1500aec34964c7a3b"
+    },
+    {
+      "repo": "harljackson/ai-realtime-ddos-ids",
+      "blob": "5b544e405fb90ed4c70bac59f6f38418759d3f02"
+    },
+    {
+      "repo": "hassanjawad1/ML",
+      "blob": "cbbc50cd67d3ab799e82e455566404ec5a81be0f"
+    },
+    {
+      "repo": "VuVanPhong123/Bank-prediction",
+      "blob": "207890c1d7b08728418677486b01490e3c1a12bb"
+    },
+    {
+      "repo": "pinthoz/claude-notebook-skill",
+      "blob": "743d41407c3231c3bf82e7ad53385a235e0864e1"
+    },
+    {
+      "repo": "shubh-kukreti07/Main-Flow-Task",
+      "blob": "e2b2383a3bf8f6733f547ac4b68a442209b10b96"
+    },
+    {
+      "repo": "geodiegodrone/TFM_VIU",
+      "blob": "f179f3b24c6815b060e13871984c7c6cdaf14e95"
+    },
+    {
+      "repo": "Nischith2004/RoadSafety",
+      "blob": "3045eeb790956568596bd11afd102200361e8455"
+    },
+    {
+      "repo": "Sayyamjain23/Disease-prediction",
+      "blob": "35e5eb57dac75385ceb3567b125b71fc599eb46a"
+    },
+    {
+      "repo": "Bhaavya29Y/Smartguard---AI-Powered-Predictive-Maintenance-for-Military-Asset",
+      "blob": "20ed1b536d7f291147971ad081098c345f6f7584"
+    },
+    {
+      "repo": "tajreeee/ML_Github",
+      "blob": "4a156ba8c748fbf117621c326cbc4665a119bb15"
+    },
+    {
+      "repo": "syeddabeer/MLDL_SmartGridDataCourse_git",
+      "blob": "70208ed027db2527722c1bff6421adc03f6bc3d5"
+    },
+    {
+      "repo": "mariaeugenia-alvarez/nlp-searching",
+      "blob": "615ced05b700eff08cbcdb8bbb86ee57c4f6ec8c"
+    },
+    {
+      "repo": "AdvaitDhakad/Multi-tasking-NLP-Classification",
+      "blob": "f4d96f636191b5e06ccb9c726b0307127df52aaf"
+    },
+    {
+      "repo": "capigian/AnalyticsSummit",
+      "blob": "38f0a6a6282742114c581cd5fb13247fadc75c14"
+    },
+    {
+      "repo": "mominsamreen/Type-2-Diabetes-Prediction-using-Machine-Learning",
+      "blob": "e019dd3c2dbce927e439b28a0319e1f3d367b52a"
+    },
+    {
+      "repo": "jsutch/TensorFlow",
+      "blob": "cac4929a5546040f45ff7e2c5770ba8464a2ce00"
+    },
+    {
+      "repo": "ghatanisuresh/Data-Science-Portfolio--Macquarie-University",
+      "blob": "b47561e578475d433e4850a7386a473f1939a2e9"
+    },
+    {
+      "repo": "TenathDilusha/Kaggle-Titanic",
+      "blob": "f56a71528d724a2438bea4273bd887a38f179b1e"
+    },
+    {
+      "repo": "phamkhai108/SmartClinic",
+      "blob": "cfcafac702dc06ec03b4069f02f4043d44536afd"
+    },
+    {
+      "repo": "sunshine-yj/PyTorch1",
+      "blob": "83d3b7aa4b30ba7c25943df0fe876c441017b78b"
+    },
+    {
+      "repo": "sahilk5514/Machine-Learning",
+      "blob": "59cad9c946df6e2a85f391959ef1982128a12ab1"
+    },
+    {
+      "repo": "ErabellySreeja2005/23CSBTB27-28",
+      "blob": "5d7fefeee394eb0bf7a0e611612424dd4f01a85e"
+    },
+    {
+      "repo": "Rasika666/master_reseach",
+      "blob": "fb5f4f31033d04cac763574a61a02cdb6ff4acb5"
+    },
+    {
+      "repo": "ratanR07/Task-",
+      "blob": "f80695cc61f43754faf5552cd96db3369a9d7667"
+    },
+    {
+      "repo": "nhanvtran/directional-pixel-detectors",
+      "blob": "5f6c7ef1dc0c9316acc044488b709fdbf7340006"
+    }
+  ],
+  "original": [
+    {
+      "blob": "99a7ad8e5da5a3ed336a2186a38b9514ab1b1f06",
+      "sha256": "97ad91b083586f452d9c40fc8b72d4433dd4e84a2a9d0d0d96a49ae2d4438ed4",
+      "automatic": false,
+      "confirm": false,
+      "unique": true
+    },
+    {
+      "blob": "aabe7aa2574b237b1ec30f6dbe8d8a06f4fc6509",
+      "sha256": "3499e16f3576eb963288a41967dd04b5b5bd4b8605790f2cfb3f1dfb377a986e",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "5cb1eef2d279c963c6eb760d87eb99f08aa7110a",
+      "sha256": "fcdd2510afcb822c00b50a711440d2182fbde80fd81f3992364e3303a3c544e6",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "f7bd563302de382a3e018d5b17028ca4fda61e05",
+      "sha256": "b3b7ff4c6ef4039fda7c7b39395174923137c17e0d351715beea148b68cbc86a",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "69bae72303092d683476aa0d03b8606e626300c4",
+      "sha256": "80a8648ce3109f188620f4196f0dfd381243eb046d9094d02444c620e40aeafd",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "5d7f7f3dba20d1f3b92e78a4ddee0006d3e6be19",
+      "sha256": "fcedc91fd7ac911ac8604715c3b576afe7a5aa53d75b0209c2d8c23b2acf1e27",
+      "automatic": false,
+      "confirm": false,
+      "unique": true
+    },
+    {
+      "blob": "850c452f97bf98d7e40c91838af5933906da3b88",
+      "sha256": "05eb55fc097f17a3f3c6bd5af361c68516eb672ec375f823af63d52a3bbac550",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "5ec39360c6f4b0384cad3753d7a627709e5f7217",
+      "sha256": "23a176b4704bba3bea04441601dd917e721c32d814363e2846bce7a207eeb597",
+      "automatic": false,
+      "confirm": false,
+      "unique": true
+    },
+    {
+      "blob": "58dfa3ea7a1df84b711ced53f221b3e668d4e65e",
+      "sha256": "ca1b153babbcbbb084d80563d6eb6176a720579bdac70e0c39006b241b2c95f9",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "9290d2ac87f1db0358edd51e43b980a35e09f149",
+      "sha256": "dad662f5e3f62fb0431cfd5468f6ca8895476c6a7b8d92e0ae84874aa19475c7",
+      "automatic": false,
+      "confirm": false,
+      "unique": true
+    },
+    {
+      "blob": "4e94ee3435d6a2048f0a42d1500aec34964c7a3b",
+      "sha256": "47912844222d2d34f408abae6c36571ee9b8a5e3ea70bc7d725191da3534bf31",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "5b544e405fb90ed4c70bac59f6f38418759d3f02",
+      "sha256": "1e21de8677c629d5c1345c9b8a6a85a607cbc82d4fe90864712cb11b9e569d59",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "cbbc50cd67d3ab799e82e455566404ec5a81be0f",
+      "sha256": "86fa3b6e3e7419b6fe849009906e0f33269dc7d36c691a316f000c3243bd80cc",
+      "automatic": false,
+      "confirm": false,
+      "unique": true
+    },
+    {
+      "blob": "207890c1d7b08728418677486b01490e3c1a12bb",
+      "sha256": "9ccefc457de576524119da5b11a3629fb5c330496e450177cab3b9621d215160",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "743d41407c3231c3bf82e7ad53385a235e0864e1",
+      "sha256": "eab21a5a721e97b6899f6e9fb38da2396b2be8bf124b4e9f3a13f7a0f07d104a",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "e2b2383a3bf8f6733f547ac4b68a442209b10b96",
+      "sha256": "f4de9031bde76ba25c57d121b3a1e69d0d4ce08d16a96bea9035eb893d527487",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "f179f3b24c6815b060e13871984c7c6cdaf14e95",
+      "sha256": "ecfe9bee585acc6e926a13c9530a16f6603c8d40c825283fea5e440a3a18ae0d",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "3045eeb790956568596bd11afd102200361e8455",
+      "sha256": "a6a76c93c588c1f7092fda5566af7eeddd704fb761e1ed5e05cc0ed57b9d153e",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "35e5eb57dac75385ceb3567b125b71fc599eb46a",
+      "sha256": "d8ace9fa41b08de8d17342da1d0ecdf4a1cc52f619062e3c33cb6b22a50f84dd",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "20ed1b536d7f291147971ad081098c345f6f7584",
+      "sha256": "af3109700b25c3a169d21e6bc760b3ea4a4500b3fc8d7a8405201f86eef279c9",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "4a156ba8c748fbf117621c326cbc4665a119bb15",
+      "sha256": "673d64ef84d4e402b17901da293870d80c2fd186305d82e12eaa0547a3814773",
+      "automatic": false,
+      "confirm": false,
+      "unique": true
+    },
+    {
+      "blob": "70208ed027db2527722c1bff6421adc03f6bc3d5",
+      "sha256": "fecaa0493ffe1fa8d75b895c0b4a6c47785d07b5cbc733a91bf72064afc920ae",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "615ced05b700eff08cbcdb8bbb86ee57c4f6ec8c",
+      "sha256": "77c8f59322a635824b4d1d97299b4e3cfe4479fb3b54c49f02b0ebf110564525",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "f4d96f636191b5e06ccb9c726b0307127df52aaf",
+      "sha256": "8a57536e01c8478daf521e1489096abd9e7ac3923d16ef46f2ff1305da9c5cd6",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "38f0a6a6282742114c581cd5fb13247fadc75c14",
+      "sha256": "e41d0dec7c6703b3263d9c9ca0db56f6125449be59d51448c4fe1f4293b5539c",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "e019dd3c2dbce927e439b28a0319e1f3d367b52a",
+      "sha256": "7328c5d69674a991ccc9d3c801055033bceca60fa05a3a4bf428250dadf4f3cd",
+      "automatic": false,
+      "confirm": false,
+      "unique": true
+    },
+    {
+      "blob": "cac4929a5546040f45ff7e2c5770ba8464a2ce00",
+      "sha256": "ddd554822e73210457b90fa707255662a4732a0afc7d25b781b12a01a68b94c9",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "b47561e578475d433e4850a7386a473f1939a2e9",
+      "sha256": "b7b3cfc5ad7f6503b797c0814713ff6f5425395c7f45b7017e8d531365ee1a0d",
+      "automatic": true,
+      "confirm": false,
+      "unique": true
+    },
+    {
+      "blob": "f56a71528d724a2438bea4273bd887a38f179b1e",
+      "sha256": "c4d627ebadc512d5ebcf3f2b2055edfa349aeefb5a0ed99527a6aca65f7bab1a",
+      "automatic": false,
+      "confirm": true,
+      "unique": true
+    },
+    {
+      "blob": "cfcafac702dc06ec03b4069f02f4043d44536afd",
+      "sha256": "28398d15a0179bdbd0f1e9ca6cf398503181495d68e347dc23858cb1709fe994",
+      "automatic": false,
+      "confirm": false,
+      "unique": true
+    },
+    {
+      "blob": "83d3b7aa4b30ba7c25943df0fe876c441017b78b",
+      "sha256": "0e2a4030fe977353c74d0bc7179cf29dee165be63a767aa9bb867f30d0d62a5e",
+      "automatic": false,
+      "confirm": false,
+      "unique": true
+    },
+    {
+      "blob": "59cad9c946df6e2a85f391959ef1982128a12ab1",
+      "sha256": "46b0c6fb3b1dc471d958c3b5b68cb7b11dd0f5f2d2ff91cd36703e688d2de7ba",
+      "automatic": true,
+      "confirm": true,
+      "unique": true
+    },
+    {
+      "blob": "5d7fefeee394eb0bf7a0e611612424dd4f01a85e",
+      "sha256": "7b5057194ee66dfbdfefca0a4d3191268ca7eef149935cca63f7af43b67f4612",
+      "automatic": true,
+      "confirm": false,
+      "unique": true
+    },
+    {
+      "blob": "fb5f4f31033d04cac763574a61a02cdb6ff4acb5",
+      "sha256": "9b86b938cc55c94415341d34758ee66cdcb88660640d8633b87162f790a2cc48",
+      "automatic": true,
+      "confirm": false,
+      "unique": true
+    },
+    {
+      "blob": "f80695cc61f43754faf5552cd96db3369a9d7667",
+      "sha256": "381bf9becabceb68c2015bdc745130c28ac5a6591c7e57e35d46ee3062f18056",
+      "automatic": false,
+      "confirm": false,
+      "unique": false
+    },
+    {
+      "blob": "5f6c7ef1dc0c9316acc044488b709fdbf7340006",
+      "sha256": "2dfc740dcf6692fd2e464c222d19268d83cf418ee830732cb5201ce15319b5b2",
+      "automatic": false,
+      "confirm": true,
+      "unique": true
+    }
+  ]
+}

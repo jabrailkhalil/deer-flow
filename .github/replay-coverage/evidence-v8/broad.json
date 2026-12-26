@@ -1,0 +1,152 @@
+{
+  "generated": "2026-12-26T12:35:23.514008+00:00",
+  "query": "classification_report confusion_matrix extension:ipynb size:150000..360000",
+  "page": 4,
+  "selection": "First 36 distinct public non-fork repositories and blobs on the specified 50-result page. Exclude three v7 samples, Microsoft ML for Beginners, GoogleCloudPlatform training-data-analyst and earlier groups. Include unsupported files.",
+  "entries": [
+    {
+      "repo": "Leomutz/NIDS1",
+      "blob": "a183f998217973baba53c1049b760d3a0cdda69e"
+    },
+    {
+      "repo": "shekinahmanyi/churn_predictions",
+      "blob": "586a6e77213a78d2347a2aff9476da13e8598bdb"
+    },
+    {
+      "repo": "sreekar707/ml-learning",
+      "blob": "7d28c26733f0bf160e7563bc69a1e19e12130d33"
+    },
+    {
+      "repo": "shendong124/Springboard",
+      "blob": "7e0282b8fb8fe02df8911c0c6de0b7ee7c201cdd"
+    },
+    {
+      "repo": "Doumbia07/DI_Bootcamp",
+      "blob": "e69cab6bbeebfe4b10525a633a2de93788209feb"
+    },
+    {
+      "repo": "P4Bs/infosec-master-thesis-code",
+      "blob": "b0d6a14a7759a0718591b42b78cb5c410b2cfad8"
+    },
+    {
+      "repo": "MikeySharma/machine-learning",
+      "blob": "d6c7c6048822a5a23dbe5ec666f2cbc5c5bd61ea"
+    },
+    {
+      "repo": "alikhademikhoubani/Regression-Classification-Clustering",
+      "blob": "6d6c07c1321e3d5f46717d36c07b491b5b8ccdfa"
+    },
+    {
+      "repo": "SarahFeanor/Projetos_Curso_AdaTech",
+      "blob": "c272051d91a9c2b6feb69009d4fe6db86926518f"
+    },
+    {
+      "repo": "kavinaya005/Farm-Savior",
+      "blob": "627fb16287f983b280e26ba3e5fb97ef5a53567b"
+    },
+    {
+      "repo": "sacredAST/phoenix",
+      "blob": "ab53a3d6666fe2820621c1d82ad21bf6b1e8be02"
+    },
+    {
+      "repo": "Qdata4Capstone/uva-machine-learning-25f-projects",
+      "blob": "fd33f10ed7a6ff4d964733f395b00ca9440aef29"
+    },
+    {
+      "repo": "uva-bi-sdad/publicrd",
+      "blob": "ae83c8d625f04c3e87bf65eed39055bfb7f619ab"
+    },
+    {
+      "repo": "shimap64/Salary-Estimate-Regression",
+      "blob": "e6c4489f4487097a934290c22aef24ff19b21ead"
+    },
+    {
+      "repo": "Romashka8/ML_tasks",
+      "blob": "c548b2341c565b62d7dadd7f0381d7a6c47e3f6e"
+    },
+    {
+      "repo": "satabios/scandia",
+      "blob": "0fdc8e594a0da71c6243caf43571821ee4205082"
+    },
+    {
+      "repo": "sara-kassani/paper-codes",
+      "blob": "202e6b6d5f3c30ca190ba94d298dfc8099b10f30"
+    },
+    {
+      "repo": "maixbach/deep-learning-62",
+      "blob": "e16f4d3f764f8ff42a3390d4eb0d105668d8577f"
+    },
+    {
+      "repo": "Bir01/03_DATA_SCIENCE_MACHINE_LEARNING_MODULE",
+      "blob": "bbbcd51cc21c1d3ad8d175af9df5345221352b43"
+    },
+    {
+      "repo": "misbah1408/Data-Science-Bootcamp",
+      "blob": "4175967d4de2e896718e6a27160929c0fa0fd8be"
+    },
+    {
+      "repo": "Abhiolar/Kickstarter-project",
+      "blob": "def623922524e550ceff832f6f85960ecb54fe42"
+    },
+    {
+      "repo": "agustin-recoba/apuntes_fing",
+      "blob": "6b6afcf1d9c4f2916739ea8082d8de61575b724d"
+    },
+    {
+      "repo": "Shah-Ansh/SarcGAN",
+      "blob": "3b31e19ed7067cb5d3c8164d108640874d0421a0"
+    },
+    {
+      "repo": "anniezhang27/Soccer-Data-Analysis",
+      "blob": "36e02d488addf1da871f454a35e67f89698556aa"
+    },
+    {
+      "repo": "galalqassas/vocal-mind",
+      "blob": "99ea7dd557cdcda2999a042fd2adff53839ec22b"
+    },
+    {
+      "repo": "betulunver/JobPlacementDataset",
+      "blob": "8cb6430d1545a1851fd77eb7ea22cbb6d5f4d131"
+    },
+    {
+      "repo": "mcarter-00/Rats-in-the-Restaurants",
+      "blob": "1c1543b5aade1c5156d4b870e6aa961cc8bad70b"
+    },
+    {
+      "repo": "aesbube/vnp",
+      "blob": "52acfe03c53c4c9dc9050d95f23c73a67b7c4a93"
+    },
+    {
+      "repo": "Vol0kin/ML",
+      "blob": "ff3510588289ca9a990ed5263a9d7015fe515f69"
+    },
+    {
+      "repo": "ThanJuang/Traffic-Intelligence-CapstoneProject",
+      "blob": "8b51849e875ed1b052348895422a1f937661ee76"
+    },
+    {
+      "repo": "Turaca444/repositorio",
+      "blob": "02d9d56520421ec7b38c08df761d7154cbf7c4e7"
+    },
+    {
+      "repo": "sankeawthong/Project-1-Lita-Chatbot",
+      "blob": "72b52b367e6f2a32cc786a65fc29a18b552cdb79"
+    },
+    {
+      "repo": "kg0420/Credit-Card-Fraud-Detection",
+      "blob": "a3cd30e13987a8d3bf3d5a102db27d72604f8d05"
+    },
+    {
+      "repo": "vikassinngh123/AI-ML-Learning",
+      "blob": "64af0ec8a2b76d07632f9de4721be75bd05ea75a"
+    },
+    {
+      "repo": "hareshmalle11/fullstack_data_scientist",
+      "blob": "9e15173ed1d84c6ce137b83696d75262381bec2c"
+    },
+    {
+      "repo": "ashishanand7/human_activity",
+      "blob": "2fb0f0a65f6432416fd456cb94d1c8286f9efb9b"
+    }
+  ]
+}
