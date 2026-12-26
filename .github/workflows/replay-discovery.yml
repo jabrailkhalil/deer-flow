@@ -1,0 +1,34 @@
+name: Check printed accuracy against confusion matrices
+on:
+  push:
+    branches: [validation/replay-report-study]
+    paths: ['.github/replay-study/experiment.py', '.github/workflows/replay-discovery.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  reports:
+    if: github.repository == 'jabrailkhalil/deer-flow'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: 1
+      OPENBLAS_NUM_THREADS: 1
+      MKL_NUM_THREADS: 1
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/replay-study
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install scikit-learn==1.7.2 numpy==2.2.6 scipy==1.15.3 nbclient==0.10.2 nbformat==5.10.4 ipykernel==6.30.1
+          python -I .github/replay-study/experiment.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: fixed-split-reports
+          path: results/
+          if-no-files-found: error
