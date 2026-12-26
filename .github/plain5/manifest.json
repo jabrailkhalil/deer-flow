@@ -1,0 +1,101 @@
+[
+  {
+    "left": "penguins-base.ipynb",
+    "right": "penguins-repeat.ipynb",
+    "source": "text",
+    "cell": 14,
+    "metric": "The mean absolute error of the optimal model",
+    "op": "<=",
+    "threshold": 330,
+    "expected": "stable",
+    "note": "Fresh identical conditions"
+  },
+  {
+    "left": "penguins-base.ipynb",
+    "right": "penguins-dpi.ipynb",
+    "source": "text",
+    "cell": 14,
+    "metric": "The mean absolute error of the optimal model",
+    "op": "<=",
+    "threshold": 330,
+    "expected": "stable",
+    "note": "Only the Matplotlib DPI setting changed"
+  },
+  {
+    "left": "penguins-base.ipynb",
+    "right": "penguins-shift.ipynb",
+    "source": "text",
+    "cell": 14,
+    "metric": "The mean absolute error of the optimal model",
+    "op": "<=",
+    "threshold": 330,
+    "expected": "stable",
+    "note": "Mass scaled by 1.02"
+  },
+  {
+    "left": "penguins-base.ipynb",
+    "right": "penguins-flip.ipynb",
+    "source": "text",
+    "cell": 14,
+    "metric": "The mean absolute error of the optimal model",
+    "op": "<=",
+    "threshold": 330,
+    "expected": "changed",
+    "note": "Mass scaled by 1.10"
+  },
+  {
+    "left": "pumpkins-base.ipynb",
+    "right": "pumpkins-repeat.ipynb",
+    "source": "text",
+    "cell": 23,
+    "metric": "Model determination",
+    "op": ">=",
+    "threshold": 0.3,
+    "expected": "stable",
+    "note": "Fresh identical conditions"
+  },
+  {
+    "left": "pumpkins-base.ipynb",
+    "right": "pumpkins-dpi.ipynb",
+    "source": "text",
+    "cell": 23,
+    "metric": "Model determination",
+    "op": ">=",
+    "threshold": 0.3,
+    "expected": "stable",
+    "note": "Only the Matplotlib DPI setting changed"
+  },
+  {
+    "left": "pumpkins-base.ipynb",
+    "right": "pumpkins-shift.ipynb",
+    "source": "text",
+    "cell": 23,
+    "metric": "Model determination",
+    "op": ">=",
+    "threshold": 0.3,
+    "expected": "stable",
+    "note": "Added 0.004 per remaining day to unit price"
+  },
+  {
+    "left": "pumpkins-base.ipynb",
+    "right": "pumpkins-flip.ipynb",
+    "source": "text",
+    "cell": 23,
+    "metric": "Model determination",
+    "op": ">=",
+    "threshold": 0.3,
+    "expected": "changed",
+    "note": "Added 0.25 per remaining day to unit price"
+  },
+  {
+    "left": "pumpkins-original.ipynb",
+    "right": "pumpkins-base.ipynb",
+    "source": "text",
+    "cell": 23,
+    "metric": "Model determination",
+    "op": ">=",
+    "threshold": 0.3,
+    "expected": "stable",
+    "note": "Original Microsoft saved output vs clean execution"
+  }
+]
