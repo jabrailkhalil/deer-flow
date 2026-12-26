@@ -8,7 +8,7 @@ from corpus8.collect import get,sha
 from corpus8.independent import audit,verify,verify_scores
 from corpus9.reference import reference
 EV=ROOT/"evidence-v9"
-groups=("baseline","direct","wide","named","splits","arrays","cells")
+groups=("baseline","direct","wide","named","splits","arrays","cells","holdout","multi")
 
 def load_blob(row):
     # Reuse an offline copy only when the Git object hash matches.
@@ -58,6 +58,7 @@ def measure(raw,old,new):
     for p in result["checked"]:
         ref=lookup.get((p['m'],p['r']),dict(label="unclear",reason="no-independent-record"))
         p.update(label=ref['label'],reason=ref['reason'])
+        if not all(p.get("controls",{}).values()):result["issues"].append("control")
         m,r=p.pop("input")
         issues=result['issues']
         if m not in inv["matrices"]:issues.append("matrix")
@@ -83,7 +84,8 @@ def stats(rows):
       verdict=labels(pairs),crossVerdict=labels(cross),candidate=labels(refs),crossCandidate=labels(subset),
       compatibleNo=sum(p.get("compatible") is True for p in refs),
       missedYes=sum(p['label']=="yes" for p in refs)-sum(p['label']=="yes" for p in pairs),
-      alerts=sum(p["conflict"] for p in pairs),arithmeticIssues=sum(bool(r["issues"]) for r in rows),
+      alerts=sum(p["conflict"] for p in pairs),arithmeticIssues=sum(bool(set(r["issues"])-{"control"}) for r in rows),
+      trials=sum(len(p.get("controls",{})) for p in pairs),controlErrors=sum(v is False for p in pairs for v in p.get("controls",{}).values()),
       misses=dict(Counter(r['reason'] for r in rows if r['reason'])))
 
 def main(old,new,group):
@@ -99,6 +101,6 @@ def main(old,new,group):
     metrics=stats(rows)
     (EV/f"{group}-results.json").write_text(json.dumps(dict(metrics=metrics,rows=rows),indent=2)+"\n")
     print(metrics)
-    if metrics["arithmeticIssues"] or metrics["verdict"].get("no",0):raise SystemExit(1)
+    if metrics["controlErrors"] or metrics["arithmeticIssues"] or metrics["verdict"].get("no",0):raise SystemExit(1)
 
 if __name__=="__main__":main(*sys.argv[1:])

@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 env:
-  SOURCE_REF: 29fa848c1bc6c5277e5b6cc10febdb5ccbade71a
+  SOURCE_REF: 2c281ec3f14358d0ecfdf29878c1c587198ffce1
   DEVOPS_REF: ab1db7c5ea67a45e8415c4b5b08208ba137cfa3e
 
 jobs:
@@ -123,7 +123,8 @@ jobs:
           grep -F 'Iris paired report checks passed in both directions.' "$RUNNER_TEMP/replay.log"
           grep -F 'Single notebook conflicts, explicit pairing, missing evidence and reset passed.' "$RUNNER_TEMP/replay.log"
           grep -F 'Cross-cell link and rebind controls passed.' "$RUNNER_TEMP/replay.log"
-          for file in start comparison mobile recall recall-mobile single-conflict single-mobile bridge bridge-mobile; do test -s "$REPLAY_EVIDENCE/$file.png"; done
+          grep -F 'Independent interleaved model links passed.' "$RUNNER_TEMP/replay.log"
+          for file in start comparison mobile recall recall-mobile single-conflict single-mobile bridge bridge-mobile interleaved; do test -s "$REPLAY_EVIDENCE/$file.png"; done
           if [[ "${{ matrix.sha }}" == "58fc5bd5b8e6ea46538e9481ba06ca2a46e14e2a" ]]; then
             test "$status" = 1
             grep -Fx 'UNSUPPORTED_PANEL: DeerFlow 2.2.0 has no artifactPreviews API. Local Replay passed.' "$RUNNER_TEMP/replay.log"
