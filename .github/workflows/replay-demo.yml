@@ -19,13 +19,13 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: jabrailkhalil/deerflow-extension-notebook-preview
-          ref: e7b3e2e51a2c2d801d54e4db524e1304e323a237
+          ref: 706b0d8788611183008bc9375364f8ea4da3a83d
           path: .github/replay-demo/preview-11
           persist-credentials: false
       - name: Verify the original bytes and recompute the six saved traces
         working-directory: .github/replay-demo
         run: |
-          test "$(git -C preview-11 rev-parse HEAD)" = "e7b3e2e51a2c2d801d54e4db524e1304e323a237"
+          test "$(git -C preview-11 rev-parse HEAD)" = "706b0d8788611183008bc9375364f8ea4da3a83d"
           python3 -B hydrate11.py
           python3 -B corpus11/verify_observed.py
       - name: Exercise the same viewer on desktop and mobile

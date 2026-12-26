@@ -88,6 +88,9 @@ with ThreadingHTTPServer(("127.0.0.1",0),Page) as server,sync_playwright() as pw
         # A second reader-only review of the uncertain execution case.
         page.goto(url+"#own/printed-54-31-32")
         expect(panel.locator("[data-order-issue=missing]").first).to_be_visible(timeout=12000)
+        expect(panel.locator("[data-auto-link=same]")).to_have_count(4)
+        expect(panel.locator("[data-action=check-selected]")).to_be_disabled()
+        snap("manual-plus")
     assert not faults, faults
     print(width,"passed, no external requests")
     page.close()

@@ -56,7 +56,7 @@ def render(rows,folder):
     for k,j in (('notes',samples['notes']),('lessons',samples['lessons'])):
         summary[k]=dict(Counter(states[r['id']]['state'] for r in j))
     print(json.dumps(summary,indent=2))
-    summary.update(states=states,checkBuild="e7b3e2e51a2c2d801d54e4db524e1304e323a237",runs={"samples":51972263950,"ci":51973562759,"files":51973562714})
+    summary.update(states=states,uiBuild="706b0d8788611183008bc9375364f8ea4da3a83d",checkBuild="e7b3e2e51a2c2d801d54e4db524e1304e323a237",runs={"samples":51972263950,"ci":51975200979,"files":51973562714})
     (folder/'study11.json').write_text(json.dumps(summary,indent=1)+'\n')
     return summary
 
