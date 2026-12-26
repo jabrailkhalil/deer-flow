@@ -1,7 +1,7 @@
 name: Check real projects in the Replay demo
 on:
   push:
-    branches: [validation/replay-trace-10]
+    branches: [validation/replay-originals-11]
     paths: ['.github/workflows/replay-demo.yml', '.github/replay-demo/**']
 permissions:
   contents: read
@@ -21,23 +21,24 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: jabrailkhalil/deerflow-extension-notebook-preview
-          ref: b3965b18516a80272d4a55f766fa686e24d0ae42
-          path: .github/replay-demo/preview-10
+          ref: e7b3e2e51a2c2d801d54e4db524e1304e323a237
+          path: .github/replay-demo/preview-11
           persist-credentials: false
-      - name: Restore 23 checked cohorts and six inert notebook examples
+      - name: Verify the original bytes and recompute the six saved traces
         working-directory: .github/replay-demo
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(git -C preview-10 rev-parse HEAD)" = "b3965b18516a80272d4a55f766fa686e24d0ae42"
-          gh run download 51959744690 --repo jabrailkhalil/deer-flow -D remote
-          python3 -B hydrate.py
+          test "$(git -C preview-11 rev-parse HEAD)" = "e7b3e2e51a2c2d801d54e4db524e1304e323a237"
+          gh run download 51973562714 --repo jabrailkhalil/deer-flow -D evidence-v11/final
+          python3 -B hydrate11.py
+          python3 -B corpus11/verify_observed.py
       - name: Exercise the same viewer on desktop and mobile
         working-directory: .github/replay-demo
         run: |
           python3 -m pip install playwright==1.56.0
           python3 -m playwright install chromium
-          python3 -B test_demo.py
+          python3 -B test_demo11.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
