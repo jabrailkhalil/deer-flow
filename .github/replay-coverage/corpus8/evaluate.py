@@ -58,8 +58,18 @@ def main():
             raw=file.read_bytes() if file.exists() else get(item)
             import hashlib
             assert hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()==item["blob"]
-            measured=json.loads(subprocess.check_output(["node", str(ROOT/"corpus8/probe.mjs"),str(client)],input=raw,timeout=10,env=env))
-            record=score(measured,json.loads(raw))
+            try:
+                source=json.loads(raw.decode("utf-8-sig"),parse_constant=lambda k: (_ for _ in ()).throw(ValueError()))
+            except (ValueError,RecursionError):
+                source=None
+            if not isinstance(source,dict) or not isinstance(source.get("cells"),list) or not all(isinstance(c,dict) for c in source["cells"]):
+                # An .ipynb extension does not guarantee a notebook. Keep the
+                # repository in the denominator without echoing its contents.
+                measured=dict(old="none",mode="none",reason="format",pairs=[],ranges=[])
+                source={}
+            else:
+                measured=json.loads(subprocess.check_output(["node", str(ROOT/"corpus8/probe.mjs"),str(client)],input=raw,timeout=10,env=env))
+            record=score(measured,source)
             if group=="old":
                 ref=manifest["original"][i]
                 assert ref["sha256"]==sha(raw) and ref["blob"]==item["blob"]
