@@ -1,0 +1,140 @@
+{
+  "revision": "b3965b18516a80272d4a55f766fa686e24d0ae42",
+  "previous": "2c281ec3f14358d0ecfdf29878c1c587198ffce1",
+  "audit": {
+    "count": 171,
+    "agree": 170
+  },
+  "missed": [
+    {
+      "m": 10,
+      "r": 9,
+      "key": "splits-23",
+      "description": "Матрица напечатана перед PNG. Сверены только текстовые значения.",
+      "found": true
+    },
+    {
+      "m": 13,
+      "r": 14,
+      "key": "splits-25",
+      "description": "После отчёта выведено предупреждение sklearn о пустом столбце.",
+      "found": true
+    },
+    {
+      "m": 14,
+      "r": 15,
+      "key": "splits-29",
+      "description": "Подписи TN, FP, FN и TP сверены с матрицей. Более поздний запуск отделён.",
+      "found": true
+    },
+    {
+      "m": 23,
+      "r": 24,
+      "key": "splits-42",
+      "description": "Сохранены заголовки с названием модели SVM.",
+      "found": true
+    },
+    {
+      "m": 30,
+      "r": 31,
+      "key": "splits-54",
+      "description": "Дополнительная строка с точностью в процентах.",
+      "found": true
+    },
+    {
+      "m": 36,
+      "r": 38,
+      "key": "arrays-2",
+      "description": "Между таблицами есть пояснение к предыдущей матрице.",
+      "found": true
+    },
+    {
+      "m": 18,
+      "r": 19,
+      "key": "arrays-32",
+      "description": "Вручную. В файле дважды встречаются номера выполнения 14 и 15.",
+      "found": false
+    },
+    {
+      "m": 29,
+      "r": 30,
+      "key": "arrays-32",
+      "description": "Вручную. В файле дважды встречаются номера выполнения 14 и 15.",
+      "found": false
+    },
+    {
+      "m": 14,
+      "r": 13,
+      "key": "arrays-37",
+      "description": "Признаки одного запуска сохранены при обучении с y.ravel().",
+      "found": true
+    },
+    {
+      "m": 17,
+      "r": 16,
+      "key": "arrays-37",
+      "description": "Признаки одного запуска сохранены при обучении с y.ravel().",
+      "found": true
+    },
+    {
+      "m": 16,
+      "r": 15,
+      "key": "cells-60",
+      "description": "К отчёту добавлены метрики, подписи и ROC AUC.",
+      "found": true
+    },
+    {
+      "m": 12,
+      "r": 13,
+      "key": "holdout-36",
+      "description": "После отчёта несколько одинаковых предупреждений sklearn.",
+      "found": true
+    },
+    {
+      "m": 18,
+      "r": 19,
+      "key": "holdout-39",
+      "description": "Импорты подтверждают вызовы metrics.confusion_matrix и classification_report.",
+      "found": true
+    },
+    {
+      "m": 23,
+      "r": 22,
+      "key": "multi-23",
+      "description": "Не дублируем. Матрица и отчёт уже связаны внутри ячейки 22.",
+      "found": false
+    }
+  ],
+  "examples": {
+    "4c62a7859c23a58ec41277c33eb67ad7ba342d8e": {
+      "path": "model.ipynb",
+      "url": "https://github.com/flakor/challeger-sre/blob/bad8e1a92cb5ccdf5f2e04631484979eb4fde5be/model.ipynb",
+      "repo": "flakor/challeger-sre"
+    },
+    "36517a99643d940d2c8a2455f90d5f8634f0eec4": {
+      "path": "notebooks/model_train.ipynb",
+      "url": "https://github.com/vchu22/IF-DS-TLAB5-Financial-Fraud-Detection/blob/7517bdbbe77981ecf0d4ffa3531185a94c51979a/notebooks/model_train.ipynb",
+      "repo": "vchu22/IF-DS-TLAB5-Financial-Fraud-Detection"
+    },
+    "2f262a87b2f11c504b5cea268627cd286e82bd83": {
+      "path": "Machine Learning- Classification/Classification without grid/Multinomial NB.ipynb",
+      "url": "https://github.com/Immanuel688/Machine-Learning/blob/12df72d6cbc37db7f2deae387b078bf50d2ac723/Machine Learning- Classification/Classification without grid/Multinomial NB.ipynb",
+      "repo": "Immanuel688/Machine-Learning"
+    },
+    "83501b98f45b91a2ced263f63109d305d20dd152": {
+      "path": "4-machine-learning.ipynb",
+      "url": "https://github.com/terapyon/python-machinelearning-tutorial/blob/85263375f32a6fd5c6646ce5abcfcb8f5615d307/4-machine-learning.ipynb",
+      "repo": "terapyon/python-machinelearning-tutorial"
+    },
+    "d9090f9bb18ee8ba50abdddadb0abc679f734203": {
+      "path": "Chapter3/01_regression_classification.ipynb",
+      "url": "https://github.com/zcakhaa/Deep-Learning-in-Quantitative-Trading/blob/7c4ace779818b433097d14d490f8e1149bd3ec1c/Chapter3/01_regression_classification.ipynb",
+      "repo": "zcakhaa/Deep-Learning-in-Quantitative-Trading"
+    },
+    "e659f98495be9f6d1d12de4032cc8f18a312498f": {
+      "path": "Scikit-learn Tutorials/6 - Metrics & CV.ipynb",
+      "url": "https://github.com/EssamWisam/Applied-Machine-Learning-CU/blob/2d810937d9e75554bacfe324838f8235e4fe8d72/Scikit-learn Tutorials/6 - Metrics & CV.ipynb",
+      "repo": "EssamWisam/Applied-Machine-Learning-CU"
+    }
+  }
+}
