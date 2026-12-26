@@ -14,7 +14,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        group: [baseline, direct, wide, named, splits]
+        group: [baseline, direct, wide, named, splits, arrays, cells]
     timeout-minutes: 14
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: jabrailkhalil/deerflow-extension-notebook-preview
-          ref: fd08408a863b003bc74986b834a43146bc933c4d
+          ref: 29fa848c1bc6c5277e5b6cc10febdb5ccbade71a
           path: viewer
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
@@ -43,7 +43,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(git -C viewer rev-parse HEAD)" = "fd08408a863b003bc74986b834a43146bc933c4d"
+          test "$(git -C viewer rev-parse HEAD)" = "29fa848c1bc6c5277e5b6cc10febdb5ccbade71a"
           test "$(git -C before rev-parse HEAD)" = "caff3c8df7d2a8b71fe0d9b1abff14401011bb72"
           python3 -B .github/replay-links/corpus9/evaluate.py before/deerflow_extension_notebook_preview/static/dist/single.mjs viewer/deerflow_extension_notebook_preview/static/dist/single.mjs "${{ matrix.group }}"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

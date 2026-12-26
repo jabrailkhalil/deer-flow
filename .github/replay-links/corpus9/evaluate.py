@@ -8,7 +8,7 @@ from corpus8.collect import get,sha
 from corpus8.independent import audit,verify,verify_scores
 from corpus9.reference import reference
 EV=ROOT/"evidence-v9"
-groups=("baseline","direct","wide","named","splits")
+groups=("baseline","direct","wide","named","splits","arrays","cells")
 
 def load_blob(row):
     # Reuse an offline copy only when the Git object hash matches.

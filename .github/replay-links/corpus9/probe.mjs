@@ -11,7 +11,7 @@ const checked=x.checked.map(({link,matrixCell:m,reportCell:r,...scores})=>{
  const a=x.matrices.find(z=>z.cell===m),t=x.reports.find(z=>z.cell===r);
  const rep={cell:r,accuracy:t.accuracy};
  for(const k of ["support","recall","precision","f1"])rep[k]=t.rows.map(row=>row[k]);
- return {m,r,via:link.via,skipped:link.skipped,matrixRun:link.matrixRun,reportRun:link.reportRun,
+ return {m,r,via:link.via,producer:link.producer??null,skipped:link.skipped,matrixRun:link.matrixRun,reportRun:link.reportRun,
    ...scores,input:[{cell:m,matrix:a.matrix},rep]};
 });
 const count=[x.matrices.length,x.reports.length];
