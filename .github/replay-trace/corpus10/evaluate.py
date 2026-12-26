@@ -26,6 +26,7 @@ PRIOR = ROOT / "evidence-v9"
 PRIOR_GROUPS = ("baseline", "direct", "wide", "named", "splits", "arrays", "cells",
                 "holdout", "multi")
 groups = PRIOR_GROUPS + ("metrics", "warn", "logs", "heat", "scores", "final", "mixed", "forest", "defer", "delayed")
+groups += ("parallel", "printed", "captions", "svm")
 
 
 def load_blob(row):
