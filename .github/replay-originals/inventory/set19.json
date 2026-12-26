@@ -1,0 +1,278 @@
+[
+ {
+  "repo": "igornunespatricio/BairesDev-Machine-Learning-Practitioner",
+  "blob": "006bf0dec7a7513f53201ca736442b9ab03ef7f7"
+ },
+ {
+  "repo": "Western-OC2-Lab/Intrusion-Detection-System-Using-Machine-Learning",
+  "blob": "38cc473fcb43c1bcc18788eecbd9742abdb9bdba"
+ },
+ {
+  "repo": "aliebayani/Linear-Deep-Convolutional-Neural-Network-LDCNN",
+  "blob": "445c839a90eba588d74363fc564ace1826e15cd1"
+ },
+ {
+  "repo": "SabbaghCodes/ImbalancedLearningForSingleCellFoundationModels",
+  "blob": "b44e6164b840f4859e0e4e6b00c4216f7925efe8"
+ },
+ {
+  "repo": "liu-chun-wu/PlagiarismDetector",
+  "blob": "dcb9d2f2e84aa363c1e37cda5a580c3e649c6a64"
+ },
+ {
+  "repo": "v-mipeng/ClassImbalanceLearning",
+  "blob": "c977740cc1662c78317c8af3e2bab4d4d268b29a"
+ },
+ {
+  "repo": "thanhtran1965/DrillFailureDetection_SciRep2022",
+  "blob": "3e9e129db9c4f83b86565c78d5a9e4c0d328f01f"
+ },
+ {
+  "repo": "pointblank-club/vestigo",
+  "blob": "b4d963f0afb9c42e493aba419b535080cab96f3f"
+ },
+ {
+  "repo": "imics-lab/positional-encoding-benchmark",
+  "blob": "f7c36bd68494b2ebd5fa3b7f2d2fcc6064da9c44"
+ },
+ {
+  "repo": "iyamabhishek/Adversarial-Multimodal-Project",
+  "blob": "0997c3115d77d6b261d625537e6d5e31863378ce"
+ },
+ {
+  "repo": "ccolonruiz/DrugSentimentAnalysis",
+  "blob": "eae33b9f66725b1600033fe9bebdd5e8d7f2857f"
+ },
+ {
+  "repo": "srivastavask/cvlab-ai",
+  "blob": "d9376a6f641b06cb13ef07502b8a6c3820f33c24"
+ },
+ {
+  "repo": "hate-alert/HateALERT-HASOC",
+  "blob": "5524b3641853f90976a438abe5608224b789f4a2"
+ },
+ {
+  "repo": "d9647/isye6740_team2",
+  "blob": "ad37ca61b034b265bb34111853867f62c2837a4b"
+ },
+ {
+  "repo": "MahdiHaroun/Comprehensive-Cancer-Classification-Model",
+  "blob": "ce39b152b0747ceeed0fa58d11a2aa7241694c63"
+ },
+ {
+  "repo": "smileslab/Comparative-Analysis-Voice-Spoofing",
+  "blob": "c1c483fd1ad664e08d3f73cbd5aa7a409bc7c6bf"
+ },
+ {
+  "repo": "djordjekokot/4AL3FinalMLProject",
+  "blob": "c8ff9d37f835ea911e6755e4a9486c57262092a9"
+ },
+ {
+  "repo": "ekraka/SSnet",
+  "blob": "304d8f2673bed518be3b070e8aa8565acf37e778"
+ },
+ {
+  "repo": "meghana-pakala/capstone",
+  "blob": "e025db084f319a2c9a3ffc3f2a7dec4b215f182f"
+ },
+ {
+  "repo": "milostivyy/be-backend-final",
+  "blob": "dc5f00c90068c209c2f3dd2e3be104bfbfdaa75f"
+ },
+ {
+  "repo": "DANZPH/CropRecommendation",
+  "blob": "9bbd14ff502ee3a03c99b7c179ed46a1aa3b3e4b"
+ },
+ {
+  "repo": "milostivyy/osmi_2016_tracking",
+  "blob": "94af93d8901b29e946eadc98d6aa5ae58b3f6b19"
+ },
+ {
+  "repo": "lemonadeaumiel/Hybrid-IDS_CICIDS2018",
+  "blob": "726fa955c36b2bf7fb8ce703545a1d0e26f022fc"
+ },
+ {
+  "repo": "kannu74/cbs_on_text",
+  "blob": "30234287991360b1106322fa8270bd685d4ab889"
+ },
+ {
+  "repo": "akai54/DEFT2013",
+  "blob": "bbee8570f315755e4415fd5e4d388d2ad9172b01"
+ },
+ {
+  "repo": "paras2612/PEACE",
+  "blob": "549f2521b141344effeb43e9b8153a81b9dbeec1"
+ },
+ {
+  "repo": "clinicalml/clinicalml-scBERT-NMI",
+  "blob": "6756a39127ee4f0a5223b50906a6273a22882cb6"
+ },
+ {
+  "repo": "arunima1406/VICE",
+  "blob": "e97e7577989fc30939ad9e219fdcec9c584d993c"
+ },
+ {
+  "repo": "Merle1409/Supply_Chain_2024_DS",
+  "blob": "47968ba2b9f553294914b2603ef094f376966bb2"
+ },
+ {
+  "repo": "Sqlidps/sqlidps-dev",
+  "blob": "319d9c2e580cda5ca10d0d2c089d2245b0b30f38"
+ },
+ {
+  "repo": "chkern/tweet-annotation-sensitivity",
+  "blob": "4f1de6a5ab58bd42bb91e290e52a421ac9195e50"
+ },
+ {
+  "repo": "PratikKujur/English-accent-Recognition",
+  "blob": "f0002464799e9cf394095c4038d1521eb0c22acd"
+ },
+ {
+  "repo": "IoBT-VISTEC/SleepPoseNet",
+  "blob": "e52fe3e4593bc8b4dc11f6a16527f28f547c7e12"
+ },
+ {
+  "repo": "s1dhuman/deep-learning-and-XAI-for-dental-diseases-",
+  "blob": "afaee6b6937b6292976c35da2600418cb4a01688"
+ },
+ {
+  "repo": "ds28-ops/loan-default-risk-assessment",
+  "blob": "bb259a661a7ec2e59f40bbdbd6db3ea892de4446"
+ },
+ {
+  "repo": "seven-up-purdue/uav-audio-detection",
+  "blob": "b97ddcf0a569fe9491da623772a817e06d251ae3"
+ },
+ {
+  "repo": "Agetooo/FlowerClassification",
+  "blob": "38946dd03804b198eb4c9f6df78c93b5800849ca"
+ },
+ {
+  "repo": "0nyx443/Health-Claims-Detection",
+  "blob": "b3a7633a736e88444f8c87807906951783f382a8"
+ },
+ {
+  "repo": "HARbit-Org/HARbit-Model",
+  "blob": "bf8cd54549245e223b85f3cf62e05066e23933c9"
+ },
+ {
+  "repo": "Christmas-Wong/paper_project",
+  "blob": "55e98f62d305a68a648f04f9f27f8ad8e181c53f"
+ },
+ {
+  "repo": "tsudalab/PDC",
+  "blob": "ae0608eb1788061d8ed9947f71cb576abe74e97a"
+ },
+ {
+  "repo": "navya0776/UCS420-cognitive_computing",
+  "blob": "d952b4d23513381cceadf593e80a3953c913d8c4"
+ },
+ {
+  "repo": "ahmetdemirbas-git/RedditIncelAnalysis",
+  "blob": "025641a2bb2cce70ac6c645caa24ee8ddfd45e98"
+ },
+ {
+  "repo": "SivaRohithReddy07/AI-Powered-Smart-Retail-Checkout",
+  "blob": "96f052a8044a54515d0a7ae3886c3291117d5991"
+ },
+ {
+  "repo": "9TaiLBeasT/Disease-Prediction-Using-Bayesian-Algorithm",
+  "blob": "f3a893a41fa716f4d7cfab48b1f19d2ebe054d90"
+ },
+ {
+  "repo": "Hemanth-prog045/Sentiment_Analysis",
+  "blob": "a72e64e39369245984b6fff88d4b6eebdba68348"
+ },
+ {
+  "repo": "bartvanlooij/RF-fingerprinting",
+  "blob": "8b063dc74ceca08839071542fd48a2c25f7819c2"
+ },
+ {
+  "repo": "razieh71/SAOUBoost",
+  "blob": "e82d77de94ae87d48858087e16e3e719562568cc"
+ },
+ {
+  "repo": "EdwinIniguez/TC3006C.101",
+  "blob": "8dc6b9d572bb7403e9e2d57533124cd65266076e"
+ },
+ {
+  "repo": "Tommyhuy1705/Comparative_ML_Deep_Learning_Approaches_for_Information_Extraction_in_Real_Estate",
+  "blob": "c759bda28769851ef51499801b73ae11c020d3c1"
+ },
+ {
+  "repo": "Nxhoang56/Explainable-Anomaly-Detection-forIndustrial-Control-System-Cybersecurity",
+  "blob": "4af7110b7837333ac434f3ae193f794b002cef3c"
+ },
+ {
+  "repo": "ayazkhan1070/credit_card_fraud_detection",
+  "blob": "f8340d051ed4a76e4abd7a555f39047f0453b5a9"
+ },
+ {
+  "repo": "Sandyyy123/covid-xray-classifier",
+  "blob": "c323c59526e3db8675019674a4864e6ca2a3dd69"
+ },
+ {
+  "repo": "Xav147/fake_news_classifier",
+  "blob": "93ff0009568559817c750d1d7add90ea6132aa48"
+ },
+ {
+  "repo": "AlfredoLSN/SAD_3",
+  "blob": "39594bcd514f968ec888ff8b159cdc34680253f5"
+ },
+ {
+  "repo": "shrutiguna/TakeMeter-r-LetsTalkMusic-Discourse-Classifier",
+  "blob": "3f2efe912d7cb70f2351607ff6dedb85ab2db86b"
+ },
+ {
+  "repo": "niamhnishiochain/echr-forecasting",
+  "blob": "1a7a348f377d2d45961ace08eb5b4a609ec50c45"
+ },
+ {
+  "repo": "mofixiu/CultivatorOriginOfWineFinder",
+  "blob": "b13c1459b73c686ee1b0e73920b1dc0f1b027672"
+ },
+ {
+  "repo": "donpham7/AI-ML-Skilling-Up",
+  "blob": "c94596259799538ca242ef171afbf0bd561efe6f"
+ },
+ {
+  "repo": "enesozturk0/COME-448-Sentiment-Analysis",
+  "blob": "f3b10271b655a7f146859cb32021dadc70270c86"
+ },
+ {
+  "repo": "archishabhatt/customer_review_analysis",
+  "blob": "c1267e56e46ab1b726e843ce758d4d62e9c2e36d"
+ },
+ {
+  "repo": "samkitsamsukha/krushi-ai",
+  "blob": "7ba84e07def09fd6d48a537782812b92e7fd6c0a"
+ },
+ {
+  "repo": "AliHamzaAzam/image-classification-cnn",
+  "blob": "15bf5c4434de6055048db7b621bd14998ab459c9"
+ },
+ {
+  "repo": "Vickramkgp24/Image-Captioning-with-Transformer-and-SmolVLM-Benchmarking",
+  "blob": "27c96dc4517779e2cc279cdcbba6fc0282e26b22"
+ },
+ {
+  "repo": "HFUT-ML-2022-5-Group-5/Breast-Cancer-Classification",
+  "blob": "5c5470a32a9bc5883d4e11a81c61a96e05e94fbc"
+ },
+ {
+  "repo": "FawazBinSaleem/MediScan",
+  "blob": "e03087d266c0de0f6055e5557006a8c3af1e107b"
+ },
+ {
+  "repo": "TasRuhani/ResearchPOSTagging",
+  "blob": "ef8b1aace02a19da11a420db6f39cb0cc58a73a7"
+ },
+ {
+  "repo": "alabrar12/deteksi_berita_hoax-CCI_THE_HACK",
+  "blob": "cf09ebc7735d1aed1c48d1be97a8af901465e302"
+ },
+ {
+  "repo": "AnhBui1108/BERT-Fine-Tunning-For-Document-Classification",
+  "blob": "9575aa022924a322f9f038775063484617b960a2"
+ }
+]

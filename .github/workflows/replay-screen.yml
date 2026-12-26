@@ -1,0 +1,33 @@
+name: Screen unedited notebooks for distant displays
+on:
+  push:
+    branches: [validation/replay-originals-11]
+    paths: ['.github/workflows/replay-screen.yml', '.github/replay-originals/inventory/**', '.github/replay-originals/screen.py']
+permissions:
+  contents: read
+jobs:
+  screen:
+    if: github.repository == 'jabrailkhalil/deer-flow'
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        group: [prior0, set01, set02, set03, set04, set05, set06, set07, set08, set09, set10, set11, set12, set13, set14, set15, set16, set17, set18, set19, set20]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          sparse-checkout: |
+            .github/replay-originals
+            .github/replay-trace
+          persist-credentials: false
+      - name: Read pinned blobs and screen with the independent Python parser
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 -B .github/replay-originals/screen.py "${{ matrix.group }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: observed-${{ matrix.group }}
+          path: ${{ matrix.group }}-screen.json
+          if-no-files-found: error

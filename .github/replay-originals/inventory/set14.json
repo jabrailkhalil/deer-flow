@@ -1,0 +1,250 @@
+[
+ {
+  "repo": "anjanatiha/Pneumonia-Detection-from-Chest-X-Ray-Images-with-Deep-Learning",
+  "blob": "befd07d7815ebb3b09cdffc68fde76225e3c7a2a"
+ },
+ {
+  "repo": "epfl-ml4ed/ripple",
+  "blob": "9da102e7f3c5b8bbc69fef8ebd4945e9e4b3ad6f"
+ },
+ {
+  "repo": "DiploDatos/AprendizajeSupervisado",
+  "blob": "24fce2e0ac76e4356a0d8c79adfdfedbbd452701"
+ },
+ {
+  "repo": "epfl-ada/2020",
+  "blob": "752c911b7f19d2de7f19e079915ee2d43b730a93"
+ },
+ {
+  "repo": "ebrukultur/ms-thesis",
+  "blob": "4af92310ffcede4e89a60b49c3d36941e6395f9c"
+ },
+ {
+  "repo": "TeamSundar/TransDTI",
+  "blob": "ce85fd74a578e96c1b2114cb6acfde6d9f5a4987"
+ },
+ {
+  "repo": "vkola-lab/ncomms2025",
+  "blob": "cf4cdbfbaf803039f015554a826b51bc5490ec4b"
+ },
+ {
+  "repo": "Jack-cky/Bet-Simulator",
+  "blob": "d5797378c47cf27218f94becd539c0e87f58bf4b"
+ },
+ {
+  "repo": "ibtisamafzal/AI-ML-NETSOL",
+  "blob": "9442b6e0afd4d70d521f56bc1374b7bf756a6250"
+ },
+ {
+  "repo": "ugapanyuk/ml_course_2022",
+  "blob": "6df26fa307679726e0740e7d2bd2aa1e3e1460fa"
+ },
+ {
+  "repo": "cultural-ai/ConConCor",
+  "blob": "9c630035c3ecb9cd9afab562167272e5f8a337b8"
+ },
+ {
+  "repo": "scidatmath2020/ML_Py_25",
+  "blob": "14f19ef15aac1d76d39d74e537ef2f4bc30cd427"
+ },
+ {
+  "repo": "asaraiva08/DACO",
+  "blob": "e502af1648fb4d0357ff7dabf176726a797fe85c"
+ },
+ {
+  "repo": "ThelmaPana/plankton_classif_benchmark",
+  "blob": "8f9a01559f14e89ee24d9af7e83e6fd210f2167c"
+ },
+ {
+  "repo": "aws-samples/sample-phishing-detection-custom-slm",
+  "blob": "227585db38e6a5de1f683807956a49ccd679be4f"
+ },
+ {
+  "repo": "stepthom/869_course",
+  "blob": "505f26346aab0ff05caac9af66c7840e36b80aa8"
+ },
+ {
+  "repo": "DATDSG/qml-dna",
+  "blob": "d1fe359e7e425c83adc1e433e4bc12551206c334"
+ },
+ {
+  "repo": "ugapanyuk/ml_course_2020",
+  "blob": "cc047bcfbf7db15f0b6533fcf210c1c133a02094"
+ },
+ {
+  "repo": "rafacmasson/IntrusionDetectionML",
+  "blob": "6a3bd74e6def6ff9edc09c14492a94ddc60aa948"
+ },
+ {
+  "repo": "abelowska/dataPy",
+  "blob": "7d2d3ea9351c748d368de81a1ece8ecf7cf0f872"
+ },
+ {
+  "repo": "anushaihalapathirana/xai-t1d-ms-prediction-models",
+  "blob": "7515dc32a99d321e74a313a56a763b335bc9c053"
+ },
+ {
+  "repo": "lanamaltar/alzheimer-prediction",
+  "blob": "045da5682e55323123b83fea69e4bdc424ec7dd1"
+ },
+ {
+  "repo": "spAurora/AGRS_semantic_segmentation",
+  "blob": "5a92833b3ae22e2c42e0fdd70833f4d8d967ea5d"
+ },
+ {
+  "repo": "HospitalGroupTwente/NoShows",
+  "blob": "ee57e9ceee3913f69d614239c8d2d7ed114fe3e8"
+ },
+ {
+  "repo": "funway/nid-imbalance-study",
+  "blob": "9cd99fa1e96b861fc854617498661bb732868eb0"
+ },
+ {
+  "repo": "danushkv/hematologist_data_challenge",
+  "blob": "78f3a82c4014ba31b04bcf05a23a768290ff5061"
+ },
+ {
+  "repo": "aishakhan1814/v0-raksha-ai-homepage",
+  "blob": "be0f1925744d9531fc0ff722e5ec8a3538301ce9"
+ },
+ {
+  "repo": "sfu-cmpt340/fetal-health-classification",
+  "blob": "047d7f08824711920320fe15b9eeff5a83e87ef9"
+ },
+ {
+  "repo": "dmgirdyuk/spbu-dfs-ml101",
+  "blob": "8506ef95d9cffece49b256d4eae6b1fa85a6cab4"
+ },
+ {
+  "repo": "rstil2/cancer-alpha",
+  "blob": "b2eadbd90905171756b55411e1b26eee20e58140"
+ },
+ {
+  "repo": "Aderelyan/synthetic-nids-dataset-2026",
+  "blob": "a45875cded4689a2d2953a8d6f52e49ba8c61d36"
+ },
+ {
+  "repo": "AldityaPras/Hotel-Cancellation",
+  "blob": "49eaae80ce581cb73aad4798f50ec959565e737f"
+ },
+ {
+  "repo": "FrancoTastaca/ai-engineer-challenge-solved",
+  "blob": "a64b0d31c2383e43c4eab80ff9b65daeb9ed0d18"
+ },
+ {
+  "repo": "Vedangbarman/Bert-Sentiment-Classifier-TweetEval",
+  "blob": "e6ac49259ae15d5306a501f611069b12bb7f3d96"
+ },
+ {
+  "repo": "zzAdji/AImaging",
+  "blob": "296a6c542b4dff9580c97fb9b9c1a6bd559bf5eb"
+ },
+ {
+  "repo": "MattyMroz/ML",
+  "blob": "bec019d82e1887138058e45603692a00c8943e1a"
+ },
+ {
+  "repo": "Krish2786/equipment-failure-detection",
+  "blob": "fc539cf0d08fa2c8203f8f92c094db5bb224f5fa"
+ },
+ {
+  "repo": "mrknvk/GSWA_hackathon",
+  "blob": "91f28e4e99cf6626f168d15d933fa4fa96b0e46c"
+ },
+ {
+  "repo": "ugapanyuk/courses_current",
+  "blob": "29049b8beda9f1ca2ddee9d98d91920a46c17d47"
+ },
+ {
+  "repo": "chrissmatt25/streptococcus-pneumoniae-ml",
+  "blob": "e41f0be03b461968be2256eec2e21f39b1afd93e"
+ },
+ {
+  "repo": "rjaa2020/deep-learning-sp23",
+  "blob": "1a93a440192554c2542bad9437fb1859b5b62340"
+ },
+ {
+  "repo": "rvenkatesh99/Proteomics_Modeling",
+  "blob": "95c7cea5b74ebb9bf5835bb69c40d7446901a845"
+ },
+ {
+  "repo": "annikastiehl/srh-deep-learning",
+  "blob": "9385151bb1279c9743131bf11824a348a440bb25"
+ },
+ {
+  "repo": "BillyBrothers/credit-risk-modeling",
+  "blob": "1c3ae3375f6a809b49850f6016657f85666538cb"
+ },
+ {
+  "repo": "anuj-dangi/ldos-sdn-detection",
+  "blob": "95e1f86fe859491bf03d1f699166493acb496a4c"
+ },
+ {
+  "repo": "nauman-dot/Exoplanet-Hunter",
+  "blob": "a848aad40964cee63b890b558a27529f1867235f"
+ },
+ {
+  "repo": "su-jin1425/Exoplanet",
+  "blob": "0fce02cae087636ff6d24550b83026ea8758ee6a"
+ },
+ {
+  "repo": "MaxKappa/botornot",
+  "blob": "a94864a56c0c0159e408f38db4dd3ec52b402fc8"
+ },
+ {
+  "repo": "M1rwvn/customer-churn-prediction-analysis",
+  "blob": "1424c7ef34e0794228873f38cf15f70121498865"
+ },
+ {
+  "repo": "marrlab/scifAI",
+  "blob": "4f87ba15ad813dbb03e72c463acce07d6732f6fd"
+ },
+ {
+  "repo": "ERRahulchouhan/Complete-Machine-Learning-",
+  "blob": "240ae22e52a4c2f2bc1099b8dee742a4b58c31ff"
+ },
+ {
+  "repo": "vanTHkrab/COE64-335-Project-2025",
+  "blob": "b3456c18d9d3ee26e77727523dd61fca2d9bbec4"
+ },
+ {
+  "repo": "m07amed25/pdf-malware-detection",
+  "blob": "c6adc4bfdd1223a4f7195d2408fe200411b55267"
+ },
+ {
+  "repo": "Airzh1124/afml",
+  "blob": "6a2f131e54b43f170bf6af04568031838a5fe077"
+ },
+ {
+  "repo": "mawuko00/PathFMB",
+  "blob": "ce176b080e6df11c3918a9cdd06be6b5af2a8171"
+ },
+ {
+  "repo": "sajadamouei/classification-metabolomics",
+  "blob": "b1fea30bbf71d1e4562601f6aa3fc6e7e705be9b"
+ },
+ {
+  "repo": "ugapanyuk/ml_course",
+  "blob": "625855e1b765983cf9b2c302ff6ed203748a01a9"
+ },
+ {
+  "repo": "jayanth140905/ML-End-Sem-Sleep-Awake-Classification-",
+  "blob": "d9a359f86d56ccc119edfd814915774b66d2a6c9"
+ },
+ {
+  "repo": "kkuichi/yp127wg",
+  "blob": "9cebcd17de66bd3110d693c5482250102790b558"
+ },
+ {
+  "repo": "laxmipriya-345/Multiclass-Neurodiversent-Disease-Classification",
+  "blob": "2c0273f97220e1f51a5a55b0446fe154d738db92"
+ },
+ {
+  "repo": "pramindu123/amazon-reviews-sentiment-analysis-ml-pipeline",
+  "blob": "d848f8cc6a4295106c1f1c88c59e4874c0038e0a"
+ },
+ {
+  "repo": "prayas99/SkDist-Tutorial",
+  "blob": "9a916f6c6fafd581762fa8296ecc42f582d7f702"
+ }
+]

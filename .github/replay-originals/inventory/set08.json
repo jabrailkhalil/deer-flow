@@ -1,0 +1,298 @@
+[
+ {
+  "repo": "karolzak/support-tickets-classification",
+  "blob": "be8489cdf2fc0b43bb8958e720fb8e42375a2f2f"
+ },
+ {
+  "repo": "hokekiyoo/advent-calendar-2017",
+  "blob": "09bb50124554655c3fc1dae9f9a4bee5f50ea6a5"
+ },
+ {
+  "repo": "mGalarnyk/DSE220_Machine_Learning",
+  "blob": "d23e6edb7682f371cc992156d530b7fadd447729"
+ },
+ {
+  "repo": "AmirAli5/100DaysOfMLCode",
+  "blob": "1ac9b9b23bf90956481571430783598076aa801c"
+ },
+ {
+  "repo": "Goodsea/heysaw",
+  "blob": "fd43a04dc98cc7df002f50030a98412f4f857fa0"
+ },
+ {
+  "repo": "MarcCoru/MTLCC",
+  "blob": "438563a2d8d186c1f78053a9c27499e635b79648"
+ },
+ {
+  "repo": "gmonce/datascience",
+  "blob": "2142da146279aacc117166318b54df60840048a0"
+ },
+ {
+  "repo": "reddyvarinaresh/Data-Science-Machine-Learning",
+  "blob": "e68ac62bddc5fdef657ed0d1e1464bc1a9fa6410"
+ },
+ {
+  "repo": "cambridgecoding/machinelearningintro",
+  "blob": "8d143909f15aa4e6c8c75428aff2b81e8fed3c25"
+ },
+ {
+  "repo": "Ashraf0001/Machine-Learning",
+  "blob": "b9655aa48fbddefa67da0dd1e5c873b66d97ddcd"
+ },
+ {
+  "repo": "Chandni97/PhishDetect",
+  "blob": "7902d0ac4fa70f4836a1b87e86623aca34d514f8"
+ },
+ {
+  "repo": "mohak1/Detection-and-Classification-of-Distributed-DoS-Attacks-using-Machine-Learning",
+  "blob": "802b983de74b0c30db7216cffd8f5e4795e6cdb3"
+ },
+ {
+  "repo": "KasonW-ks/Music-genre-classification-with-different-CNNs",
+  "blob": "80b457f989a8793b404a548f2054b1deb7695c18"
+ },
+ {
+  "repo": "razuswe/PrimaIndianDiabetesprediction",
+  "blob": "efcef09d12e1daa7a3c389b66421d9dd3d2e71c5"
+ },
+ {
+  "repo": "ds-modules/ecc-cs9",
+  "blob": "52525ed98b54056291bb9a53a813f6cb76e8cd63"
+ },
+ {
+  "repo": "parthpatwa/covid19-fake-news-detection",
+  "blob": "b0361ae83dfff25cc79d193ce6a7f14c90ae8ed8"
+ },
+ {
+  "repo": "piyushghai/Yelp-Dataset-Analysis",
+  "blob": "7524f2bd783bf6b434076cc54f6deaaad6d3727a"
+ },
+ {
+  "repo": "smspamresearch/spstudy",
+  "blob": "135ef9421458c7b172bef5d9f4cf64f5c65b1dd6"
+ },
+ {
+  "repo": "pratyay-banerjee/KnowledgeExtractionOBQA",
+  "blob": "e979c9a26a39c077d325134bc9a2cd91735ead72"
+ },
+ {
+  "repo": "EFavDB/svm-classification",
+  "blob": "6cdcdeef4a0423d40265f9ecda71d5bbbdcf1199"
+ },
+ {
+  "repo": "devanshtandon/RBC-Classification-ConvNet",
+  "blob": "d378d94aceb88a1f10bf2907f22c38f3b43a086a"
+ },
+ {
+  "repo": "dwdwjtwcz/ids2017-anomaly-detection",
+  "blob": "7217557fad644797563a72aea1a219ba7c622ce9"
+ },
+ {
+  "repo": "Linwei94/comp531826s1",
+  "blob": "d38eb46c33da5007368dc4d420cb2ef100503f56"
+ },
+ {
+  "repo": "cftang0827/face_gender",
+  "blob": "e0b81ee62ec7c8aa6d70129bf316433f0dcd2359"
+ },
+ {
+  "repo": "vishurudratrainer/notebooks",
+  "blob": "7176914f1218c54fc9e8bf6ed1968d1f780d89d0"
+ },
+ {
+  "repo": "liu-nlp/text-mining-labs",
+  "blob": "389bed7575ae027af37cc2bd1f961253ad11ffde"
+ },
+ {
+  "repo": "Yuexiao-Fan/Learning-Hub",
+  "blob": "82cc4489464b22dba9d5fdfd975fde8b5b39985b"
+ },
+ {
+  "repo": "irfani/Jenis-Kelamin",
+  "blob": "1ffeae386f2cfd272534237bddd3e795e9df9af2"
+ },
+ {
+  "repo": "yohyohwang/covid19_text_classification",
+  "blob": "af60fb47be05766bb84bd5bbcf24dc7830c671d5"
+ },
+ {
+  "repo": "dmrd/hackclass-sklearn",
+  "blob": "ed31e0f090791c4400ed44bb8e8c700954a7b4e2"
+ },
+ {
+  "repo": "bbrighttaer/data_science_nbs",
+  "blob": "b6a743bee3a60a7dfe330de41b945cfc48af88bf"
+ },
+ {
+  "repo": "sairbarbaros/Cancer-Cell-Classifier-High-Acc",
+  "blob": "d1db40c5cdb407850785e32e0d40822a68fb0b0c"
+ },
+ {
+  "repo": "ayushbaid/cloudy-cycle-gans",
+  "blob": "fd7208efe64ff07beaf4c9581a182a84b832540a"
+ },
+ {
+  "repo": "agnimish/PhotoMath",
+  "blob": "42130816bbbaff1c6e9aad489d9208f57088d153"
+ },
+ {
+  "repo": "hermeschen1116/ncu-course",
+  "blob": "f95f1cab0b3a4fd50251ef545cbf1f5c85f41de3"
+ },
+ {
+  "repo": "rtriangle/Netology-python-for-data-analysis",
+  "blob": "23c9372708cb45efa9cf97e9e6192e3d3cae180e"
+ },
+ {
+  "repo": "rakeshchada/yelp-review-rating-prediction",
+  "blob": "fc8c0015f9c6f51ed0120e5ef176eec586c21832"
+ },
+ {
+  "repo": "mpgartland/Pred_Models_git",
+  "blob": "f8fabf9c90bce27187ad9be9bf47b884e8877e92"
+ },
+ {
+  "repo": "vinayakumarr/AIC-2018",
+  "blob": "c08fd8c29ce0e0988c03edbab73c160280684daf"
+ },
+ {
+  "repo": "charans2702/Placement_Prediction_Using_Machine-Learning",
+  "blob": "b647222b15d981985abae523b6cf05f27b491ea4"
+ },
+ {
+  "repo": "joelc0193/sports_betting",
+  "blob": "5c741d353ee515b70ab965b813044fd1b4c123b7"
+ },
+ {
+  "repo": "vitorsorpile/TCC",
+  "blob": "b4360332b7770a4cef03d6153555eb3ec7a78ad5"
+ },
+ {
+  "repo": "mon95/explainable-content-moderation",
+  "blob": "4355bce91e5eb6cafc487d1868cc7a553bd5b3a8"
+ },
+ {
+  "repo": "Shankars57/DATAWAREHOUSE",
+  "blob": "5ee067bfa4c4f4c9ea5544c4f15a56eb13c70a28"
+ },
+ {
+  "repo": "ReetomGangopadhyay/RiskFactors_TB",
+  "blob": "7da21775b5982528fef9747403db7acf8fd35922"
+ },
+ {
+  "repo": "chaithreddy/Python_list",
+  "blob": "50dfbc932d78388b03c5c5f03fdc17e0212c98c1"
+ },
+ {
+  "repo": "MichalKarol/Kurs-Podstawy-AI",
+  "blob": "e54c0ac88782067d7742de8ff525416b9b82f28d"
+ },
+ {
+  "repo": "pavanvpatil/openSMILE-Expiremental-setup",
+  "blob": "92e29080994cc75a960c199dc3dcddd7c3213b3d"
+ },
+ {
+  "repo": "keerthy97/Accident_Injury_severity_prediction",
+  "blob": "4622573d0df99694e6ad083cba9a8ce84d6ce817"
+ },
+ {
+  "repo": "LudovicaCi/SentimentAnalysis",
+  "blob": "b4dbcf7d06c34107982810d922df64e5c80c567a"
+ },
+ {
+  "repo": "faiqali1/Suicidal-Text-Analysis",
+  "blob": "11f75e2910bf0a0b225663e5046e003241eb10f5"
+ },
+ {
+  "repo": "surrey-nlp/NLP-2024",
+  "blob": "63ec018e247fb438edb4f2aed0d80cc61bf72382"
+ },
+ {
+  "repo": "farhantandia/Tricks-for-Handling-Imbalanced-Dataset-Image-Classification",
+  "blob": "32779b802961aa869547151122518356f97d282b"
+ },
+ {
+  "repo": "tomyitav/datahack-2018-challenge",
+  "blob": "15a9cc80840eef2e8148c2257037930cd5a8081a"
+ },
+ {
+  "repo": "JG-geek/046_JayGorakhiya",
+  "blob": "fd3859d9227ceaf655aa2f6628a6af1b92571673"
+ },
+ {
+  "repo": "b1060t/Levodopa_Parkinson_MRI",
+  "blob": "5d00ddae483ab06e05d728cd6ea6edc5d183a88f"
+ },
+ {
+  "repo": "OmkarMehta/Classification-on-textual-data",
+  "blob": "44d0bae002ee00ce9d9ae93a5e01d2ad3b4ce2e6"
+ },
+ {
+  "repo": "yashyaks/ML-playground",
+  "blob": "988807385303638717eb171e6d2110a6b7062cae"
+ },
+ {
+  "repo": "rashmi-ar/VREED-Emotion-detection",
+  "blob": "c16b9b5e3a2720e3bf567c6ec0eb5865cf9677a6"
+ },
+ {
+  "repo": "adesam146/nlpcw",
+  "blob": "00a2ed418ea4d8c98d923dea119e3423ac208c91"
+ },
+ {
+  "repo": "stxupengyu/imbalanced-classification",
+  "blob": "40e63267d1ae90df017b3d6c8de1a875675a7772"
+ },
+ {
+  "repo": "chinggg/20Wi-DAIC",
+  "blob": "caa9eda814b83be65b43beb434282989ca41f234"
+ },
+ {
+  "repo": "PraveenThev/open-source-x",
+  "blob": "7e10f26205add25d9bc1efd9c77ce7057cad36ee"
+ },
+ {
+  "repo": "codeworks-data/mvp-dpe",
+  "blob": "d44983c1d0af0b08dc324af1241198d9055028aa"
+ },
+ {
+  "repo": "gedoyamusa/F21DL",
+  "blob": "fac752c4f92d39412855a0423dabc96bf36f5e47"
+ },
+ {
+  "repo": "ravi2320/LP3",
+  "blob": "f0cc2b35512f4832af37712931438c0b57a2c52e"
+ },
+ {
+  "repo": "richardyang/AI-blue-book",
+  "blob": "9a52ed61caaa24a89dd355278cacd8f9c0d2274a"
+ },
+ {
+  "repo": "learn-co-curriculum/ensemble-tree-methods-lab",
+  "blob": "726bfa671ceabd49cbeaae7c4995f31b96c4ac36"
+ },
+ {
+  "repo": "zhangzhao156/CNN-for-HAR-on-WISDM-Dataset",
+  "blob": "e3b450380e0d18eb5f44ee95a5e4488cab48523d"
+ },
+ {
+  "repo": "alphabeta2206/Mal_URL",
+  "blob": "c89da7509fc687f54b70fce6060af6165ee441eb"
+ },
+ {
+  "repo": "jsanchezperez/electricity_invoice_extraction",
+  "blob": "5db8d8fffeacd99d43d3872727521854d3dc289a"
+ },
+ {
+  "repo": "jamesliu/wine_prediction_lr_dnn_rf_xgb",
+  "blob": "bd8ce2b43fe339769431004b99b05b7b2838e1b8"
+ },
+ {
+  "repo": "pedrodiamel/pytorch-classification",
+  "blob": "505d87a8957ef91c4762d2b88824261ea2e33856"
+ },
+ {
+  "repo": "arturochian/quant-text-fall-2014",
+  "blob": "2bf7eeedbe111fe4453e19b7b6c22ab75be3a973"
+ }
+]

@@ -1,0 +1,302 @@
+[
+ {
+  "repo": "nevermind78/Ml_DL",
+  "blob": "3c75613874edf28b22c1a5f808959c36a5cff94e"
+ },
+ {
+  "repo": "fouazkhechine/tPdm",
+  "blob": "e97dd983cc8df77886e367190e9927c8aae0c654"
+ },
+ {
+  "repo": "Mariame-Qr/fake-news",
+  "blob": "e2c607c6a26aeb51a7bd627e5e1197a4f5ff31b0"
+ },
+ {
+  "repo": "Raph3141/tp-supervise",
+  "blob": "b510d1b3b07c262643d7842a2e4f0a97af68b04b"
+ },
+ {
+  "repo": "andrewlxm/ds-class",
+  "blob": "c354a520831651fff83cb7124661348ed2ce9011"
+ },
+ {
+  "repo": "catalinacatalinacatalina/Machine-Learning-Titanic-Survival-Predictor",
+  "blob": "4e816f495cd7ed51be491828376fa60b96656a65"
+ },
+ {
+  "repo": "JonahY/AE_NN_Cls",
+  "blob": "de684111b620fd2a7034352bf21ee83ec929dcdf"
+ },
+ {
+  "repo": "gmum/ml2017",
+  "blob": "581c0a646661f847973bf022ba29f5f5bcdf76c2"
+ },
+ {
+  "repo": "chouaibKr0/TP_ANN",
+  "blob": "601ae618415a1769ec6e7e102766a274c40288b9"
+ },
+ {
+  "repo": "LuisGHM/fall-detection-ml",
+  "blob": "020cb9bc479f6c91f9d8281e8181c526aaf9f40c"
+ },
+ {
+  "repo": "SuchiBhargav/AI_Journey",
+  "blob": "6b2853e45f520b49fb552e7a5bdb4e0573d8b4f7"
+ },
+ {
+  "repo": "szbela87/ml_22_elteik",
+  "blob": "5fbe3d1340d239b7b465697b66f796a7246a9c2a"
+ },
+ {
+  "repo": "Sankhadip-007/Detecttion-of-Parkinson-s-Disease-using-machine-learning-and-deep-learning",
+  "blob": "3a0f243bc033fb51e22b1e2d6979388efc4b2c4f"
+ },
+ {
+  "repo": "lbasyal/AAI695_Applied_ML",
+  "blob": "557b4337b9af8eda544dc2c1f05a2abffcba3ccb"
+ },
+ {
+  "repo": "shraddha-sanil/diabetic-retinopathy-detection-methodological-framework",
+  "blob": "01b56a65bd504112f623d63750249b76e48f2542"
+ },
+ {
+  "repo": "Rachel-XMR/Railway-Journey-Refund-Prediction-System",
+  "blob": "db532ce26244b3d8c9135d6115f097a42c6f128c"
+ },
+ {
+  "repo": "Rakshitkumar1/Binary",
+  "blob": "66d6c6ae89c30a372b53cb8177db70b64cf2a225"
+ },
+ {
+  "repo": "BahaarKhln/Explainable-Fake-News-Detection",
+  "blob": "497043963c3c3a8eb1ba01b7fa76ea4b28bd65bc"
+ },
+ {
+  "repo": "rickiepark/machine-learning-with-python-cookbook",
+  "blob": "9948f4092b5ff0c5658bb0e31d0f45941e3c4e2e"
+ },
+ {
+  "repo": "jzxx26/rl",
+  "blob": "b92428f4f9c38ab771a27979e1052b3a52826f01"
+ },
+ {
+  "repo": "JoaoMonteiro999/Air-Pollution-Health-Impact-Analysis",
+  "blob": "3b6dfcc88e8d5c975cbf9b4fdb752600d88e77a9"
+ },
+ {
+  "repo": "KingsleyHantian/2025AAE722_Kingsley-Ye",
+  "blob": "c6e804b524bb1fcf3941f24a493cedf241e7569c"
+ },
+ {
+  "repo": "tejwhatsnew/DSBDAL",
+  "blob": "321294c555efbd7c47978b9b1164c0967010be63"
+ },
+ {
+  "repo": "amanpreet60/spotify-churn-prediction",
+  "blob": "8f9e52071f3544328c2f4de066131d8188ae5925"
+ },
+ {
+  "repo": "Sri-Tulasi/VIT_Morning_Slot",
+  "blob": "b2c0bc1fdb67761d3dea3c743d0c83ea8fef7d0f"
+ },
+ {
+  "repo": "Aritra0124/Testig_Sayan",
+  "blob": "2d833356aada291235c36c1b80aa30ec04da5e84"
+ },
+ {
+  "repo": "roccas28/CIND-820",
+  "blob": "f8ee034ba37b853f206d878b9d6ead91ba065136"
+ },
+ {
+  "repo": "lish0918/Severe-Convector-Weather",
+  "blob": "847abca4611d316d3fa47a5b32edc1bc12b9cc7f"
+ },
+ {
+  "repo": "MaximoRdz/NLP-MENTALRISK-IBERLEF-2025",
+  "blob": "0887fdbd1eeda96c310e7176e681338f4a2f7e6e"
+ },
+ {
+  "repo": "miraleung/prose_kaleidoscopes",
+  "blob": "d1aeab81353ac305f4b43a6ea54d94ab3109e021"
+ },
+ {
+  "repo": "Akito72/Skin-cancer-multiclass",
+  "blob": "9bc64d8145a1cb45cf868a08ec81feee410db58b"
+ },
+ {
+  "repo": "juiiee8487/ALML",
+  "blob": "1cb4d50d2239ce974270f887bd38bd878d2853ba"
+ },
+ {
+  "repo": "Marreco202/smishing-model",
+  "blob": "9470ad25b611ca1d7b6e8b401eb78fb09879d2aa"
+ },
+ {
+  "repo": "nicocalu/MLTP",
+  "blob": "94721fee21df6e8f5dc95f90c173d535d4072582"
+ },
+ {
+  "repo": "Midhil-6473/Fraud-Detection",
+  "blob": "6e5785b5f6d33d3f80db89dfa03cf3fb109392a4"
+ },
+ {
+  "repo": "InsomniacScribbler/DSBDA-Practice",
+  "blob": "c714c64f3211d4cd107888412e996335b61596c4"
+ },
+ {
+  "repo": "sriram2403/global-market-food-prices",
+  "blob": "8fc5094b55bcdbf98147e3b83f39869240ac4364"
+ },
+ {
+  "repo": "4lxh/KNN",
+  "blob": "d95f5caa519748628360134fdfe6e561945d2506"
+ },
+ {
+  "repo": "galiperbas/HIDS-XGBoost-SHAP-SLM",
+  "blob": "b1994617685e2794937b32c72d0ac00871155173"
+ },
+ {
+  "repo": "Isaac5886/Data-science-Dissertation",
+  "blob": "ffb845158a48edf70a1710f8a283d2f74acc95db"
+ },
+ {
+  "repo": "ritika8803/pcos_prediction",
+  "blob": "7a21f06876e069111f6ea90978da3dbceadcc95d"
+ },
+ {
+  "repo": "DanteAgarwal/meta_heuristics_optimzation_algorithm",
+  "blob": "94618226b080a04cdd78dd285fbbf950860d6908"
+ },
+ {
+  "repo": "AndreaPerera/CISC499",
+  "blob": "38e39fc356c7d629773f46ea6826d91fb49c6b49"
+ },
+ {
+  "repo": "RDK7159357/ML-",
+  "blob": "538a32ace332a4ecbefd1238e0fb4067dc1f9f39"
+ },
+ {
+  "repo": "TheTrueSquirrel/thesis_spring_2023",
+  "blob": "b41a8fba173c34a7362fd336b2a2e65e68aa28ed"
+ },
+ {
+  "repo": "kyorin-phys/MLIntro2026",
+  "blob": "943a9f7a02ed611a0d94ef618c9977a908ade3d6"
+ },
+ {
+  "repo": "hasnainkhan8532/NLTK_IMDB",
+  "blob": "59be70c58a716e8caff325c8577a24c4613bc646"
+ },
+ {
+  "repo": "Natasha617/-advanced-machine-learning",
+  "blob": "bdbd04725ece00b94dc31eba12506a556bc2ad2c"
+ },
+ {
+  "repo": "sohammanjare560-lab/LP3",
+  "blob": "a6b6bf309d014dfbaa4b60cc3354df30371e99b8"
+ },
+ {
+  "repo": "amogh9792/livesensor",
+  "blob": "964aa67239c6d264b07d1366a822ae0dcdd3ab6a"
+ },
+ {
+  "repo": "msiam71/ML_lab_task",
+  "blob": "3931acbbbcfc4395bc90eda84727347967f249bb"
+ },
+ {
+  "repo": "VanshdeepSi/Delivery-Predictor",
+  "blob": "424705a102deb27c3772fd3bcb8bb81f3fcc344e"
+ },
+ {
+  "repo": "devanshgupta08/ml",
+  "blob": "f8a496ffd2aaa4831a0d47a7e47468c73c64f05f"
+ },
+ {
+  "repo": "palurujaswanth/GNSS-LOS-NLOS-Classification-Model",
+  "blob": "5217b7e93a1c9e14417ab3fc5b76d3dc91e1001b"
+ },
+ {
+  "repo": "Pew-Shah/310256-DSBDAL",
+  "blob": "e905555f206348d3ba949d716b8fc4cfe0ac9044"
+ },
+ {
+  "repo": "pheb2014939/App_VT",
+  "blob": "1f9365ef6d104f057cba39759a03d23873e9c8d5"
+ },
+ {
+  "repo": "Das00130/Anti-Money-Laundering-using-Keras",
+  "blob": "94a22b18aad21abfacddbb146955a93414808cfd"
+ },
+ {
+  "repo": "rooh23git/fake-profile-detector-final-year-project",
+  "blob": "f4c37b632b3a451e09f0e6a5a0b2c441991f79f5"
+ },
+ {
+  "repo": "VedantDhamale/Data_Science_Practical_SPPU",
+  "blob": "289963abb670634275c38e2f562e6692ab86e5a9"
+ },
+ {
+  "repo": "abstract-inf/diabetes-prediction",
+  "blob": "8789746688b2adb0bf8eaa7599e4a002960d81f5"
+ },
+ {
+  "repo": "E11Sam8l/quick",
+  "blob": "97e2157b4e406f9241f3a8f51d4af644ab353e78"
+ },
+ {
+  "repo": "Rushigayake03/TE-SEM6-DSBDA-LAB-OUTPUTS",
+  "blob": "bff201650ea051846181b7893011de30fb98bca9"
+ },
+ {
+  "repo": "kosesena/KNN",
+  "blob": "4a3fd2c85e1965f42def0dd24370d2873f1b59dc"
+ },
+ {
+  "repo": "msahamed/lending_loan_prediction",
+  "blob": "920c5b5dfe2d1bdbf85fb5a7fef1acbb0bff7f54"
+ },
+ {
+  "repo": "hatim-koubri/ML",
+  "blob": "afedbb61b251e68a5e01bfa6a58923fb4d7b3a07"
+ },
+ {
+  "repo": "Shellyyy2003/CS178",
+  "blob": "297fdbf719bdd4fed657ac65d5b5cfdf12246bd3"
+ },
+ {
+  "repo": "ToniBirat7/ML_Flow_End_To_End_ML",
+  "blob": "05ea71b0166f6dfdf54f988db8fddaab955d971f"
+ },
+ {
+  "repo": "millengustavo/epileptic-seizure-recognition",
+  "blob": "384fd9d18e5502679db6821d7f907408d7fd29d9"
+ },
+ {
+  "repo": "lauravoicu/fake_news",
+  "blob": "3d717cc10dc5db428230a16143efaf66315a9197"
+ },
+ {
+  "repo": "kaopanboonyuen/RainNet-ML",
+  "blob": "a83fe213242f9cc11a29a7d66ba2b8381110969a"
+ },
+ {
+  "repo": "deantaylormax/Project4-Team3",
+  "blob": "4714d9fb97036bae25e0049cd964c8f655be3564"
+ },
+ {
+  "repo": "Anushka1973/Machine-Learning-Algorithms-And-Projects",
+  "blob": "5156eeb8ef84bbf3138812e48024a6363758ad59"
+ },
+ {
+  "repo": "BadavathSikindar12/Malicious-URL-Detection",
+  "blob": "c2bcfa21d4ee1ac33ac749c6acf4c478aae388db"
+ },
+ {
+  "repo": "CodeGod27/BE-LP3",
+  "blob": "5bb6a7e11c5724dffc2650b997cd6a642ba6e2e8"
+ },
+ {
+  "repo": "kkuichi/lz845cq",
+  "blob": "7242838e85494a103c91430de5847248450a22b9"
+ }
+]

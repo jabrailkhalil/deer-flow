@@ -1,0 +1,142 @@
+[
+ {
+  "repo": "nsadawi/Imbalanced-Classification",
+  "blob": "69929d18d0e2daf652c7b6bec3d3409e0cdb454a"
+ },
+ {
+  "repo": "ChandraLingam/AmazonSageMakerCourse",
+  "blob": "5638dd9a655f19816abbaa0d25cf9af9b4811a1d"
+ },
+ {
+  "repo": "statmike/gcp-mlops",
+  "blob": "b9816f42da9c57d26e63dfe3a971eedcff511d10"
+ },
+ {
+  "repo": "DustinAlandzes/machine-learning-with-python-cookbook-notes",
+  "blob": "85515fceaf7e2f3eca921a5ac4bb93c96bfa903a"
+ },
+ {
+  "repo": "harshitkgupta/Fake-Profile-Detection-using-ML",
+  "blob": "60fa7c1dc856f5efcb1ca792d5c6bf176c6aba3c"
+ },
+ {
+  "repo": "empa-scientific-it/python-tutorial",
+  "blob": "8ba18a0f7cf4657fe6d345ccb2e4118bbbbaf574"
+ },
+ {
+  "repo": "ozlerhakan/datacamp",
+  "blob": "7cc079a5c0da8dc940f0123ad8106191adcf8f72"
+ },
+ {
+  "repo": "adasegroup/ML2020_seminars",
+  "blob": "0ecadd3a4f76b32b2ffe29024b9541a570113831"
+ },
+ {
+  "repo": "Melbourne-BMDS/mimic34md2020_materials",
+  "blob": "7c0c60e2150b191e70ec9e3f2039b5d11477eeee"
+ },
+ {
+  "repo": "id-Nick010/scamba-app-transformer-model-trainer",
+  "blob": "d324b3134a04255afe20f1e56652900406f8d409"
+ },
+ {
+  "repo": "nirajvermafcb/Data-Science-with-python",
+  "blob": "420989a071cf1ed253300668a3039b334bdbf5a8"
+ },
+ {
+  "repo": "adasegroup/ML2021_seminars",
+  "blob": "9618ce52dfe6976a2e6bd7f9292ef0a8cc922a11"
+ },
+ {
+  "repo": "yeounoh/slicefinder",
+  "blob": "30d33b9ad1af629bd09db565207359666431823f"
+ },
+ {
+  "repo": "adasegroup/ML2022_seminars",
+  "blob": "b82e4f65c2dfcd123096aef2e42eb754c8e502a1"
+ },
+ {
+  "repo": "chrisluedtke/data-science-journal",
+  "blob": "af1ba4082eb29f14a5a9e2d08979f9e3a07d1d40"
+ },
+ {
+  "repo": "adgirish/kaggleScape",
+  "blob": "55a188678411c687acd9c3b9dd5301199eee813a"
+ },
+ {
+  "repo": "adasegroup/ML2024_seminars",
+  "blob": "45dde9bd06cf55364f608dbac8098d0b145e9a42"
+ },
+ {
+  "repo": "klausdorer/2019SummerSchool",
+  "blob": "a2e36dc3f0164fd8b685322b095c61abe1bc9285"
+ },
+ {
+  "repo": "StephenBo-China/recommendation_system_sort_model",
+  "blob": "880f31918631558023f9abf3ef84569fcbd16cc7"
+ },
+ {
+  "repo": "adasegroup/ML2023_seminars",
+  "blob": "401c959b1f26d4051bb01fa3642d9afa168812b5"
+ },
+ {
+  "repo": "autul2017831021/Thesis-450",
+  "blob": "d5dde99573318937a73e87c6665f4d082c97627e"
+ },
+ {
+  "repo": "Phantom-fs/Rock-Type-Classification",
+  "blob": "3725c9d35301a02dfa7541483b12102390c378fb"
+ },
+ {
+  "repo": "YanSym/Data-Science-Projects",
+  "blob": "a994ec86e53a941413ff437cbf9bb61d6beb92c9"
+ },
+ {
+  "repo": "shubhabrataroy/Thinkful",
+  "blob": "0281b7defc6f0e399fe98d10e741255d6fc2f391"
+ },
+ {
+  "repo": "viratk7/trading-model",
+  "blob": "cc5ad9fb6c5978f04b30ea380c5da895470e12a1"
+ },
+ {
+  "repo": "BeleRicks11/Instagram_Fake_Account_Detection",
+  "blob": "c8526ffd397ff81be789851f7bb72f47a269ed3f"
+ },
+ {
+  "repo": "piyush-pracai/Amazon-Food-Review",
+  "blob": "1ad7d5252b9e803393ff2ef1ed01edbcf57b3666"
+ },
+ {
+  "repo": "aiskunks/Skunks_Skool",
+  "blob": "2a88df1ebc613ace1fa55344946e8a50c46c3428"
+ },
+ {
+  "repo": "0xDVC/federated-blockchain",
+  "blob": "8bd3b3b9898b3145bbd099071acc6b039485bef2"
+ },
+ {
+  "repo": "sambitmishra0628/siRNA_activity_prediction",
+  "blob": "b81dc118bb4a28b3381d016eb8c38cf5fb2498ff"
+ },
+ {
+  "repo": "commit-live-students/Bootcamp_Problem_Statement",
+  "blob": "6ca02fe4476aafb7de1be0a4f80d1d349ffbc19c"
+ },
+ {
+  "repo": "KagErou710/ML_project",
+  "blob": "324c954133c1c6ad016ab3ca3c5a336ad4f7c58d"
+ },
+ {
+  "repo": "Aditya-Valand/Fake-Instagram_account-Detection_HTM",
+  "blob": "ba9aeaa2fa8d6f2d406f323ffa61a2f2569338f9"
+ },
+ {
+  "repo": "Architectshwet/Amazon-Fine-Food-Reviews",
+  "blob": "84b9df009ee09f841c2ca2fc1a7c3904c600b499"
+ },
+ {
+  "repo": "learn-co-students/dc_ds_04_22_19",
+  "blob": "b435157ea01a634c92d6fb9c7b9572be40f23945"
+ }
+]

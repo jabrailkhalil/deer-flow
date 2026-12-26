@@ -1,0 +1,266 @@
+[
+ {
+  "repo": "jcchouinard/python-youtube-tutorials",
+  "blob": "9bd21b93517e1fc08af7c9e1be0f15bc12e1c1f6"
+ },
+ {
+  "repo": "prasertcbs/scikitlearn_tutorial",
+  "blob": "bb95f14d6d1e150b3432e0fd052f2125c51a1a1d"
+ },
+ {
+  "repo": "demidovakatya/mashinnoye-obucheniye",
+  "blob": "6e6f21baaa294dff373755c920cf0127dcdeba5b"
+ },
+ {
+  "repo": "zhangzhiqiangccm/NLP-project",
+  "blob": "a5187e6a918fe54561c59b4697b9e34ffc6e157a"
+ },
+ {
+  "repo": "mfenner1/mlwpy_code",
+  "blob": "1836d3bd3e51be1e88baf1983fc472c1a164d9d4"
+ },
+ {
+  "repo": "knathanieltucker/bit-of-data-science-and-scikit-learn",
+  "blob": "9c08092c8dc82cee542d51a71a9ad5f4a741c0bb"
+ },
+ {
+  "repo": "gavstrik/Paper_canteen_dilemma",
+  "blob": "4ee64012f98453303fec2fdfea4c6dbf2795bde3"
+ },
+ {
+  "repo": "zhang-hongpo/SGM-CNN",
+  "blob": "bf8fe55aeadc7b88154c94e94daf201e42752dcb"
+ },
+ {
+  "repo": "PokpongPN/Python-projects",
+  "blob": "1ed90d62715dfda9fff76653e7919f9b225c5779"
+ },
+ {
+  "repo": "lockdoor/piscine_data_science",
+  "blob": "cba41640598717dc8242ad6a7af3b384867e3048"
+ },
+ {
+  "repo": "Xaypanya/Machine-Learning",
+  "blob": "aaf3c53dda997fb8b1e87ebdf41063342fa10b1b"
+ },
+ {
+  "repo": "utd-ai/Data_Mining_in_Action_2018_Spring",
+  "blob": "d54996ffb5a0e21d65bcde268cdbff1f2c97212c"
+ },
+ {
+  "repo": "adnandeakin/SIT719_Improved",
+  "blob": "ea97f8a21caf4a4447bbbf97d8f93872ad3e6a4a"
+ },
+ {
+  "repo": "rugantio/MachineLearningCourse",
+  "blob": "4734312436b77caf26425ae7805a011a38ffcbd4"
+ },
+ {
+  "repo": "Applied-Language-Technology/notebooks",
+  "blob": "ecc23897eb2062d1715735da051476d9c8d4801f"
+ },
+ {
+  "repo": "aws-samples/sagemaker-end-to-end-workshop",
+  "blob": "e457350f9f4ec49b508a37ca3d1dfbcb9805186e"
+ },
+ {
+  "repo": "abulbasar/machine-learning",
+  "blob": "9d98d82864e540dc90a0cdeda60c12e2bcaaf09f"
+ },
+ {
+  "repo": "SalvatoreRa/tutorial",
+  "blob": "06512576ffd6da6551339afaec9f839c958162d4"
+ },
+ {
+  "repo": "ICL-ml4csec/VulBERTa",
+  "blob": "0bf11e471f69b63af83526d1d9969f15c05118b7"
+ },
+ {
+  "repo": "raman-noodles/raman-spectra-decomp-analysis",
+  "blob": "6ad6bb0ebb2d047fae03bdecc061ffd13c4d71a5"
+ },
+ {
+  "repo": "davidrpugh/machine-learning-for-tabular-data",
+  "blob": "3a95c1b2c5a4bf62539641d30c8933667f174004"
+ },
+ {
+  "repo": "Coursera-machine-learning-data-analysis/course-materials",
+  "blob": "54b8c3c91c140e4cebdbe1896959534531287af3"
+ },
+ {
+  "repo": "CertifaiAI/data-science-fundamentals",
+  "blob": "2fa65ce0efbb6739149c04783ea533d8b51c9c4a"
+ },
+ {
+  "repo": "ritikahub/Leaf-Image-Classification",
+  "blob": "7599bd280982218f503dd34704ce5c52d823a039"
+ },
+ {
+  "repo": "utd-ai/DMIA2018_Fall_public",
+  "blob": "b1679a18135c6a05ded91969bd754513564dc83d"
+ },
+ {
+  "repo": "hyunblee/ISLR-with-Python",
+  "blob": "4aaeb48716ee38456da92f7f215e081a188310c0"
+ },
+ {
+  "repo": "udsclub/ucu_sentiment",
+  "blob": "ceb82c2000d5d0f4149293e5bc827a0520a32de9"
+ },
+ {
+  "repo": "lucabenedetto/2019-ai-for-security",
+  "blob": "85edf1c7617facc13c05b1726ff351d919ca34c7"
+ },
+ {
+  "repo": "mansurova/flowers",
+  "blob": "6d9f873303c9104aff9bceb29f8c5938410465e8"
+ },
+ {
+  "repo": "Kirk-KD/toddler-asd",
+  "blob": "c16b7dd4e716a9b6670e716e5b0d46386c58affa"
+ },
+ {
+  "repo": "PacktPublishing/Machine-Learning-Algorithms-in-7-Days",
+  "blob": "3c4c26282c113eb7e13e8a4c50557b099b09989f"
+ },
+ {
+  "repo": "mohsseha/DSI-BOS-students",
+  "blob": "2fccf48879384acc720841215f28f2de8722498d"
+ },
+ {
+  "repo": "HongyuJiang/Netflow_Classification_Transformer",
+  "blob": "3f1d5faa10125b038fa83b2dafc53b840d4c2f5f"
+ },
+ {
+  "repo": "mageed/python_tutorial",
+  "blob": "7bb6c5a92c639bf472d0b89cd6876a645b8246b4"
+ },
+ {
+  "repo": "data-mining-in-action/DMIA_Industry_2019_Spring",
+  "blob": "08d36e8a71be2db6099cef06ff2501becdb9ed92"
+ },
+ {
+  "repo": "zkan/python-for-data-scientists",
+  "blob": "aae71152e2a36210d6e6d35346a7114b8699e684"
+ },
+ {
+  "repo": "klokedm/EndometrialCancerModelling",
+  "blob": "1b653f82f852a0cd7e8520b2210903ebeeddb8c3"
+ },
+ {
+  "repo": "data-mining-in-action/DMIA_Industry_2019_Autumn",
+  "blob": "e300fa4895671e1daaa6981ed8c278357f37828f"
+ },
+ {
+  "repo": "iamurali/upgrad_ml_ai",
+  "blob": "d1751bc08e5ff6b21a6b2aa6759d88429db7974a"
+ },
+ {
+  "repo": "HAOzj/Classic-ML-Methods-Algo",
+  "blob": "a913812bf4817b4dadd77084b1de8ab973d21ba4"
+ },
+ {
+  "repo": "iamaayushrivastava/Leaf-Image-Classification-Using-Morphological-Features",
+  "blob": "50c52d28cf6f0857946a3c80b45ebe3bf68a5825"
+ },
+ {
+  "repo": "keya-desai/GoEmotions-classification",
+  "blob": "7a11c41c223cbab225049332615208c9134a385c"
+ },
+ {
+  "repo": "ahmad-PH/auto_lcc",
+  "blob": "7a209092abfd8ad515188d30a2c1e3dacf1d3afa"
+ },
+ {
+  "repo": "RicardoMoya/Data_Science_Introduction_With_Python",
+  "blob": "13f42523a44f1f49942c306e7a6f08672db87d2c"
+ },
+ {
+  "repo": "janjagusch/text-analytics-lecture",
+  "blob": "b4e65f5b41b651f6b2ed08de1e6195cc2142295e"
+ },
+ {
+  "repo": "MLMethods/Practice",
+  "blob": "93248bcf28e4d2599d82c377bfd44c2a43c7985c"
+ },
+ {
+  "repo": "Kalana99/190530H_ML_Mini_Project",
+  "blob": "ed1c9e237113d812477b0c230438cdc2cecede0a"
+ },
+ {
+  "repo": "Senwei-Huang/KDD-CUP99",
+  "blob": "76d337af180da6ee1826d91c978937b6399b5943"
+ },
+ {
+  "repo": "rjweiss/mozfest2013",
+  "blob": "564ab2c2ea2e2687d423e82f0f4e8c9acf32d7f7"
+ },
+ {
+  "repo": "Aliktk/Python_Chilla",
+  "blob": "e194c454cc8add31fe8dd85b250c2fb68caaab2d"
+ },
+ {
+  "repo": "LetsUpgrade/AIML",
+  "blob": "bd2e7aa335b790148776570cb91b6b0798c888be"
+ },
+ {
+  "repo": "Technocolabs100/Data-Science-20-Feb-Optimizing-Lending-Club-s-Financial-Risk",
+  "blob": "737a5f7820e654302afa9719911c633583261931"
+ },
+ {
+  "repo": "equester/mlops-plugin_2020",
+  "blob": "a8bfa3c656477ad9fdee204a4bbb9180f98b72d9"
+ },
+ {
+  "repo": "pie3636/newsjam",
+  "blob": "52e4edb8f4acdf0d34232edd2d1682e70d25c481"
+ },
+ {
+  "repo": "bengincley/pintolab_ml_workshop",
+  "blob": "b57856160b17529b078412d325f85aa6d7f37cd1"
+ },
+ {
+  "repo": "minhdai2410/machine-learning-data-analysis-yandex-mipt-coursera",
+  "blob": "a93fb898cc8c40174710c683254a05a33f1b17ee"
+ },
+ {
+  "repo": "AnonymousCoder343/crudapp2",
+  "blob": "e801b80100343e01e50db1f1b394ec58cc55fc1b"
+ },
+ {
+  "repo": "kvnyng/Project-L.O.C.U.S.T",
+  "blob": "ac6cba5e48a11ef3c8858631f28f17b49f11d807"
+ },
+ {
+  "repo": "igorshubovych/cloud-systems-labs",
+  "blob": "b9103e31d060e60018cc88e6fbc864c095d6dbe7"
+ },
+ {
+  "repo": "surajmapari/codefiles",
+  "blob": "bedda73b92edc3c1517a8ce07f6e92dc9e1eb262"
+ },
+ {
+  "repo": "Aladdin30/MLPClassifier-with-genetic-algorithm",
+  "blob": "38bc9ef958a37e9f7f9aa05a38839678694c9ce2"
+ },
+ {
+  "repo": "abcdrk/heart-disease-detection",
+  "blob": "4e7409891d7f8d14853a9c2a283f5fa0b4f4e824"
+ },
+ {
+  "repo": "pburkard88/DS_BOS_06",
+  "blob": "bfb0006d820d9fc879cc072bf4443d61a13bc10f"
+ },
+ {
+  "repo": "Mahii9607/Codes_Of_ML",
+  "blob": "0b693a1ee392e075336f0f7e8ee025ce69c36e75"
+ },
+ {
+  "repo": "Manahil4/ML_Labs",
+  "blob": "d1e38f9bf5c401931a6ff55c1fe0ad709a862ecf"
+ },
+ {
+  "repo": "MadhurJ20/SPPU-Sem-VII-Practicals",
+  "blob": "ac4e1e901032b8bd32ca04ab7b79abfbc499d75d"
+ }
+]
