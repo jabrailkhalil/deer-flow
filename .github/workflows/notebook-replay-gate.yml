@@ -1,4 +1,4 @@
-name: Notebook Replay 0.5.0 Chromium pilot (no publish)
+name: Notebook Replay 0.5.0 README-only fallback (no publish)
 
 on:
   push:
@@ -13,7 +13,7 @@ jobs:
     uses: deer-flow/deer-flow-devops/.github/workflows/extension-reusable-version-ci.yml@87524cbf6b43db5202d092ee12838453347d8fc2
     with:
       source_repository: jabrailkhalil/deerflow-extension-notebook-preview
-      source_ref: 10d8edee76665aedd14bc8ca0d383ea4836b0b46
+      source_ref: 99317b2eb357573d9a74a391b8c6fc645892401f
       base_ref: 1cf9300ff4b25b2ff8085f91c3c5bdec4d1a65d2
       host_ref: f8fa22e2e23adef1ad27a17b9a006b7f39b56f8f
       devops_ref: 87524cbf6b43db5202d092ee12838453347d8fc2
@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: jabrailkhalil/deerflow-extension-notebook-preview
-          ref: 10d8edee76665aedd14bc8ca0d383ea4836b0b46
+          ref: 99317b2eb357573d9a74a391b8c6fc645892401f
           path: extension
           persist-credentials: false
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
@@ -45,7 +45,7 @@ jobs:
           pattern: version-candidate-*-${{ github.run_attempt }}
           merge-multiple: true
           path: assets
-      - name: Verify the two sealed assets and test the tree boundary
+      - name: Verify the rebuilt assets for the previously rejected tree
         run: |
           python3 - <<'PY'
           import json, os, subprocess, sys
@@ -65,17 +65,8 @@ jobs:
           verify_bundle(bundle, Path("assets"), expected)
           print("Same tree accepted. Verified wheel and sdist:", bundle["wheel_sha256"], bundle["sdist_sha256"])
           print("Required release checks:", bundle["required_release_checks"])
-          with Path("extension/README.md").open("a") as f:
-              f.write("\nThis test branch checks Notebook Replay in Chromium without publishing.\n")
-          git("add", "README.md")
-          assert git("diff", "--cached", "--name-only") == "README.md"
-          other = git("write-tree")
-          assert other != expected["source_tree"]
-          try:
-              verify_bundle(bundle, Path("assets"), dict(expected, source_tree=other))
-          except ValueError as exc:
-              assert str(exc) == "sealed candidate bundle identity mismatch", exc
-              print("README-only tree rejected. Needs a fresh gate:", other)
-          else:
-              raise AssertionError("bundle was accepted after a tree change")
+          assert expected["source_tree"] == "34a33580d5079a265b4d55ff6fc50a4942f8d9ae"
+          assert bundle["wheel_sha256"] != "5f49e646b5349871ca385d51fc6dfa38ed1d6b014e56a760638af9042e8fe106"
+          assert bundle["sdist_sha256"] != "b949059583cdc30dccb3c154950226db11a5c8d74e8a7cc0e75a1e21aba9da7e"
+          print("Newly sealed evidence matches the tree rejected in run 51930465987.")
           PY
