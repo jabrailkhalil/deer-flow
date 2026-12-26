@@ -1,0 +1,1190 @@
+[
+ {
+  "repo": "janhavii4/Lp-3",
+  "blob": "f55ed85f019ff0a593b71a8812916d77164915e4",
+  "path": "ML 2.ipynb",
+  "commit": "62bd167fee5fbaa9ee1376f1b45b201466101f03",
+  "phase": "history",
+  "part": "archive",
+  "index": 22
+ },
+ {
+  "repo": "ogarcia138/predictingCryptoMarketTrends-",
+  "blob": "e36b20257376eac01c35f6e8e094587bbac84f34",
+  "path": "Model.ipynb",
+  "commit": "22e0d80552ec4998a18e61e1c3e73cae5f898454",
+  "phase": "history",
+  "part": "archive",
+  "index": 54
+ },
+ {
+  "repo": "VuVanPhong123/Bank-prediction",
+  "blob": "207890c1d7b08728418677486b01490e3c1a12bb",
+  "path": "LogisticRegress.ipynb",
+  "commit": "e1dea7b5b92dce432513ceee19de46910a59c784",
+  "phase": "history",
+  "part": "archive",
+  "index": 86
+ },
+ {
+  "repo": "ab9bhatia/PythonScripts",
+  "blob": "13406dcf9330ec82e4de8531764df5a9937bbc31",
+  "path": "projects/Compare_Algorithms/Comparison.ipynb",
+  "commit": "351714c1c5e8e72522de2c7abeac8c252ca3c3cd",
+  "phase": "history",
+  "part": "archive",
+  "index": 118
+ },
+ {
+  "repo": "SyedAsimAli8/Sports_injury_analysis_project",
+  "blob": "3104e32c84c0e380947e57dc7b93efe9173c3e25",
+  "path": "sports_injury_analysis.ipynb",
+  "commit": "a3d672c347cd298e53bb8daad82c9e25f3c2c14b",
+  "phase": "history",
+  "part": "archive",
+  "index": 150
+ },
+ {
+  "repo": "shekinahmanyi/churn_predictions",
+  "blob": "586a6e77213a78d2347a2aff9476da13e8598bdb",
+  "path": "Ara_sinav/churn_predictions.ipynb",
+  "commit": "75e1e7e1d6b585e9a35d413b4089049a064a28ca",
+  "phase": "history",
+  "part": "archive",
+  "index": 182
+ },
+ {
+  "repo": "vikassinngh123/AI-ML-Learning",
+  "blob": "64af0ec8a2b76d07632f9de4721be75bd05ea75a",
+  "path": "05-Machine-Learning/01-Supervised-Learning/04_weather_logistic_regression.ipynb",
+  "commit": "e4f2e5c72c2a15553e09eaa16817bd2cb24d2196",
+  "phase": "history",
+  "part": "archive",
+  "index": 214
+ },
+ {
+  "repo": "DRASHTANTASAXENA/CodSoft_Internship_Tasks",
+  "blob": "f04be92e1e276aeefecdddd27a14d9fe941ac135",
+  "path": "Task 1 -Titanic_Data.ipynb",
+  "commit": "1dc1d1b49f73303750c1bcf2fec9d0076d4af5bc",
+  "phase": "history",
+  "part": "archive",
+  "index": 246
+ },
+ {
+  "repo": "sidneyrchristensen/Fetal-Health-Classification-Project",
+  "blob": "2a1011608d89e702aa4fd98e9beffc844919d9b7",
+  "path": "FinalProjCODE_si234623.ipynb",
+  "commit": "599b179cccd758be5b2c28eca88ce4550b65a7eb",
+  "phase": "history",
+  "part": "archive",
+  "index": 278
+ },
+ {
+  "repo": "Jnanasagara/machine-learning-lab",
+  "blob": "dc8133d60a450734b3ddf5df8b6cefeadc200b82",
+  "path": "Lab2/A1,A2,purchaseData.ipynb",
+  "commit": "77db98b8e715894f4065b3691d3a9ed6f7de867b",
+  "phase": "history",
+  "part": "archive",
+  "index": 310
+ },
+ {
+  "repo": "ab-natcap/idb-scripts",
+  "blob": "d425abb24503c44555256e0e054915ef31fe0933",
+  "path": "sargassum/sargassum_aa_stats-example-T16QDH_20190507.ipynb",
+  "commit": "77c630954694c3fe94c30c33312c679b1797b0eb",
+  "phase": "history",
+  "part": "archive",
+  "index": 342
+ },
+ {
+  "repo": "Babu16102005/babu_project",
+  "blob": "52c77e7af0186b480b34c7160cbe36b6ee918567",
+  "path": "CUSTOMER_chum_prediction.ipynb",
+  "commit": "b8c0ca7e89ce620a9b2abafcddeb4c4e3afae0e5",
+  "phase": "history",
+  "part": "archive",
+  "index": 374
+ },
+ {
+  "repo": "arjun-aji/bia-data-science-ai-journey",
+  "blob": "40896ac3bfd6977dc1aafc56efcf8f142ceb3b9b",
+  "path": "ML/LogisticRegression/logistic_regression.ipynb",
+  "commit": "a9b51bced4752ce41644fe018814882a28909e63",
+  "phase": "history",
+  "part": "archive",
+  "index": 406
+ },
+ {
+  "repo": "Athaya-TPIO/klasifikasi-sampah-deep-learning",
+  "blob": "bac3174b7dc5d105b76327ad22efed4aa3d6be29",
+  "path": "notebooks/UTS_TrashNet_MLP_CNN_Colab.ipynb",
+  "commit": "46bf55b3996d289a242fa333adf731c160eb4d9e",
+  "phase": "history",
+  "part": "archive",
+  "index": 438
+ },
+ {
+  "repo": "electricmechanism/python-machine-learning-projects",
+  "blob": "b56691c6ecd4d233a438518bff7ff84a86f226f7",
+  "path": "Model_prediction_2.ipynb",
+  "commit": "6a4d43052d5d66219f0412933a45cd0faaba2e65",
+  "phase": "history",
+  "part": "archive",
+  "index": 470
+ },
+ {
+  "repo": "Muhammad-Bilal-Manzar/Machine-Learning",
+  "blob": "355a874e8a5478b860934c1b3eb9214a63f0e1a0",
+  "path": "SVM/SVM.ipynb",
+  "commit": "73a69a857f20d9289dabd530a98d32bfca13ed66",
+  "phase": "history",
+  "part": "archive",
+  "index": 502
+ },
+ {
+  "repo": "vslkhun/Python",
+  "blob": "ad1b087725d7389afa0c0adbb66cd0a4274ad9ec",
+  "path": "ML/svm.ipynb",
+  "commit": "d50da3652f3f03afe839dbc70632302604a580b4",
+  "phase": "history",
+  "part": "archive",
+  "index": 534
+ },
+ {
+  "repo": "TahaHassan0/Fraud-Detection-Model",
+  "blob": "b0d02f0bea45c1a7707c9d9a5e5dd008191d13cc",
+  "path": "KNN.ipynb",
+  "commit": "703f3cc4425f1ee5fdd7b3abc20f84804fe2b753",
+  "phase": "history",
+  "part": "archive",
+  "index": 566
+ },
+ {
+  "repo": "senpaisqrt2/ML4",
+  "blob": "e57b237685d2d59e241f8a10891c2e47537147aa",
+  "path": "ML4_1.ipynb",
+  "commit": "98557f117e74d11fc324da12e83c168ef2804943",
+  "phase": "history",
+  "part": "archive",
+  "index": 598
+ },
+ {
+  "repo": "lseidy/IA_learning",
+  "blob": "d6b6764c7c841d9d7a932d4aa41a9264b6bd4bda",
+  "path": "Naive_Bayes.ipynb",
+  "commit": "420a64dac21c5a3d2f28e3dc6100cac1fd616aac",
+  "phase": "history",
+  "part": "archive",
+  "index": 630
+ },
+ {
+  "repo": "YangChuan80/MachineLearning",
+  "blob": "fb1bf90445f78416cfd5c28825ffd1566650b728",
+  "path": "KaryoChimneyRock/KaryoChimneyRock_9chr.ipynb",
+  "commit": "62b180ca7578ff79b397adf324dd47ddbcfd4911",
+  "phase": "history",
+  "part": "archive",
+  "index": 662
+ },
+ {
+  "repo": "fahad15fede/Assignment-AI-ML",
+  "blob": "1346d13e121f41279b1aa3d6600f0d2262b2335f",
+  "path": "Logistic_Regression_Diabetes_Prediction.ipynb",
+  "commit": "b41544c58d5e4d82d0abf09b022d009ce7b06a84",
+  "phase": "history",
+  "part": "archive",
+  "index": 694
+ },
+ {
+  "repo": "YogeshPatil722/Machine-Learning-cheatsheet",
+  "blob": "c11192523bda707b3bfa1ae2122401ea2b810f1e",
+  "path": "ML-Cheatsheet.ipynb",
+  "commit": "0e6ffe7840045ae66887daa3288d4bd07aaedf06",
+  "phase": "history",
+  "part": "archive",
+  "index": 726
+ },
+ {
+  "repo": "samarthya04/ML_Projects",
+  "blob": "9ae6e0082343ff58a7beb33f459b40f6b51df042",
+  "path": "Heart_Failure_Prediction.ipynb",
+  "commit": "2412ef7cdb10a2dbc54552ff047f2c0e2aad4e87",
+  "phase": "history",
+  "part": "archive",
+  "index": 758
+ },
+ {
+  "repo": "dbouris/Flight_Delays_Analysis",
+  "blob": "10f6790f1d4dc660100d7146f3ef8a17f2c2e240",
+  "path": ".ipynb_checkpoints/Flights_Classification-checkpoint.ipynb",
+  "commit": "722eee96d360716fec370c2bf1eeb52e25166761",
+  "phase": "history",
+  "part": "archive",
+  "index": 790
+ },
+ {
+  "repo": "Talieh-Sh/Bank_Churn_Project",
+  "blob": "86b7c7eafdcd0bdf392f508dde7c774031b12ab5",
+  "path": "Machine learning Models/Random_Forest/bank_churn_random_forest.ipynb",
+  "commit": "c9895757bd64dc5e5a1a2a239600afffe7c78f9d",
+  "phase": "history",
+  "part": "archive",
+  "index": 822
+ },
+ {
+  "repo": "sujaykumarmag/medical-fraud-detection",
+  "blob": "5d8d4169e0179f4d673d105d4ee1fa7479d8f0cb",
+  "path": "models/LSTM/partD.ipynb",
+  "commit": "afb77b90fdadb17feb1f244804b7b95d3754e13d",
+  "phase": "history",
+  "part": "archive",
+  "index": 854
+ },
+ {
+  "repo": "PreamJ/LDA_TopicModelling_Legal",
+  "blob": "0c5a42538e25831dee94c87276e4828db9cfc37a",
+  "path": "evaluation/evaluation02.ipynb",
+  "commit": "05157b10a845d9cd7e43c8efc04ff008fe38112c",
+  "phase": "history",
+  "part": "archive",
+  "index": 886
+ },
+ {
+  "repo": "FahmidaKhalid/IIoT_IDS_Project",
+  "blob": "b4d3650de8ddc0d641f6032fc82c8ed6ff00ff44",
+  "path": "notebooks/03_model_training.ipynb",
+  "commit": "e8254bb180ec9a2e62ccfebf5cffe19dc520c0bb",
+  "phase": "history",
+  "part": "archive",
+  "index": 918
+ },
+ {
+  "repo": "KishoreR2k7/Number-Recogniser",
+  "blob": "85cec86a648c82ccd703325fc22a79040c646b2b",
+  "path": "Task[1].ipynb",
+  "commit": "36f0123f0ba348aba954f3ff394212bde668d060",
+  "phase": "history",
+  "part": "archive",
+  "index": 950
+ },
+ {
+  "repo": "mashwinnaresh/tomato-disease-rover",
+  "blob": "14662e6f681f7a425c60a801e5d608de2a6330e6",
+  "path": "notebooks/training/efficientnet_training.ipynb",
+  "commit": "cef0acdba576b379ba734469e5147f612f7a127e",
+  "phase": "history",
+  "part": "archive",
+  "index": 982
+ },
+ {
+  "repo": "agzamovr/ml-course-uz",
+  "blob": "21a019863643f381a32c1a3daa71bedcee8ffac8",
+  "path": "04.07. Binary classification evaluation.ipynb",
+  "commit": "e1554d4c69bf0e421aa596d77aab65639df1ff73",
+  "phase": "history",
+  "part": "archive",
+  "index": 1014
+ },
+ {
+  "repo": "Roopesh-Bharatwaj-K-R/Text-Classification-using-NLTK--News-Groups",
+  "blob": "450c3b4743f6260d40ffaa18da95df4bc4e2d1ee",
+  "path": "Text Classi.ipynb",
+  "commit": "ab7c29e2403788a27b772e2246c7d0eb29384f56",
+  "phase": "history",
+  "part": "archive",
+  "index": 1046
+ },
+ {
+  "repo": "anand738/Machine-Learning",
+  "blob": "655a6200b8640739350a8b63ec9f97079f6c8984",
+  "path": "4 - NAive Baye's/Naive Bayes Implementation.ipynb",
+  "commit": "e155f434f2240be4ac2b9fe5b2615487ec060d03",
+  "phase": "history",
+  "part": "archive",
+  "index": 1078
+ },
+ {
+  "repo": "hasnain0122E/telco-customer-churn-prediction",
+  "blob": "7be3eea9129d78cb5853d00e3f154ac02e43bc90",
+  "path": "notebooks/06_Model_Training_&_Evaluation.ipynb",
+  "commit": "4a192982d11786bad691b8802110a01fb432759b",
+  "phase": "history",
+  "part": "archive",
+  "index": 1110
+ },
+ {
+  "repo": "DevM34/Multiclass-Disease-Identification-in-Cotton-Leaf",
+  "blob": "a7886d394c7bc09b27a57c7030ca451d408ba646",
+  "path": "SVM.ipynb",
+  "commit": "d9bf2d865dc1cf9ec6ae6e3c6348e71417530e22",
+  "phase": "history",
+  "part": "archive",
+  "index": 1142
+ },
+ {
+  "repo": "DevitaMaulidya/Customer-Churn-Prediction",
+  "blob": "c6e3f52dd36693e578d3f127dcd62e4ad987e879",
+  "path": "notebooks/optimasi copy.ipynb",
+  "commit": "2ea689297a8eb6a199a7bb2a305300db7464c133",
+  "phase": "history",
+  "part": "archive",
+  "index": 1174
+ },
+ {
+  "repo": "Gowthamabinav-VP/SDC_GENAI",
+  "blob": "9fb3136350802a8531d44dbdaa4b9d93f2788ad2",
+  "path": "Random_forest.ipynb",
+  "commit": "d42e7382b2ab73f5fda26991308b891ef5a2b9cf",
+  "phase": "history",
+  "part": "archive",
+  "index": 1206
+ },
+ {
+  "repo": "Yugsolanki/ML-SC-Lab",
+  "blob": "a0ca42ae2cd3fa2cd058d900469c8a0d5c3a01a0",
+  "path": "Random_Forest.ipynb",
+  "commit": "221290994a01e0945600dad967aa57b57dd99a9c",
+  "phase": "history",
+  "part": "archive",
+  "index": 1238
+ },
+ {
+  "repo": "mikhattak01/data-science-practice-projects",
+  "blob": "ce55f469a57ed692e0489dad529ecbf807f67cd0",
+  "path": "Logistic Regression.ipynb",
+  "commit": "98f60182bd9694e43db51feb8ea776f574ad344a",
+  "phase": "history",
+  "part": "archive",
+  "index": 1270
+ },
+ {
+  "repo": "jf-grpo/Water-Quality-Classification-Modeling",
+  "blob": "07c649d79e7374326c3bdc6f95d900d68a971e2c",
+  "path": "Project_SVC.ipynb",
+  "commit": "93fb9c32fd5ee85a7066350e14c1ebc66e195b08",
+  "phase": "history",
+  "part": "archive",
+  "index": 1302
+ },
+ {
+  "repo": "sathwikadonagani/Assignments-Jala-Academy-",
+  "blob": "9955dba7d1110fbea44c0eebb709a0c9957b86d8",
+  "path": "Spam_Detection.ipynb",
+  "commit": "848180ce6a98340114e24b89b1e7010061626456",
+  "phase": "history",
+  "part": "archive",
+  "index": 1334
+ },
+ {
+  "repo": "timashan/ANN",
+  "blob": "57a92b6e33ebe1b49af3820cdc49c01623192216",
+  "path": "BERT/IMDB-50k/train.ipynb",
+  "commit": "d040196f1d5bd7ab7c9b7d2d6f0177c687e81ab1",
+  "phase": "history",
+  "part": "archive",
+  "index": 1366
+ },
+ {
+  "repo": "BartTho/MijnDeepLearning",
+  "blob": "9e359f7d812b88e7fc213818e1878a743291a120",
+  "path": "Stappen.ipynb",
+  "commit": "91a7a987c40870742682c72910f82b3c4d217a2b",
+  "phase": "history",
+  "part": "archive",
+  "index": 1398
+ },
+ {
+  "repo": "kesavankri/MACHINE-LEARNING-LAB-EXPERMENT",
+  "blob": "7f08d0d8f12da8105c9a903529c9fc680c958edc",
+  "path": "EXP 9/exp9.ipynb",
+  "commit": "b1db8c337a8dc2176600efeff1df820f0f6dba7a",
+  "phase": "history",
+  "part": "archive",
+  "index": 1430
+ },
+ {
+  "repo": "GorkyAnge/Inteligencia-Artificial-I",
+  "blob": "279a791856f8c968045ef562e4c827ac0829d853",
+  "path": "P2/Tarea SVM/tarea_svm.ipynb",
+  "commit": "4192990cd8df141019caf8bf46c3210916773a35",
+  "phase": "history",
+  "part": "archive",
+  "index": 1462
+ },
+ {
+  "repo": "elmehdi03/Cancer-Detection-ML",
+  "blob": "1e77db1ab634bf477860142251df1cc9c19e1c9f",
+  "path": "NoteBooks/cancer_detection_pipeline.ipynb",
+  "commit": "33d1e603d259e75a07b7d37dc76200b103ff19e4",
+  "phase": "history",
+  "part": "archive",
+  "index": 1494
+ },
+ {
+  "repo": "vishwaksena-dingari/meetei-mayek-ocr",
+  "blob": "73cab02e5ed536ab2e8cd165d091e707cd585e45",
+  "path": "training_and_testing/project_MobileNetV2_mmdb_400.ipynb",
+  "commit": "3d35699bb8eb8a46e707245994434bd94bc43cfb",
+  "phase": "history",
+  "part": "archive",
+  "index": 1526
+ },
+ {
+  "repo": "pierpaolo28/Artificial-Intelligence-Projects",
+  "blob": "ec57f73c5e914f3559c44ae1dd09c59a53076bbe",
+  "path": "Computational Biology/Computational Biology - Understanding Cancer/Feature selection.ipynb",
+  "commit": "1bae07730ae36586956fb7973b4210845918bb8f",
+  "phase": "history",
+  "part": "archive",
+  "index": 1558
+ },
+ {
+  "repo": "zacharykatsnelson/wallstreetbets-sentiment",
+  "blob": "0af7eca7a03d2943249014a2548afca306abde08",
+  "path": "notebooks/WSB Model Optimization.ipynb",
+  "commit": "952d9d0c0953f8623e20fbb51c3ea6c0f4a278ad",
+  "phase": "history",
+  "part": "archive",
+  "index": 1590
+ },
+ {
+  "repo": "Logan-Rose/CSI4900",
+  "blob": "2065d566fddc541225984e2768a9f75487956fba",
+  "path": "DecisionTree.ipynb",
+  "commit": "4c5cbbbb8803e1bda51b7c4e9f4ad2e8677ae44b",
+  "phase": "history",
+  "part": "archive",
+  "index": 1622
+ },
+ {
+  "repo": "aeesha-T/parkinsons_prediction_using_speech",
+  "blob": "6bd63eda4d83d12360a80958368c0ed1692a49e4",
+  "path": "Modelling/untitled.ipynb",
+  "commit": "d1602743a548681bbe81da75297c063850430063",
+  "phase": "history",
+  "part": "archive",
+  "index": 1654
+ },
+ {
+  "repo": "CodeupClassroom/darden-classification-exercises",
+  "blob": "75327e9c3fbec3b9687d00cd623075cce79b3ab9",
+  "path": "clarification.ipynb",
+  "commit": "5010d5e26b74fb5f02dbcf832a548d62df043849",
+  "phase": "history",
+  "part": "archive",
+  "index": 1686
+ },
+ {
+  "repo": "smaxx73/Exercices",
+  "blob": "1549b16e8e1e06de6bd9c91fac20da148f0ab4c1",
+  "path": "notebook/NLP3.ipynb",
+  "commit": "378c6c8bfbd639d059fd150cc105b54c4d9321e1",
+  "phase": "history",
+  "part": "archive",
+  "index": 1718
+ },
+ {
+  "repo": "Emory-HITI/AI-Vengers",
+  "blob": "9d52c4646b8b955c223a6098a162fdc2f954c69e",
+  "path": "bias_pred.ipynb",
+  "commit": "393519961ed9c8c5031d94574c90e48ea7fbee75",
+  "phase": "history",
+  "part": "archive",
+  "index": 1750
+ },
+ {
+  "repo": "zahrael97/COVID-19-detection-using-deep-Learning",
+  "blob": "6f42ef0668bb45fad7e7ba30105ad547899a5854",
+  "path": "VGG/VGG19.ipynb",
+  "commit": "a00739c430a8659e3f2098b0253aaac9e7f1582f",
+  "phase": "history",
+  "part": "archive",
+  "index": 1782
+ },
+ {
+  "repo": "Ahmar531/Machine-learning",
+  "blob": "22346f048196f1cee7bac8e456143dfc19cb5caa",
+  "path": "SVM/SVM.ipynb",
+  "commit": "4db620754da508c03eddb7248613f7b0f23f9911",
+  "phase": "history",
+  "part": "archive",
+  "index": 1814
+ },
+ {
+  "repo": "amanpreet60/spotify-churn-prediction",
+  "blob": "8f9e52071f3544328c2f4de066131d8188ae5925",
+  "path": "Code.ipynb",
+  "commit": "09af170260b25060f000c22649e8ba367b59d49e",
+  "phase": "history",
+  "part": "archive",
+  "index": 1846
+ },
+ {
+  "repo": "pheb2014939/App_VT",
+  "blob": "1f9365ef6d104f057cba39759a03d23873e9c8d5",
+  "path": "FNN.ipynb",
+  "commit": "86d3ee52da6c83edd69cbcd4ae9e1007960b6b2b",
+  "phase": "history",
+  "part": "archive",
+  "index": 1878
+ },
+ {
+  "repo": "nihadern/cam-rf-drone-detection",
+  "blob": "88e10ef157f76c9f1842e60069cc8186a549d3fd",
+  "path": "Final Model.ipynb",
+  "commit": "d2f4783527fff605d42ffe196e9d9a8caf6afca3",
+  "phase": "history",
+  "part": "archive",
+  "index": 1910
+ },
+ {
+  "repo": "LoreDirick/PyData_2017",
+  "blob": "b025169c7baecf9b4040e180535f8d1fd76903d3",
+  "path": "PyData_2017_pt6.ipynb",
+  "commit": "ea74b682d9e97af2b91f570f054b4b79b4f0bcf2",
+  "phase": "history",
+  "part": "archive",
+  "index": 1942
+ },
+ {
+  "repo": "yjjswu/MHA-CoroCapsule",
+  "blob": "8c662447cc7665c169df92b7aa56c2a7f4593602",
+  "path": "cvTest.ipynb",
+  "commit": "38057525a36d36b965a70764118fa66d07c3233c",
+  "phase": "history",
+  "part": "archive",
+  "index": 1974
+ },
+ {
+  "repo": "schwalbe1996/ds_media_intro",
+  "blob": "778330c06d69a8e4455f44ea3250fd217173eba2",
+  "path": "chap15.ipynb",
+  "commit": "7de6976f94997b4d0378e505c982958c0b91f02b",
+  "phase": "history",
+  "part": "archive",
+  "index": 2006
+ },
+ {
+  "repo": "yoshida-nu/lecture_public",
+  "blob": "d550a73cc8076ac254cca97239cfa130b86a9bc0",
+  "path": "datascience/doc/datascience_notebook11.ipynb",
+  "commit": "0f992b880a2164bc5ae58bacc0a1f2035a0d41e2",
+  "phase": "history",
+  "part": "archive",
+  "index": 2038
+ },
+ {
+  "repo": "Ashraf0001/Machine-Learning",
+  "blob": "b9655aa48fbddefa67da0dd1e5c873b66d97ddcd",
+  "path": "PrecisonRecall.ipynb",
+  "commit": "c767121e1fbc2e109fd39540a3ecb889e75670e7",
+  "phase": "history",
+  "part": "archive",
+  "index": 2070
+ },
+ {
+  "repo": "vitorsorpile/TCC",
+  "blob": "b4360332b7770a4cef03d6153555eb3ec7a78ad5",
+  "path": "train_model.ipynb",
+  "commit": "f615d09f5347f09c0de91a372852f6e4556a7caa",
+  "phase": "history",
+  "part": "archive",
+  "index": 2102
+ },
+ {
+  "repo": "arturochian/quant-text-fall-2014",
+  "blob": "2bf7eeedbe111fe4453e19b7b6c22ab75be3a973",
+  "path": "day_13.ipynb",
+  "commit": "d513282a0e98cfdfbe121d23e74308b4eac7275a",
+  "phase": "history",
+  "part": "archive",
+  "index": 2134
+ },
+ {
+  "repo": "apilghimire/ColorSensorAI",
+  "blob": "7a3636797fd562c37a55714195abc1260d811850",
+  "path": "model.ipynb",
+  "commit": "70c16b6cc05a234d1e7829bd6a5e6ef17cc79ca7",
+  "phase": "history",
+  "part": "archive",
+  "index": 2166
+ },
+ {
+  "repo": "PokpongPN/Python-projects",
+  "blob": "1ed90d62715dfda9fff76653e7919f9b225c5779",
+  "path": "(My Trial) sklearn_confusion_matrix_concept.ipynb",
+  "commit": "375e965b30db9f6185b4d872071f4ea3ed216e7e",
+  "phase": "history",
+  "part": "archive",
+  "index": 2198
+ },
+ {
+  "repo": "iamaayushrivastava/Leaf-Image-Classification-Using-Morphological-Features",
+  "blob": "50c52d28cf6f0857946a3c80b45ebe3bf68a5825",
+  "path": "ClassifyLeaves.ipynb",
+  "commit": "22529f00acb9f31c127c2ae197db96f8231fe1b0",
+  "phase": "history",
+  "part": "archive",
+  "index": 2230
+ },
+ {
+  "repo": "Amirosimani/Machine_Learning_Pratt",
+  "blob": "d242afbf1f3638469d200a356390b2f2178d7ba3",
+  "path": "labs/lab_06.ipynb",
+  "commit": "38d3b03c3e952a507465e3e581a69feddee0a75c",
+  "phase": "history",
+  "part": "archive",
+  "index": 2262
+ },
+ {
+  "repo": "aonekoda/Sklearn",
+  "blob": "9bafed5fc7d597a7344d785311f7eab1cc5a5442",
+  "path": "05Evaluation_Selection/01ConfusionMatrix.ipynb",
+  "commit": "4266799c22f41dfd302f164b07fc4b7b110a2929",
+  "phase": "history",
+  "part": "archive",
+  "index": 2294
+ },
+ {
+  "repo": "phamhoai366/EEG-signal-analysis-for-stress-studies",
+  "blob": "2dea0605580ec2c0da90c274a0834c42d9814cd4",
+  "path": "SAM40.ipynb",
+  "commit": "2b0a5ebfde358889c86d2cf912a0c0f90adbc016",
+  "phase": "history",
+  "part": "archive",
+  "index": 2326
+ },
+ {
+  "repo": "Pegah-B/Rain_Prediction_Python_ML",
+  "blob": "37a9482d3d5a237e300178ef7c1d6aec7ad4582b",
+  "path": "Feature selection.ipynb",
+  "commit": "78e375ce26cad0f276a92f56ad979859b2f832f9",
+  "phase": "history",
+  "part": "archive",
+  "index": 2358
+ },
+ {
+  "repo": "adilmukhtar-tugraz/fdd-buildings",
+  "blob": "6f347b7e242905ed7599998bb17d3793b3ed07ee",
+  "path": "temp/Modelling.ipynb",
+  "commit": "e7c05c24f8f19726b6debbf0980481823c279687",
+  "phase": "history",
+  "part": "archive",
+  "index": 2390
+ },
+ {
+  "repo": "abelowska/dataPy",
+  "blob": "7d2d3ea9351c748d368de81a1ece8ecf7cf0f872",
+  "path": "Classes_05_LinearSVM.ipynb",
+  "commit": "4c1444a52d6a66af19ca2110b2954f104abe42d4",
+  "phase": "history",
+  "part": "archive",
+  "index": 2422
+ },
+ {
+  "repo": "vanTHkrab/COE64-335-Project-2025",
+  "blob": "b3456c18d9d3ee26e77727523dd61fca2d9bbec4",
+  "path": "notebook.ipynb",
+  "commit": "bc6ff1c5100f3a9259fae981bd4c9beac4cff0cd",
+  "phase": "history",
+  "part": "archive",
+  "index": 2454
+ },
+ {
+  "repo": "kreyazulh/Interpretable-FAS-FFT",
+  "blob": "5db61424e20adbcb95ecf8c629a0f322c86403c0",
+  "path": "ours.ipynb",
+  "commit": "ff1e8d15e26470f0c6f843cdc321f23869a6640c",
+  "phase": "history",
+  "part": "archive",
+  "index": 2486
+ },
+ {
+  "repo": "hoangsonww/RAG-LangChain-AI-System",
+  "blob": "a979f98ec17912773b3dca9a135e66f70c631983",
+  "path": "resources/Confusion_Matrix.ipynb",
+  "commit": "70e54faccd3888cf26324dc0c3ab3199a3ba443f",
+  "phase": "history",
+  "part": "archive",
+  "index": 2518
+ },
+ {
+  "repo": "sidneykung/twitter_hate_speech_detection",
+  "blob": "c29a8b62af707378882b15555d0700e10b45f752",
+  "path": "final_notebook.ipynb",
+  "commit": "366fbc881585c63734c3fbc98d7640c921dcb00a",
+  "phase": "history",
+  "part": "archive",
+  "index": 2550
+ },
+ {
+  "repo": "ozlerhakan/datacamp",
+  "blob": "7cc079a5c0da8dc940f0123ad8106191adcf8f72",
+  "path": "Fraud Detection in Python/Fraud-Detection-in-Python-1-2.ipynb",
+  "commit": "e80e87fcf7b326f26bedaeb92b6d003e498dce17",
+  "phase": "history",
+  "part": "archive",
+  "index": 2582
+ },
+ {
+  "repo": "shiernee/Advanced_ML",
+  "blob": "d99b6e48638963b17d72c74ff36e60c1f2b264a4",
+  "path": "Week5/WOA7015_Wk5.ipynb",
+  "commit": "09ae2103b9ccb9edbe80461ba6dbac148830d1ce",
+  "phase": "history",
+  "part": "archive",
+  "index": 2614
+ },
+ {
+  "repo": "arodzina/sieci_neuronowe",
+  "blob": "865dab0a67a3c52601d0b93afe14caff13129353",
+  "path": "projekt1.ipynb",
+  "commit": "8fbe0c0ead1d99f761b529723f4a8c1886502f21",
+  "phase": "history",
+  "part": "archive",
+  "index": 2646
+ },
+ {
+  "repo": "sarahfatima1205/Heart-Disease-Detection",
+  "blob": "7db7625cfaa6e9fc831afeddfc20bc828c50f665",
+  "path": "cleveland_heartdisease.ipynb",
+  "commit": "3e17992e20add06df3f716a7ddce0b668227d9bc",
+  "phase": "history",
+  "part": "archive",
+  "index": 2678
+ },
+ {
+  "repo": "akai54/DEFT2013",
+  "blob": "bbee8570f315755e4415fd5e4d388d2ad9172b01",
+  "path": "src/svc.ipynb",
+  "commit": "ab463bb07707a0e68ae529714d8c515c723565d5",
+  "phase": "history",
+  "part": "archive",
+  "index": 2710
+ },
+ {
+  "repo": "niamhnishiochain/echr-forecasting",
+  "blob": "1a7a348f377d2d45961ace08eb5b4a609ec50c45",
+  "path": "preprocessing_cases.ipynb",
+  "commit": "90b3148759bc270b404fce447eac646d8e3df701",
+  "phase": "history",
+  "part": "archive",
+  "index": 2742
+ },
+ {
+  "repo": "RazDwa1923/DataCamp_Tests",
+  "blob": "66334428830807a15f6360d75e0cb1f79a642ea1",
+  "path": "Cheat_sheets/Examples of models.ipynb",
+  "commit": "d836f839333a910f43462ad9bde342c273712ad2",
+  "phase": "history",
+  "part": "archive",
+  "index": 2774
+ },
+ {
+  "repo": "leandro-mana/python-for-data-science-notes",
+  "blob": "ebc3a4fa22a229226c9661d2e617225f91e3f3b4",
+  "path": "src/chapter_07/02_scikit_learn_intro.ipynb",
+  "commit": "78995c52155e560e8941783119c622b98bbb5933",
+  "phase": "history",
+  "part": "archive",
+  "index": 2806
+ },
+ {
+  "repo": "hazardouspilot/public-repo",
+  "blob": "347e7b331dabdb58ce6f8cbd5140fb6c9fc352c0",
+  "path": "ML_cheat_sheet.ipynb",
+  "commit": "078ab9ec8da83196dd0cc79c359616ae7ff74f1b",
+  "phase": "history",
+  "part": "archive",
+  "index": 2838
+ },
+ {
+  "repo": "richardfranck/pcl-classifier",
+  "blob": "cb0464b2479ebef17b91e3fd582f51536ca6612f",
+  "path": "src/error_analysis.ipynb",
+  "commit": "6e7099faf4532462fd00a1e34912e7481e5518d5",
+  "phase": "history",
+  "part": "archive",
+  "index": 2870
+ },
+ {
+  "repo": "arshiataheri/Colabfiles",
+  "blob": "d1406e4bb69efb225f100104966666a56363f3ce",
+  "path": "KB_Imbalanced_Data.ipynb",
+  "commit": "47d96747f7549db117cdf23382743ff5f808be20",
+  "phase": "history",
+  "part": "archive",
+  "index": 2902
+ },
+ {
+  "repo": "nkthiebaut/2bornot2b",
+  "blob": "d667e80908b1c49289cf52f3d277aafa9e5e7198",
+  "path": "2bornot2b.ipynb",
+  "commit": "3501c52c2c463e5329d8f0af94534f2a7243eb8f",
+  "phase": "history",
+  "part": "archive",
+  "index": 2934
+ },
+ {
+  "repo": "syeedsyed061/Lab1",
+  "blob": "d0a2f46a9d6616b846bd5177e1628475660d6c74",
+  "path": "model/knn.ipynb",
+  "commit": "59e08a9e717ee0cd354f620b8682c9708d0dee6a",
+  "phase": "history",
+  "part": "archive",
+  "index": 2966
+ },
+ {
+  "repo": "udhaya2823/Microsoft---Classifying-Cybersecurity-Incidents-with-Machine_Learning",
+  "blob": "6cd903fd4d70340bb60bf85ae12a0b7ca2f22732",
+  "path": "Microsoft_classification.ipynb",
+  "commit": "dc8aec2f1c2a857c4bce5c5bd61997dfa2a59809",
+  "phase": "history",
+  "part": "archive",
+  "index": 2998
+ },
+ {
+  "repo": "yunhongyang/ANLY-580-Final-Project",
+  "blob": "a9859084011d1b50a644046c6181437ca6e19e86",
+  "path": "Code/Naive_Bayes.ipynb",
+  "commit": "4ef98a20a06b3a654277c48ab524fdc82a70ebed",
+  "phase": "history",
+  "part": "archive",
+  "index": 3030
+ },
+ {
+  "repo": "MayankSaini-Byte/Pokemon-Battle",
+  "blob": "4f6be057eaecbf159dd8a8e475e3026ddee4c035",
+  "path": "main.ipynb",
+  "commit": "9e68b03f4bf700253ad03f35d95a4481c0b635f5",
+  "phase": "test",
+  "part": "blind01",
+  "index": 11
+ },
+ {
+  "repo": "alexpardon7860/bloodreportanalyzer",
+  "blob": "c2dbd727b1bcea294a5d4061b9e96f6d107cae2a",
+  "path": "liver.ipynb",
+  "commit": "f2f237d61715907de913ebb8bc7fdbe9fe917382",
+  "phase": "test",
+  "part": "blind01",
+  "index": 43
+ },
+ {
+  "repo": "tanveer-hussain/DFAN",
+  "blob": "85fbc91f9f49a863976fc20ef97b81d04708b14a",
+  "path": "DFAN.ipynb",
+  "commit": "6e666b4a3df6234d58426664427c519d96f43f87",
+  "phase": "test",
+  "part": "blind02",
+  "index": 19
+ },
+ {
+  "repo": "rsundahl/blackhat-vegas-ml",
+  "blob": "a166831574df1649610e06773684b2dce24e4c7f",
+  "path": "two.ipynb",
+  "commit": "5481ab18af824153853aab87fe01560708166c8d",
+  "phase": "test",
+  "part": "blind02",
+  "index": 51
+ },
+ {
+  "repo": "roshini-joga/Crisp-DM-Semma-and-KDD",
+  "blob": "41b0dff9082b02c95ec6307ad3715b48ca01fdcd",
+  "path": "KDD.ipynb",
+  "commit": "375e329acf403af55c3c119c0a5ec423ed7f8e08",
+  "phase": "test",
+  "part": "blind03",
+  "index": 22
+ },
+ {
+  "repo": "RyanChakov/nlp-group-11",
+  "blob": "e49c7ced658a67c499af1e3946d938625cdfbc56",
+  "path": "GMM.ipynb",
+  "commit": "f7990583862870ff0273aabf5f4c0d9a9d3bfbf8",
+  "phase": "test",
+  "part": "blind03",
+  "index": 54
+ },
+ {
+  "repo": "szczurek-lab/hydramp",
+  "blob": "060c681b20163bd9408ba95848b309a50ef876ba",
+  "path": "scripts/mic_classifier_training_prodecure.ipynb",
+  "commit": "6590d2f4c2963f25d30669052a4c4a857e0e7279",
+  "phase": "test",
+  "part": "blind05",
+  "index": 21
+ },
+ {
+  "repo": "KarthickthasanS/Heart-Failure-Prediction",
+  "blob": "33c04edccddf08b634bcd43e9cb8b364e48da0eb",
+  "path": "Heartfailure.ipynb",
+  "commit": "998edf5aa541bdb875830979bd8403da175d0991",
+  "phase": "test",
+  "part": "blind06",
+  "index": 9
+ },
+ {
+  "repo": "larineoy/EmotionClassifier",
+  "blob": "e9a32ba5f4384a6436017152bb7239a5b534be34",
+  "path": "model.ipynb",
+  "commit": "3b6460961f83668b1d0415feb9ec277d03d730b6",
+  "phase": "test",
+  "part": "blind06",
+  "index": 41
+ },
+ {
+  "repo": "HuStanding/ml",
+  "blob": "e58f107be592baba6ed06cc3e13ce202bbae4482",
+  "path": "ml-notes/sklearn.metrics\u4f7f\u7528\u5927\u5168.ipynb",
+  "commit": "890d481df3da334b1f3b13ce43eb50df829915b7",
+  "phase": "test",
+  "part": "blind07",
+  "index": 8
+ },
+ {
+  "repo": "ZeinebAbdelwahed/SER-DP",
+  "blob": "decb3d8703220161c4bcbc04a1653db81f71d330",
+  "path": "04_Results.ipynb",
+  "commit": "916fa3774406fdf5d141c07fe6cc9839409a4b53",
+  "phase": "test",
+  "part": "blind07",
+  "index": 40
+ },
+ {
+  "repo": "kritin167983/CNS-project",
+  "blob": "71bb8bca072d8374ff0530655d22b9e3ef7dc5d8",
+  "path": "GNN-model.ipynb",
+  "commit": "7368e4826fd78926ef424f8795d55d40356f5dde",
+  "phase": "test",
+  "part": "blind08",
+  "index": 31
+ },
+ {
+  "repo": "PHTHAOPHAN-PSAM5020-SS26-AIML/WK11_NeuralNetworks_Homework",
+  "blob": "7d781fa77b6a62a2a1f45f2a105eb235b6ed1521",
+  "path": "Homework11.ipynb",
+  "commit": "678199520051dcac7834e7ff7be0f67fbcb9d990",
+  "phase": "test",
+  "part": "blind08",
+  "index": 63
+ },
+ {
+  "repo": "emp0ry/Spotify-Music-Popularity-Analysis",
+  "blob": "4bd5ea008eb5c24e08abb82ed6bb7298a0452432",
+  "path": "Final_Project.ipynb",
+  "commit": "761dafd47913a464726e313d90da957659d7607d",
+  "phase": "test",
+  "part": "blind09",
+  "index": 20
+ },
+ {
+  "repo": "harshagarwal2245/Cyberbullying-detection-using-ml",
+  "blob": "3480f6053d1ac290221b83416c0add74ee56c775",
+  "path": "notebooks/Untitled.ipynb",
+  "commit": "adfdff5f45cd5637531f7dd711213331454a16bb",
+  "phase": "test",
+  "part": "blind09",
+  "index": 52
+ },
+ {
+  "repo": "pritamnikam/ai-ml-genai-engineering-playbook",
+  "blob": "76e032a440725f5012e2da4bc45dc56363c1e8b7",
+  "path": "notebooks/005-ai.ipynb",
+  "commit": "400e86cb99eca071abb4806f0a6bc5954801aa3c",
+  "phase": "test",
+  "part": "blind11",
+  "index": 3
+ },
+ {
+  "repo": "RG-04/EightFoldAI-Hackathon-2024",
+  "blob": "45868c514887456c3817cc4ff5616a7a605b8f0f",
+  "path": "final_pipeline.ipynb",
+  "commit": "268131cd3e7d423537d522aad1425ecc3809c258",
+  "phase": "test",
+  "part": "blind11",
+  "index": 35
+ },
+ {
+  "repo": "soutsios/pos-tagger-bert",
+  "blob": "7be4dcefd56b44136dd6f343fefdb853deb8eb90",
+  "path": "pos_tagger_bert.ipynb",
+  "commit": "1d7c854964b1a0a32f173d17e565c849762c8601",
+  "phase": "test",
+  "part": "blind12",
+  "index": 8
+ },
+ {
+  "repo": "aabhandari/CrisisHateMM",
+  "blob": "523de81896b1783d985537740916bd696c0e7858",
+  "path": "Image/Image_Target.ipynb",
+  "commit": "098d09a677516d0f4a4c47b3b18d2b3ec17d48e7",
+  "phase": "test",
+  "part": "blind12",
+  "index": 40
+ },
+ {
+  "repo": "Lightblues/Leetcode",
+  "blob": "ac993cd48c3a26c6cd231c25c22e68efc6a26f13",
+  "path": "interview/ML-NLP-master/NLP/16.4 textRNN & textCNN/textCNN.ipynb",
+  "commit": "7c7fb41f224c1b0979c02aff05140622557396e4",
+  "phase": "test",
+  "part": "blind13",
+  "index": 22
+ },
+ {
+  "repo": "IslamYH/Spam_detector_models",
+  "blob": "4c8ee84f1dfd62d5d74859d746d6470f59ae0529",
+  "path": "spam_SVC.ipynb",
+  "commit": "1078785aa037ed1dbb0e7b87f9513aedca00b542",
+  "phase": "test",
+  "part": "blind14",
+  "index": 7
+ },
+ {
+  "repo": "c90x/loan_prediction",
+  "blob": "4ffaa4df221190659273c2076c31fcf761516088",
+  "path": "loan_optimized.ipynb",
+  "commit": "0c75387b0cceff6800768c41a1dc91307b3fddd5",
+  "phase": "test",
+  "part": "blind14",
+  "index": 39
+ },
+ {
+  "repo": "calmrocks/master-machine-learning-engineer",
+  "blob": "8995edef2d549ca420793ca7bc7718b08d42a2eb",
+  "path": "BasicModels/AnomalyDetection.ipynb",
+  "commit": "8f64772ddfda48622f9eebfc6fcecd320c6fc8b7",
+  "phase": "test",
+  "part": "blind15",
+  "index": 9
+ },
+ {
+  "repo": "rushidarge/Cloud-A-to-Z-Model-Development-to-Deployment",
+  "blob": "a77e039098b9bec2c2c69c6f0f6a6f729ada21d5",
+  "path": "code/train.ipynb",
+  "commit": "749d65ef403e3bd0c2aafc8716538e391b88720e",
+  "phase": "test",
+  "part": "blind16",
+  "index": 17
+ },
+ {
+  "repo": "Diyagoyal08/AICW",
+  "blob": "b062ddb0db20387c74c64800d2ad6270848e9847",
+  "path": "notes.ipynb",
+  "commit": "444b590222ce996a29d71e83bba621042c4fabdf",
+  "phase": "test",
+  "part": "blind17",
+  "index": 13
+ },
+ {
+  "repo": "mdl-erfan/Cryptocurrency-Price-Direction-Prediction-Binary",
+  "blob": "e737cb23fd42511487e2a7c8bd89806fb32549c0",
+  "path": "app.ipynb",
+  "commit": "6dd1ae82249c967788c3f7cb97780b1997db3e5a",
+  "phase": "test",
+  "part": "blind17",
+  "index": 45
+ },
+ {
+  "repo": "d-kavinraja/Implementation-of-Logistic-Regression-Model-to-Predict-the-Placement-Status-of-Student",
+  "blob": "39ced6a767110ea39d8f9f21257d04c6d0460344",
+  "path": "code1.ipynb",
+  "commit": "171b11db683a04cb57d182b2efd12170cd982cc9",
+  "phase": "test",
+  "part": "blind18",
+  "index": 27
+ },
+ {
+  "repo": "aakashdhakal/Fruits-Classification",
+  "blob": "56df274887ca3c77c1209124d3cae7f6738414dc",
+  "path": "model.ipynb",
+  "commit": "2d3e1189d25c5f86b7f090670c33da3f50cc4ae1",
+  "phase": "test",
+  "part": "blind19",
+  "index": 20
+ },
+ {
+  "repo": "lamtd1/Project-IT4930",
+  "blob": "892b60a34d989b5b06f6b632a227d3041c2dd548",
+  "path": "SVM_CNN.ipynb",
+  "commit": "7473ca8f9feefd453f2c9589ee7d3f05b19a0be9",
+  "phase": "test",
+  "part": "blind19",
+  "index": 52
+ },
+ {
+  "repo": "Anam2291/Machine_Learning_Projects",
+  "blob": "6bdf992d6bc15c5072ca86ca65e5ee9f764025e7",
+  "path": "Iris_SVC.ipynb",
+  "commit": "f99859ae2360788024372279b3fd4a369082bfdb",
+  "phase": "test",
+  "part": "blind20",
+  "index": 30
+ },
+ {
+  "repo": "paurasm22/K-Nearest-Neighbors-Mini-Projects",
+  "blob": "cd650c13ab0d94dcc8f3bd35d317dc5b7c4e8ad8",
+  "path": "iris_knn.ipynb",
+  "commit": "0961986c947a4e61f380774f67c428ceecf3ec2a",
+  "phase": "test",
+  "part": "blind20",
+  "index": 62
+ },
+ {
+  "repo": "deepaksinghbohra242/AIML",
+  "blob": "d8f5b9d9dfd782c2f3972eb177b8fb127aa4e7df",
+  "path": "practice5.ipynb",
+  "commit": "480757104553a13be7cd841f913fec8b62c26cf0",
+  "phase": "test",
+  "part": "blind21",
+  "index": 19
+ },
+ {
+  "repo": "PadmaPujitaDasari/MachineLearning",
+  "blob": "930911938572a4350daf68cb7c307f2fe94bb881",
+  "path": "Cnn_ic.ipynb",
+  "commit": "130087e64bf1166c5a4f2c7c2e31bb28671900ad",
+  "phase": "test",
+  "part": "blind21",
+  "index": 51
+ },
+ {
+  "repo": "ArielCyber/Cisco_Ariel_Uni_API_security_challenge",
+  "blob": "f124a66ee95d4ff406c21f2d82c761497e099132",
+  "path": "baseline_model.ipynb",
+  "commit": "9494785a35dfa447bedddd80c0bb3fff3f0f464a",
+  "phase": "test",
+  "part": "blind22",
+  "index": 23
+ },
+ {
+  "repo": "yuvrajsaraogi/Financial-Fraud-Detection-Model",
+  "blob": "8d2b33f6f81f9a7b558a2e3226920b869a668c2d",
+  "path": "Naive bayes.ipynb",
+  "commit": "721a80b5a59d8c9e8657f6d2cbcb19d6c1b3ef80",
+  "phase": "test",
+  "part": "blind23",
+  "index": 3
+ },
+ {
+  "repo": "zainafif06/Naive-Bayes",
+  "blob": "1855b25ecf23fa6abe7aeba42f839b2ad9a710b7",
+  "path": "Untitled1.ipynb",
+  "commit": "ba407289b2387db8ae7d4c745a9db4d8f8bbf743",
+  "phase": "test",
+  "part": "blind23",
+  "index": 35
+ },
+ {
+  "repo": "shawnk31/Forestfire-Prediction",
+  "blob": "cec8ad9a6213ef668cde1e468fd6426ce9f73dd0",
+  "path": "latest.ipynb",
+  "commit": "1c095eb35b1fc7cbe0a7c3a383fca433cd59a1cf",
+  "phase": "test",
+  "part": "blind24",
+  "index": 3
+ }
+]
