@@ -21,7 +21,7 @@ with ThreadingHTTPServer(("127.0.0.1",0),Page) as server,sync_playwright() as pw
         page.route("**/*",intercept)
         page.on("pageerror",lambda e:faults.append(str(e)))
         page.goto(url+"#trace")
-        pick=lambda text:page.get_by_text(text,exact=True)
+        pick=lambda text:page.locator("#trace").get_by_text(text,exact=True)
         proof=page.locator("#tr-proof")
         def snap(tag):
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth+1")
@@ -47,13 +47,14 @@ with ThreadingHTTPServer(("127.0.0.1",0),Page) as server,sync_playwright() as pw
         live=page.locator("#tr-live")
         expect(live).to_have_text("Открыть в Replay →")
         live.click()
-        expect(pick("Table pairs checked · 1")).to_be_visible()
-        expect(pick("197 / 220")).to_be_visible()
-        pick("View saved code").click()
-        expect(pick("cm = confusion_matrix(y_val, y_val_pred)")).to_be_visible()
-        expect(pick("print(classification_report(y_val, y_val_pred))")).to_be_visible()
+        saved=lambda text:page.locator("#workspace").get_by_text(text,exact=True)
+        expect(saved("Table pairs checked · 1")).to_be_visible()
+        expect(saved("197 / 220")).to_be_visible()
+        saved("View saved code").click()
+        expect(saved("cm = confusion_matrix(y_val, y_val_pred)")).to_be_visible()
+        expect(saved("print(classification_report(y_val, y_val_pred))")).to_be_visible()
         page.screenshot(full_page=True,path=shots/f"installed-{width}.png")
-        pick("← К цепочкам").click()
+        page.locator("#return").click()
         for title,signal in [("График и F1","Проверены числа перед графиком"),("Предупреждение","Частичная сверка"),
                              ("Имена классов","Сохранены оба названия классов"),("Повтор запуска","Повторяются номера запусков"),
                              ("Лишняя пара","Отчёт уже связан в ячейке 22")]:
