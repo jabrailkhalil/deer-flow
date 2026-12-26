@@ -1,0 +1,72 @@
+[
+  {
+    "repo": "gsvn32/COMP_SCI-5530-Principles-of-Data-Science",
+    "path": "Week5.ipynb",
+    "blob": "fcf7cc7103105124bfc3e81178f4ad4671b91e46",
+    "url": "https://github.com/gsvn32/COMP_SCI-5530-Principles-of-Data-Science/blob/a8b0329fa4a7f2fb7b27e3d0105d289ba4fc7d37/Week5.ipynb",
+    "key": "set21-22",
+    "m": 54,
+    "r": 53,
+    "sha256": "3f6b03a56237f69e17b98d8295ace1d343cb58487c8c066b1e99c884e3095b16"
+  },
+  {
+    "repo": "kadetownsend4/ML-Betting",
+    "path": "NBA/20-22 Models/RegModels/SVM20-22.ipynb",
+    "blob": "0615a29e67c8d13cb0710f7ec59546b92b4a4045",
+    "url": "https://github.com/kadetownsend4/ML-Betting/blob/b2c936ce194b086acf1897b8ded0520e5c735b99/NBA/20-22 Models/RegModels/SVM20-22.ipynb",
+    "key": "set21-42",
+    "m": 10,
+    "r": 11,
+    "sha256": "df712237da61bd0264e2dc812c291755c344ca2ae84391f5ec3726e5e962dd9f"
+  },
+  {
+    "repo": "kadetownsend4/ML-Betting",
+    "path": "NBA/20-22 Models/RegModels/SVM20-22.ipynb",
+    "blob": "0615a29e67c8d13cb0710f7ec59546b92b4a4045",
+    "url": "https://github.com/kadetownsend4/ML-Betting/blob/b2c936ce194b086acf1897b8ded0520e5c735b99/NBA/20-22 Models/RegModels/SVM20-22.ipynb",
+    "key": "set21-42",
+    "m": 12,
+    "r": 13,
+    "sha256": "df712237da61bd0264e2dc812c291755c344ca2ae84391f5ec3726e5e962dd9f"
+  },
+  {
+    "repo": "kadetownsend4/ML-Betting",
+    "path": "NBA/20-22 Models/RegModels/SVM20-22.ipynb",
+    "blob": "0615a29e67c8d13cb0710f7ec59546b92b4a4045",
+    "url": "https://github.com/kadetownsend4/ML-Betting/blob/b2c936ce194b086acf1897b8ded0520e5c735b99/NBA/20-22 Models/RegModels/SVM20-22.ipynb",
+    "key": "set21-42",
+    "m": 14,
+    "r": 15,
+    "sha256": "df712237da61bd0264e2dc812c291755c344ca2ae84391f5ec3726e5e962dd9f"
+  },
+  {
+    "repo": "Shige-Oku/code_cd",
+    "path": "011_SVM/SVM_Basic.ipynb",
+    "blob": "812826289e0ee136967b2e4000cdc7dd8cf29e71",
+    "url": "https://github.com/Shige-Oku/code_cd/blob/1ebc52d881813125c2330a30cf4990d1d364bfcb/011_SVM/SVM_Basic.ipynb",
+    "key": "set24-4",
+    "m": 22,
+    "r": 26,
+    "sha256": "cc1bf8ab07ad8e047f0f70c71380ff04b3ddb4beb6d01ae8db63a6afc00c886b"
+  },
+  {
+    "repo": "NTNKN/ADCA2022",
+    "path": "ADCA2022_14-1_MNIST_MLP_forme.ipynb",
+    "blob": "58d5665a703ca4eaf2dbd927417881f3cb482eee",
+    "url": "https://github.com/NTNKN/ADCA2022/blob/24596be577b1aeba60331484e95df2d98ac1c216/ADCA2022_14-1_MNIST_MLP_forme.ipynb",
+    "key": "set24-7",
+    "m": 19,
+    "r": 23,
+    "sha256": "b571823c97c5be0ceff2ba2580c7602b51a3e2245aeff0d3b106ef49385a7102"
+  },
+  {
+    "repo": "priya-dwivedi/Music_Genre_Classification",
+    "path": "baseline_model_fma.ipynb",
+    "blob": "d4edd8f606536491f8db8bffde18a480747451f7",
+    "url": "https://github.com/priya-dwivedi/Music_Genre_Classification/blob/b430c95c1a0f781a5d632f976090c5e30702486a/baseline_model_fma.ipynb",
+    "key": "set26-16",
+    "m": 26,
+    "r": 24,
+    "sha256": "917c7386158db44a9289ead2edd5454ff71e6ea749809b7f742a5c9c60ab53a9"
+  }
+]

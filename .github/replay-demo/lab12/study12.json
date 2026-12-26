@@ -1,0 +1,250 @@
+{
+  "sample": {
+    "n": 242,
+    "withBoth": 63,
+    "references": {
+      "unclear": 637,
+      "yes": 8,
+      "no": 7
+    },
+    "refYes": 8,
+    "before": 2,
+    "after": 9,
+    "prior": {
+      "unclear": 1,
+      "yes": 1
+    },
+    "current": {
+      "yes": 8,
+      "unclear": 1
+    },
+    "overlaps": 8,
+    "added": {
+      "yes": 7
+    },
+    "lost": {},
+    "arithmeticErrors": 0,
+    "conflicts": 0,
+    "sameFile": 8,
+    "projects": 7,
+    "eligibleFiles": 6
+  },
+  "dev": {
+    "n": 1155,
+    "withBoth": 449,
+    "references": {
+      "unclear": 1598,
+      "no": 92,
+      "yes": 42
+    },
+    "refYes": 42,
+    "before": 16,
+    "after": 25,
+    "prior": {
+      "yes": 16
+    },
+    "current": {
+      "yes": 25
+    },
+    "overlaps": 25,
+    "added": {
+      "yes": 9
+    },
+    "lost": {},
+    "arithmeticErrors": 0,
+    "conflicts": 0,
+    "sameFile": 87,
+    "projects": 24,
+    "eligibleFiles": 37
+  },
+  "first": {
+    "n": 1155,
+    "withBoth": 449,
+    "references": {
+      "unclear": 1598,
+      "no": 92,
+      "yes": 42
+    },
+    "refYes": 42,
+    "before": 16,
+    "after": 16,
+    "prior": {
+      "yes": 16
+    },
+    "current": {
+      "yes": 16
+    },
+    "overlaps": 16,
+    "added": {},
+    "lost": {},
+    "arithmeticErrors": 0,
+    "conflicts": 0,
+    "sameFile": 79,
+    "projects": 16,
+    "eligibleFiles": 37
+  },
+  "test": {
+    "n": 1023,
+    "withBoth": 377,
+    "references": {
+      "yes": 63,
+      "unclear": 1963,
+      "no": 68
+    },
+    "refYes": 63,
+    "before": 38,
+    "after": 38,
+    "prior": {
+      "yes": 38
+    },
+    "current": {
+      "yes": 38
+    },
+    "overlaps": 38,
+    "added": {},
+    "lost": {},
+    "arithmeticErrors": 0,
+    "conflicts": 0,
+    "sameFile": 63,
+    "projects": 32,
+    "eligibleFiles": 52
+  },
+  "archive": {
+    "n": 2943,
+    "withBoth": 1109,
+    "references": {
+      "unclear": 5124,
+      "yes": 208,
+      "no": 255
+    },
+    "refYes": 208,
+    "before": 169,
+    "after": 176,
+    "prior": {
+      "yes": 164,
+      "unclear": 5
+    },
+    "current": {
+      "yes": 171,
+      "unclear": 5
+    },
+    "overlaps": 171,
+    "added": {
+      "yes": 7
+    },
+    "lost": {},
+    "arithmeticErrors": 0,
+    "conflicts": 0,
+    "sameFile": 254,
+    "projects": 128,
+    "eligibleFiles": 154
+  },
+  "far": {
+    "n": 1023,
+    "withBoth": 377,
+    "references": {
+      "unclear": 1562,
+      "no": 10
+    },
+    "refYes": 0,
+    "before": 0,
+    "after": 0,
+    "prior": {},
+    "current": {},
+    "overlaps": 0,
+    "added": {},
+    "lost": {},
+    "arithmeticErrors": 0,
+    "conflicts": 0,
+    "sameFile": 63,
+    "projects": 0,
+    "eligibleFiles": 0
+  },
+  "selection": {
+    "first": {
+      "submitted": 1187,
+      "excluded": {
+        "exactCode": 13,
+        "nearCode": 12,
+        "unavailable": 7
+      },
+      "kept": 1155,
+      "sha256": "c7d9eade0767826873565540dc3650aa6da35fae7d12e08057423b626c49a12e"
+    },
+    "last": {
+      "submitted": 1053,
+      "excluded": {
+        "exactCode": 15,
+        "nearCode": 14,
+        "unavailable": 1
+      },
+      "kept": 1023,
+      "sha256": "9fc007a59b2de264e27d39640fd0ba71802d234d526d8ee994324bdcca273b8f"
+    }
+  },
+  "states": {
+    "week": {
+      "state": "linked",
+      "old": false
+    },
+    "season20": {
+      "state": "linked",
+      "old": false
+    },
+    "season21": {
+      "state": "linked",
+      "old": false
+    },
+    "season22": {
+      "state": "linked",
+      "old": false
+    },
+    "iris": {
+      "state": "linked",
+      "old": false
+    },
+    "digits": {
+      "state": "linked",
+      "old": false
+    },
+    "music": {
+      "state": "linked",
+      "old": false
+    },
+    "models": {
+      "state": "held",
+      "old": false
+    },
+    "reuse": {
+      "state": "held",
+      "old": false
+    },
+    "direction": {
+      "state": "linked",
+      "old": true
+    },
+    "repeat": {
+      "state": "reused",
+      "old": false
+    },
+    "later": {
+      "state": "linked",
+      "old": false
+    },
+    "project1": {
+      "state": "linked",
+      "old": true
+    },
+    "project2": {
+      "state": "linked",
+      "old": true
+    },
+    "project3": {
+      "state": "linked",
+      "old": true
+    }
+  },
+  "ci": 51979219242,
+  "freeze": 51978738272,
+  "host": 51979052881
+}

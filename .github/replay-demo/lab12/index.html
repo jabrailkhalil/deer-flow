@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notebook Replay · Проверка связей</title>
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/lab.css">
+<script type="module" src="/lab.mjs"></script>
+</head>
+<body>
+<header class="bar"><div class="wrap top">
+<a class="brand" href="#trace"><img src="/mark.svg" width="32" height="32" alt="">Notebook Replay</a>
+<nav aria-label="Разделы"><a href="#trace">Цепочки</a><a href="#audit">7 пропусков</a><a href="#study">Новые проекты</a></nav>
+<a href="#own" class="mine">Свой .ipynb <span>↗</span></a>
+</div></header>
+<main class="wrap">
+<p id="alert" role="status">Загружаю исходные данные…</p>
+<section id="trace" hidden>
+<div class="intro"><div><p class="eyebrow">DeerFlow　/　Notebook Replay　 <b>0.12 dev</b></p><h1>Какие результаты связаны?</h1></div>
+<a class="counter" href="#study"><strong id="total"></strong><span>новых проектов ↗</span></a></div>
+<div class="choices" id="cases" role="group" aria-label="Примеры"></div>
+<article id="evidence" aria-live="polite"></article>
+<details id="numbers" hidden><summary id="math"></summary><div id="values"></div></details>
+<details id="source"><summary>Ячейки и порядок выполнения</summary><div id="code"></div></details>
+<p class="quiet" id="foot">Сверяются сохранённые результаты. Код ноутбука не запускается. <a href="#study">Как проверяли ↗</a></p>
+</section>
+<section id="audit" hidden><div class="intro"><div><p class="eyebrow">Изменения　 /　 0.11 → 0.12</p><h1>Семь пропущенных связей</h1></div></div>
+<p class="lead" id="outcome"></p>
+<div id="filters" class="choices" role="group" aria-label="Показать случаи"></div><div id="auditList" class="sheet"></div>
+</section>
+<section id="study" hidden><div class="intro"><div><p class="eyebrow">Методика　 /　 Оригиналы</p><h1>Проверка на проектах</h1></div></div>
+<div class="sheet" id="stats"></div>
+<details id="longlist" open><summary>Примеры из новой выборки</summary><div id="long"></div></details>
+</section>
+<section id="own" hidden><div class="intro"><div><p class="eyebrow">Расширение　 /　 Локальный просмотр</p><h1>Проверить ноутбук</h1></div><a id="back" class="mine" href="#trace">← К разбору</a></div>
+<p id="context" class="quiet"></p><div id="workspace"></div></section>
+</main></body></html>

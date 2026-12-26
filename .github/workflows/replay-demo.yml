@@ -1,7 +1,7 @@
 name: Check real projects in the Replay demo
 on:
   push:
-    branches: [validation/replay-originals-11]
+    branches: [validation/replay-distinct-12]
     paths: ['.github/workflows/replay-demo.yml', '.github/replay-demo/**']
 permissions:
   contents: read
@@ -22,18 +22,26 @@ jobs:
           ref: 706b0d8788611183008bc9375364f8ea4da3a83d
           path: .github/replay-demo/preview-11
           persist-credentials: false
-      - name: Verify the original bytes and recompute the six saved traces
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: jabrailkhalil/deerflow-extension-notebook-preview
+          ref: 6ef0ed6ecf5196073bb98c1a9849635974825425
+          path: .github/replay-demo/preview-12
+          persist-credentials: false
+      - name: Verify original bytes and independently recompute all seven pairs
         working-directory: .github/replay-demo
         run: |
           test "$(git -C preview-11 rev-parse HEAD)" = "706b0d8788611183008bc9375364f8ea4da3a83d"
-          python3 -B hydrate11.py
-          python3 -B corpus11/verify_observed.py
+          test "$(git -C preview-12 rev-parse HEAD)" = "6ef0ed6ecf5196073bb98c1a9849635974825425"
+          python3 -B hydrate12.py
+          python3 -B corpus12/verify_seven.py
+          echo "08a2ecbd8db43ff0a0dca1bb8447809baeb92890a35b72bc528dfceab5a37aa9  evidence-v12/verified-seven.json" | sha256sum --check
       - name: Exercise the same viewer on desktop and mobile
         working-directory: .github/replay-demo
         run: |
           python3 -m pip install playwright==1.56.0
           python3 -m playwright install chromium
-          python3 -B test_demo11.py
+          python3 -B test_demo12.py
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
