@@ -5,6 +5,7 @@ on:
     paths: ['.github/workflows/replay-select.yml', '.github/replay-distinct/fingerprint.py', '.github/replay-distinct/select_unique.py', '.github/replay-distinct/candidates/**']
 permissions:
   contents: read
+  actions: read
 jobs:
   screen:
     if: github.repository == 'jabrailkhalil/deer-flow'
@@ -12,7 +13,7 @@ jobs:
       fail-fast: false
       max-parallel: 8
       matrix:
-        group: [part00, part01, part02, part03, part04, part05, part06, part07, part08, part09, part10, part11, part12, part13, part14, part15, part16, part17, part18, part19, part20, part21, part22, part23, part24, part25, part26, part27, part28, part29, part30, part31]
+        group: [part24, part29]
     runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
@@ -36,6 +37,22 @@ jobs:
         with:
           sparse-checkout: .github/replay-distinct
           persist-credentials: false
+      - name: Recover completed signatures from the first run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in {1..30}; do
+            n=$(gh api repos/jabrailkhalil/deer-flow/actions/runs/51976823277/artifacts --jq '.total_count')
+            if [ "$n" = 30 ]; then break; fi
+            sleep 5
+          done
+          test "$n" = 30
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          github-token: ${{ github.token }}
+          run-id: 51976823277
+          pattern: signature-*
+          path: remote
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           pattern: signature-*

@@ -11,7 +11,7 @@ def fetch(r):
     # Source data only. Fixed CDN host, public immutable commit and Git blob.
     assert re.fullmatch(r"[a-zA-Z0-9._-]+/[a-zA-Z0-9._-]+",r["repo"])
     assert re.fullmatch(r"[0-9a-f]{40}",r["commit"]) and re.fullmatch(r"[0-9a-f]{40}",r["blob"])
-    assert r["path"].endswith(".ipynb") and ".." not in r["path"].split("/")
+    assert r["path"].lower().endswith(".ipynb") and ".." not in r["path"].split("/")
     url="https://raw.githubusercontent.com/"+r["repo"]+"/"+r["commit"]+"/"+quote(r["path"])
     for attempt in range(3):
         try:
