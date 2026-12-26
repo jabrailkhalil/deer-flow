@@ -2,14 +2,14 @@ name: Notebook Replay workspace and panel (no publish)
 
 on:
   push:
-    branches: [validation/replay-distinct-12]
+    branches: [validation/replay-draft-12]
     paths: ['.github/workflows/notebook-replay-workspace.yml', '.github/replay-study/**']
 
 permissions:
   contents: read
 
 env:
-  SOURCE_REF: 6ef0ed6ecf5196073bb98c1a9849635974825425
+  SOURCE_REF: 53a4d826e281742c7e863d614ab50024573bc652
   DEVOPS_REF: ab1db7c5ea67a45e8415c4b5b08208ba137cfa3e
 
 jobs:
@@ -80,6 +80,20 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
+          repository: jabrailkhalil/deerflow-extension-notebook-preview
+          ref: 6ef0ed6ecf5196073bb98c1a9849635974825425
+          path: probe
+          sparse-checkout: .github
+          persist-credentials: false
+      - name: Verify the external browser checks target the same sources and tests
+        run: |
+          test "$(git -C extension rev-parse HEAD)" = "$SOURCE_REF"
+          test "$(git -C probe rev-parse HEAD)" = "6ef0ed6ecf5196073bb98c1a9849635974825425"
+          for path in deerflow_extension_notebook_preview tests .github/scripts/reports README.md; do
+            test "$(git -C extension rev-parse HEAD:$path)" = "$(git -C probe rev-parse HEAD:$path)"
+          done
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
           repository: deer-flow/deer-flow-devops
           ref: ${{ env.DEVOPS_REF }}
           path: tools
@@ -116,7 +130,7 @@ jobs:
         run: |
           mkdir -p "$REPLAY_EVIDENCE"
           status=0
-          python3 tools/scripts/host_policy.py extension/.github/deerflow-compatibility.toml \
+          python3 tools/scripts/host_policy.py probe/.github/deerflow-compatibility.toml \
             --run-release-check --host host --wheel dist/*.whl --python host/backend/.venv/bin/python \
             --host-sha "$(git -C host rev-parse HEAD)" 2>&1 | tee "$RUNNER_TEMP/replay.log" || status=$?
           grep -F 'Workspace checks passed for 5 plot pairs, cleared outputs, 4 invalid inputs and reset.' "$RUNNER_TEMP/replay.log"
@@ -163,6 +177,20 @@ jobs:
           ref: ${{ env.SOURCE_REF }}
           path: extension
           persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: jabrailkhalil/deerflow-extension-notebook-preview
+          ref: 6ef0ed6ecf5196073bb98c1a9849635974825425
+          path: probe
+          sparse-checkout: .github
+          persist-credentials: false
+      - name: Verify the external browser checks target the same sources and tests
+        run: |
+          test "$(git -C extension rev-parse HEAD)" = "$SOURCE_REF"
+          test "$(git -C probe rev-parse HEAD)" = "6ef0ed6ecf5196073bb98c1a9849635974825425"
+          for path in deerflow_extension_notebook_preview tests .github/scripts/reports README.md; do
+            test "$(git -C extension rev-parse HEAD:$path)" = "$(git -C probe rev-parse HEAD:$path)"
+          done
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
           name: replay-test-input
@@ -182,7 +210,7 @@ jobs:
           .venv/bin/python -m playwright install chromium
           python - <<'PY'
           import base64, json, pathlib
-          raw = json.loads(pathlib.Path("extension/.github/scripts/plotlylab/zoo-old.ipynb").read_bytes())
+          raw = json.loads(pathlib.Path("probe/.github/scripts/plotlylab/zoo-old.ipynb").read_bytes())
           png = raw["cells"][5]["outputs"][0]["data"]["image/png"]
           pathlib.Path("zoo.png").write_bytes(base64.b64decode("".join(png)))
           PY
