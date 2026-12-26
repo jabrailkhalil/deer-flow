@@ -1,0 +1,79 @@
+name: Check two uninstrumented third-party notebooks
+on:
+  push:
+    branches: [verify/plain5-26]
+    paths: [.github/plain5/**, .github/workflows/plain5.yml]
+permissions:
+  contents: read
+jobs:
+  replay:
+    if: github.repository == 'jabrailkhalil/deer-flow'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            .github/plain5
+            .github/workflows
+      - name: Fetch and verify two exact upstream inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir evidence input
+          cp .github/plain5/{README.md,run.py,manifest.json,verify.py} .github/workflows/plain5.yml evidence/
+          cp .github/plain5/run.py input/
+          inria=3335e1195dc0f3782d4e084ae3de2fd4b627f716
+          ms=8bc5d13acf7062099b8fdc9330bbe41253fdf132
+          get_blob() { gh api -H 'Accept: application/vnd.github.raw+json' "repos/$1/contents/$2?ref=$3"; }
+          get_blob INRIA/scikit-learn-mooc notebooks/linear_regression_in_sklearn.ipynb "$inria" > input/penguins-original.ipynb
+          get_blob INRIA/scikit-learn-mooc datasets/penguins_regression.csv "$inria" > input/penguins_regression.csv
+          get_blob INRIA/scikit-learn-mooc LICENSE "$inria" > evidence/LICENSE-inria.txt
+          get_blob INRIA/scikit-learn-mooc datasets/README.md "$inria" > evidence/datasets-inria.md
+          get_blob microsoft/ML-For-Beginners 2-Regression/3-Linear/solution/notebook.ipynb "$ms" > input/pumpkins-original.ipynb
+          get_blob microsoft/ML-For-Beginners 2-Regression/data/US-pumpkins.csv "$ms" > input/US-pumpkins.csv
+          get_blob microsoft/ML-For-Beginners LICENSE "$ms" > evidence/LICENSE-microsoft.txt
+          cp input/*.ipynb input/*.csv evidence/
+          echo "commit $GITHUB_SHA" > evidence/provenance.txt
+          echo "run https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" >> evidence/provenance.txt
+      - name: Build offline runtime without repository context
+        run: |
+          docker build --tag plain-notebook - <<'DOCKER'
+          FROM python:3.12-slim-bookworm
+          RUN python -m pip install --no-cache-dir --only-binary=:all: \
+            nbclient==0.10.2 nbformat==5.10.4 ipykernel==6.29.5 matplotlib==3.10.3 \
+            numpy==2.2.6 scipy==1.15.3 pandas==2.2.3 seaborn==0.13.2 scikit-learn==1.6.1
+          RUN python -m ipykernel install --sys-prefix --name python3
+          ENV HOME=/tmp OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 PYTHONNOUSERSITE=1 PYTHONHASHSEED=0
+          DOCKER
+          docker run --rm --network none plain-notebook python -m pip freeze > evidence/packages.txt
+          docker run --rm --network none plain-notebook python -V > evidence/python.txt
+          docker image inspect plain-notebook --format 'image {{.Id}} {{.Os}}/{{.Architecture}}' >> evidence/provenance.txt
+      - name: Execute ten clean kernels in disposable networkless containers
+        run: |
+          for dataset in penguins pumpkins; do
+            for variant in base repeat dpi shift flip; do
+              folder="results/$dataset-$variant"
+              mkdir -p "$folder"
+              docker run --rm --network none --read-only --cap-drop ALL --security-opt=no-new-privileges \
+                --user "$(id -u):$(id -g)" --tmpfs /tmp:rw,mode=1777,size=256m --memory 2g --cpus 2 \
+                -v "$PWD/input:/input:ro" -v "$PWD/$folder:/output:rw" \
+                plain-notebook python -B /input/run.py "$dataset" "$variant"
+              cp "$folder/$dataset-$variant.ipynb" evidence/
+              if [ "$dataset-$variant" = pumpkins-base ]; then
+                cp "$folder/pumpkins-train.json" evidence/
+              fi
+            done
+          done
+      - name: Verify published counts, independent fits and predeclared expectations
+        run: |
+          cd evidence
+          python3 -B verify.py
+          sha256sum * > ../SHA256SUMS
+          mv ../SHA256SUMS .
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: plain5
+          path: evidence/
+          if-no-files-found: error
