@@ -1,0 +1,94 @@
+name: Check the notebook release hook with the Replay draft
+on:
+  push:
+    branches: [validation/combined-7-8-dec27]
+permissions:
+  contents: read
+jobs:
+  installed:
+    if: github.repository == 'jabrailkhalil/deer-flow'
+    strategy:
+      fail-fast: false
+      matrix:
+        host: [14d1fb83fb27d34f9afd253c0b1518f0229fd528, 317f7affa32da3d861b20790e6eaaae2c0441a05]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      SEVEN: d11fb747cab1a08a97ae6f10fa8678a44bd5092f
+      EIGHT: 53a4d826e281742c7e863d614ab50024573bc652
+      COMBINED: fd1a6a060e707f7397e83974691688612d68247b
+      HOST: ${{ matrix.host }}
+      TOOLS: c35fdfbf0c51f8dc8340e055cc55f0536c5bad9e
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: bytedance/deer-flow
+          ref: ${{ matrix.host }}
+          path: host
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: deer-flow/deer-flow-devops
+          ref: c35fdfbf0c51f8dc8340e055cc55f0536c5bad9e
+          path: tools
+          persist-credentials: false
+      - name: Assemble the clean merge of the two published pull requests
+        run: |
+          test "$(git -C host rev-parse HEAD)" = "$HOST"
+          test "$(git -C tools rev-parse HEAD)" = "$TOOLS"
+          git init -q extension
+          cd extension
+          git fetch --no-tags https://github.com/deer-flow/deerflow-extension-notebook-preview.git refs/pull/7/head:refs/remotes/test/seven refs/pull/8/head:refs/remotes/test/eight
+          test "$(git rev-parse refs/remotes/test/seven)" = "$SEVEN"
+          test "$(git rev-parse refs/remotes/test/eight)" = "$EIGHT"
+          test "$(git merge-tree --write-tree "$SEVEN" "$EIGHT")" = "$COMBINED"
+          git read-tree "$COMBINED"
+          git checkout-index -a
+          test "$(git write-tree)" = "$COMBINED"
+          git diff --exit-code
+          grep -q '^def check_replay' tests/browser.py
+          grep -q 'check_replay(page)' tests/browser.py
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22.x'
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78
+        with:
+          version: '0.11.1'
+          enable-cache: false
+      - name: Exercise Replay with Node
+        working-directory: extension
+        run: node --test tests/*.test.mjs
+      - name: Check host compatibility and install the wheel
+        id: wheel
+        working-directory: host
+        run: |
+          (cd backend && uv sync --locked --group dev)
+          uv run --project backend --no-sync python scripts/check_extension.py ../extension
+          uv build ../extension --wheel --out-dir dist
+          shopt -s nullglob
+          wheels=(dist/*.whl)
+          test "${#wheels[@]}" = 1
+          sha256sum "${wheels[0]}"
+          uv pip install --python backend/.venv/bin/python "${wheels[0]}"
+          backend/.venv/bin/python ../extension/tests/test_registration.py -v
+      - name: Trigger the pinned browser hook from the installed wheel
+        run: |
+          wheels=(host/dist/*.whl)
+          host/backend/.venv/bin/python - <<'PY'
+          import deerflow_extension_notebook_preview as p
+          from pathlib import Path
+          pkg=Path(p.__file__).resolve().parent
+          assert "site-packages" in pkg.parts, pkg
+          modules=sorted(Path("extension",pkg.name,"static","dist").glob("*.mjs"))
+          assert len(modules)>=20
+          for m in modules:
+              assert m.read_bytes()==(pkg/"static"/"dist"/m.name).read_bytes(),m
+          print("Identical installed modules",len(modules))
+          PY
+          host/backend/.venv/bin/python tools/scripts/host_policy.py extension/.github/deerflow-compatibility.toml \
+            --run-release-check --host host --wheel "${wheels[0]}" --python host/backend/.venv/bin/python --host-sha "$HOST"
+          test "$(git -C extension write-tree)" = "$COMBINED"
+          git -C extension diff --exit-code
