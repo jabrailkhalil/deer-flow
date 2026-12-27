@@ -47,7 +47,11 @@ jobs:
           test "$(git write-tree)" = "$COMBINED"
           git diff --exit-code
           grep -q '^def check_replay' tests/browser.py
-          grep -q 'check_replay(page)' tests/browser.py
+          grep -q '^    check_replay(page)' tests/browser.py
+          grep -q '^    check_classification(page)' tests/browser.py
+          test "$(git merge-base "$SEVEN" "$EIGHT")" = "1cf9300ff4b25b2ff8085f91c3c5bdec4d1a65d2"
+          git diff --exit-code "$SEVEN" "$COMBINED" -- .github/workflows .github/scripts/release-check.sh
+          git diff --exit-code "$EIGHT" "$COMBINED" -- tests deerflow_extension_notebook_preview
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
