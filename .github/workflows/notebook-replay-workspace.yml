@@ -1,6 +1,7 @@
 name: Check the notebook release hook with the Replay draft
 on:
   push:
+    paths: ['.github/workflows/notebook-replay-workspace.yml']
     branches: [validation/combined-7-8-dec27]
 permissions:
   contents: read
