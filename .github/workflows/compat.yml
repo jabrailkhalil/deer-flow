@@ -1,0 +1,126 @@
+name: Compare imports on released extension installs
+on:
+  push:
+    branches: [validation/registry-host-check]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        host:
+          - version: '2.3.0-dev'
+            ref: 9e30379a5581e3fa4c3b468732de9edc9f1b3ddb
+          - version: '2.2.0'
+            ref: 58fc5bd5b8e6ea46538e9481ba06ca2a46e14e2a
+        extension:
+          - slug: notebook-preview
+            ref: 99b03eb9f17ea2d716b7e90607855fd333c87614
+          - slug: anysearch
+            ref: f9b57c1515bb2fd22e4847a827de94724eb7548f
+    name: ${{ matrix.extension.slug }} on ${{ matrix.host.version }}
+    env:
+      HOST_VERSION: ${{ matrix.host.version }}
+      PACKAGE: deerflow-extension-${{ matrix.extension.slug }}
+      VERSION: '0.1.0'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: bytedance/deer-flow
+          ref: ${{ matrix.host.ref }}
+          path: host
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: deer-flow/deerflow-extension-${{ matrix.extension.slug }}
+          ref: ${{ matrix.extension.ref }}
+          path: extension-source
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12.16'
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78 # v7
+        with:
+          version: '0.11.1'
+      - name: Install the locked host
+        working-directory: host/backend
+        run: |
+          uv sync --locked --group dev
+          .venv/bin/python - <<'PY' > "$RUNNER_TEMP/host-constraints.txt"
+          from importlib.metadata import version
+          import os
+          import tomllib
+          from pathlib import Path
+          assert tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"] == os.environ["HOST_VERSION"]
+          for package in ("deerflow-harness", "deerflow-extension-api"):
+              print(f"{package}=={version(package)}")
+          PY
+      - name: Check baseline and install the published wheel
+        run: |
+          set -euo pipefail
+          py="$GITHUB_WORKSPACE/host/backend/.venv/bin/python"
+          git -C host rev-parse HEAD
+          cat "$RUNNER_TEMP/host-constraints.txt"
+          snapshot() {
+            PYTHONPATH="$GITHUB_WORKSPACE/host/backend" "$py" -B probe.py | tee "$RUNNER_TEMP/$1.json"
+            "$py" -c 'from importlib.metadata import distributions; print(chr(10).join(sorted(d.name+"=="+d.version for d in distributions())))' > "$RUNNER_TEMP/$1.txt"
+          }
+          snapshot before
+          python -m pip download --no-deps --only-binary=:all: -d "$RUNNER_TEMP/wheel" "$PACKAGE==$VERSION"
+          files=("$RUNNER_TEMP"/wheel/*.whl)
+          test "${#files[@]}" -eq 1
+          sha256sum "${files[0]}"
+          uv pip install --python "$py" --constraint "$RUNNER_TEMP/host-constraints.txt" "${files[0]}"
+          snapshot after
+          diff -u "$RUNNER_TEMP/before.txt" "$RUNNER_TEMP/after.txt" || test "$?" -eq 1
+      - name: Install the published wheel and run offline integration
+        id: compatibility
+        env:
+          PYTHONPATH: ${{ github.workspace }}/host/backend
+        run: |
+          python="$GITHUB_WORKSPACE/host/backend/.venv/bin/python"
+          stage="$GITHUB_WORKSPACE/extension-tests"
+          mkdir "$stage"
+          cp -R extension-source/tests "$stage/"
+          cp extension-source/pyproject.toml "$stage/"
+          # Some suites validate the documented configuration and installer.
+          for file in README.md install.sh; do
+            if [ -f "extension-source/$file" ]; then
+              cp "extension-source/$file" "$stage/"
+            fi
+          done
+          # Some tests inspect package files relative to the test checkout.
+          # Expose the installed wheel files there without copying source.
+          "$python" - "$stage" <<'PY'
+          from importlib.metadata import distribution
+          import os
+          from pathlib import Path
+          import shutil
+          import sys
+
+          wheel = distribution(os.environ["PACKAGE"])
+          stage = Path(sys.argv[1])
+          for file in wheel.files or ():
+              if len(file.parts) == 2 and file.name == "__init__.py" and file.parts[0].isidentifier():
+                  source = wheel.locate_file(file).parent.resolve()
+                  shutil.copytree(source, stage / file.parts[0], ignore=shutil.ignore_patterns("__pycache__"))
+          PY
+          for directory in scripts examples; do
+            if [ -d "extension-source/$directory" ]; then
+              cp -R "extension-source/$directory" "$stage/"
+            fi
+          done
+          result=tests-failed
+          cd "$stage"
+          if "$python" -m pytest -q -rs tests --junitxml="$RUNNER_TEMP/compatibility.xml"; then
+            result=passed
+          fi
+          echo "COMPATIBILITY_RESULT=$result"
+          echo "$PACKAGE==$VERSION on DeerFlow $HOST_VERSION: **$result**" >> "$GITHUB_STEP_SUMMARY"
+          test "$result" = passed
