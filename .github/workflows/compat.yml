@@ -65,7 +65,11 @@ jobs:
         run: |
           set -euo pipefail
           py="$GITHUB_WORKSPACE/host/backend/.venv/bin/python"
-          git -C host rev-parse HEAD
+          {
+            git -C host rev-parse HEAD
+            git -C extension-source rev-parse HEAD
+            echo "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT"
+          } | tee "$RUNNER_TEMP/revisions.txt"
           cat "$RUNNER_TEMP/host-constraints.txt"
           snapshot() {
             PYTHONPATH="$GITHUB_WORKSPACE/host/backend" "$py" -B probe.py | tee "$RUNNER_TEMP/$1.json"
@@ -75,7 +79,7 @@ jobs:
           python -m pip download --no-deps --only-binary=:all: -d "$RUNNER_TEMP/wheel" "$PACKAGE==$VERSION"
           files=("$RUNNER_TEMP"/wheel/*.whl)
           test "${#files[@]}" -eq 1
-          sha256sum "${files[0]}"
+          sha256sum "${files[0]}" | tee "$RUNNER_TEMP/wheel.sha256"
           uv pip install --python "$py" --constraint "$RUNNER_TEMP/host-constraints.txt" "${files[0]}"
           snapshot after
           diff -u "$RUNNER_TEMP/before.txt" "$RUNNER_TEMP/after.txt" || test "$?" -eq 1
@@ -124,3 +128,18 @@ jobs:
           echo "COMPATIBILITY_RESULT=$result"
           echo "$PACKAGE==$VERSION on DeerFlow $HOST_VERSION: **$result**" >> "$GITHUB_STEP_SUMMARY"
           test "$result" = passed
+      - name: Save the measurements
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: imports-${{ matrix.extension.slug }}-${{ matrix.host.version }}-${{ github.run_attempt }}
+          retention-days: 7
+          path: |
+            ${{ runner.temp }}/revisions.txt
+            ${{ runner.temp }}/host-constraints.txt
+            ${{ runner.temp }}/wheel.sha256
+            ${{ runner.temp }}/before.json
+            ${{ runner.temp }}/after.json
+            ${{ runner.temp }}/before.txt
+            ${{ runner.temp }}/after.txt
+            ${{ runner.temp }}/compatibility.xml
